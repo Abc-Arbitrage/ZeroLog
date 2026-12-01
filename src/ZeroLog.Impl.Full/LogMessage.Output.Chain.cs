@@ -213,7 +213,7 @@ unsafe partial class LogMessage
                         }
                         else
                         {
-                            if (_keyValueList?.Add(_key, ArgumentType.FromValueType<T>(), charsWritten, rawData) is false)
+                            if (_keyValueList?.Add(_key, ArgumentType.FromBuiltInValueType<T>(), charsWritten, rawData) is false)
                                 _isTruncated = true;
                         }
 

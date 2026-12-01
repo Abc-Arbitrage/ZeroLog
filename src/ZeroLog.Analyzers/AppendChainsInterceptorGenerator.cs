@@ -595,10 +595,10 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
             AppendCommonHeader(_generatorName);
 
             _writer.AppendLine(
-                """
+                $$"""
                 namespace System.Runtime.CompilerServices
                 {
-                    [global::System.Diagnostics.Conditional("ZEROLOG_GENERATED")]
+                    [global::System.Diagnostics.Conditional("{{_conditionalSymbol}}")]
                     [global::System.AttributeUsage(global::System.AttributeTargets.Method, AllowMultiple = true)]
                     file sealed class InterceptsLocationAttribute : global::System.Attribute
                     {
@@ -606,7 +606,7 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
                         { }
                     }
 
-                    [global::System.Diagnostics.Conditional("ZEROLOG_GENERATED")]
+                    [global::System.Diagnostics.Conditional("{{_conditionalSymbol}}")]
                     [global::System.AttributeUsage(global::System.AttributeTargets.Method)]
                     file sealed class ModuleInitializerAttribute : global::System.Attribute
                     { }

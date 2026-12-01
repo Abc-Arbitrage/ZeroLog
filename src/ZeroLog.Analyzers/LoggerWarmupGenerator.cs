@@ -192,8 +192,8 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
             using (_writer.WriteBlock("namespace System.Runtime.CompilerServices"))
             {
                 _writer.AppendLine(
-                    """
-                    [global::System.Diagnostics.Conditional("ZEROLOG_GENERATED")]
+                    $$"""
+                    [global::System.Diagnostics.Conditional("{{_conditionalSymbol}}")]
                     [global::System.AttributeUsage(global::System.AttributeTargets.Method)]
                     file sealed class ModuleInitializerAttribute : global::System.Attribute
                     { }

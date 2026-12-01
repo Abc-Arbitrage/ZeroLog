@@ -47,7 +47,7 @@ internal static class ArgumentTypeExtensions
 {
     extension(ArgumentType)
     {
-        public static ArgumentType FromValueType<T>()
+        public static ArgumentType FromBuiltInValueType<T>()
             where T : unmanaged
         {
             return typeof(T) == typeof(bool) ? ArgumentType.Boolean

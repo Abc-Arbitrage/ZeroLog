@@ -9,6 +9,8 @@ public abstract class SourceGeneratorBase : IIncrementalGenerator
 
     private protected abstract class GeneratorBase
     {
+        protected const string _conditionalSymbol = "ZEROLOG_GENERATED";
+
         protected readonly CodeWriter _writer = new();
 
         protected void AppendCommonHeader(string generatorName)

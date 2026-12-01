@@ -32,10 +32,10 @@ unsafe partial class LogMessage
         _objects = [];
     }
 
-    internal LogMessage(BufferSegment bufferSegment, int stringCapacity)
+    internal LogMessage(BufferSegment bufferSegment, int objectCapacity)
     {
-        stringCapacity = Math.Min(stringCapacity, byte.MaxValue);
-        _objects = stringCapacity > 0 ? new object[stringCapacity] : [];
+        objectCapacity = Math.Min(objectCapacity, byte.MaxValue);
+        _objects = objectCapacity > 0 ? new object[objectCapacity] : [];
 
         _startOfBuffer = bufferSegment.Data;
         _bufferLength = bufferSegment.Length;

@@ -34,15 +34,12 @@ unsafe partial class LogMessage
             var argType = *(ArgumentType*)dataPointer;
             ++dataPointer;
 
-            if (keyValueList != null)
+            if (keyValueList is not null && argType is ArgumentType.KeyString) // KeyString never has a format flag
             {
-                if (argType == ArgumentType.KeyString) // KeyString never has a format flag
-                {
-                    if (!TryWriteKeyValue(ref dataPointer, keyValueList, config))
-                        goto outputTruncated;
+                if (!TryWriteKeyValue(ref dataPointer, keyValueList, config))
+                    goto outputTruncated;
 
-                    continue;
-                }
+                continue;
             }
 
             var isTruncated = !TryWriteArg(
@@ -474,7 +471,9 @@ unsafe partial class LogMessage
             }
 
             default:
+            {
                 throw new InvalidOperationException($"Unexpected argument type: {argType}");
+            }
         }
     }
 

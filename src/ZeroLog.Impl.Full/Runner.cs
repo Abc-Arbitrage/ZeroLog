@@ -112,7 +112,9 @@ internal abstract class Runner : ILogMessageProvider, IDisposable
             }
 
             default:
+            {
                 return LogMessage.Empty;
+            }
         }
     }
 
