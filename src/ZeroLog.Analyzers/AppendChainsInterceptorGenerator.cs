@@ -55,7 +55,7 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
         // C# 11 is required for file-scoped types
         return compilation is CSharpCompilation { LanguageVersion: >= LanguageVersion.CSharp11 }
                && compilation.GetTypeByMetadataName($"{ZeroLogFacts.MetadataNames.LogMessageInternalApiChain}") is { } chainType
-               && chainType.GetMembers(ZeroLogFacts.FieldNames.Version) is [IFieldSymbol { IsConst: true, ConstantValue: _apiVersion }];
+               && chainType.GetMembers(ZeroLogFacts.FieldNames.LatestVersion) is [IFieldSymbol { IsConst: true, ConstantValue: _apiVersion }];
     }
 
     private static bool SyntaxPredicate(SyntaxNode node, CancellationToken cancellationToken)
@@ -574,6 +574,8 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
 
             using (_writer.WriteBlock($"namespace {ZeroLogFacts.Namespaces.Generated}"))
             {
+                GenerateBaseChainClass();
+
                 foreach (var chainDefinition in chainDefinitions)
                 {
                     GenerateChainClass(chainDefinition);
@@ -616,11 +618,27 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
             );
         }
 
+        private void GenerateBaseChainClass()
+        {
+            using (_writer.WriteBlock($"file abstract class GeneratedChain : global::{ZeroLogFacts.FullTypeNames.InternalApi.Chain}"))
+            {
+                _writer.AppendLine(
+                    $$"""
+                    private protected GeneratedChain()
+                        : base({{_apiVersion}})
+                    { }
+                    """
+                );
+            }
+
+            _writer.AppendLine();
+        }
+
         private void GenerateChainClass(in ChainDefinition chainDefinition)
         {
             var (chainId, body) = chainDefinition;
 
-            _writer.AppendLine($"file sealed class {chainId} : global::{ZeroLogFacts.FullTypeNames.InternalApi.Chain}");
+            _writer.AppendLine($"file sealed class {chainId} : global::{ZeroLogFacts.Namespaces.Generated}.GeneratedChain");
 
             using (_writer.WriteBlock())
             {

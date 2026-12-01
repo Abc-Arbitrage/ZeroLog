@@ -20,7 +20,12 @@ partial class LogMessage
         [EditorBrowsable(EditorBrowsableState.Never)]
         public abstract partial class Chain
         {
-            public const int Version = 1;
+            public const int LatestVersion = 1;
+
+            public int Version { get; }
+
+            protected Chain(int version)
+                => Version = version;
 
             [MethodImpl(MethodImplOptions.NoInlining)]
             public partial void Initialize();
@@ -82,7 +87,7 @@ partial class LogMessage
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    internal partial void InternalAppendChain(InternalApi.Chain chain);
+    internal partial void InternalAppendChain(InternalApi.Chain? chain);
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal partial void InternalAppendChainValue(string? value);
@@ -104,7 +109,7 @@ partial class LogMessage
         where T : struct, Enum;
 
 #if NETSTANDARD
-    internal partial void InternalAppendChain(InternalApi.Chain chain)
+    internal partial void InternalAppendChain(InternalApi.Chain? chain)
     { }
 
     internal partial void InternalAppendChainValue(string? value)

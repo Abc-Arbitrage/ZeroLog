@@ -8,9 +8,9 @@ namespace ZeroLog;
 
 unsafe partial class LogMessage
 {
-    internal partial void InternalAppendChain(InternalApi.Chain chain)
+    internal partial void InternalAppendChain(InternalApi.Chain? chain)
     {
-        if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) <= _endOfBuffer && _objectIndex < _objects.Length)
+        if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) <= _endOfBuffer && _objectIndex < _objects.Length && chain?.Version <= InternalApi.Chain.LatestVersion)
         {
             *(ArgumentType*)_dataPointer = ArgumentType.Chain;
             _dataPointer += sizeof(ArgumentType);

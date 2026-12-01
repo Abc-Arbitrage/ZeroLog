@@ -73,6 +73,6 @@ internal static class ZeroLogFacts
 
     public static class FieldNames
     {
-        public const string Version = "Version";
+        public const string LatestVersion = "LatestVersion";
     }
 }

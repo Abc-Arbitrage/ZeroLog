@@ -1137,8 +1137,9 @@ namespace ZeroLog
         {
             public abstract class Chain
             {
-                public const int Version = 1;
-                protected Chain() { }
+                public const int LatestVersion = 1;
+                protected Chain(int version) { }
+                public int Version { get; }
                 protected abstract void Execute(ref ZeroLog.LogMessage.InternalApi.Chain.ChainExecutionContext context);
                 public void Initialize() { }
                 public static void AppendChain(ZeroLog.LogMessage message, ZeroLog.LogMessage.InternalApi.Chain chain) { }
