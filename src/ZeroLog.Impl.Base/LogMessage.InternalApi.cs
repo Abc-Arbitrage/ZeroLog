@@ -109,6 +109,7 @@ partial class LogMessage
         where T : struct, Enum;
 
 #if NETSTANDARD
+
     internal partial void InternalAppendChain(InternalApi.Chain? chain)
     { }
 

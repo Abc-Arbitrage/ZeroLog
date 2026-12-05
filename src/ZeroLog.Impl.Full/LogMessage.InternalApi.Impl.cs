@@ -138,6 +138,8 @@ unsafe partial class LogMessage
         }
     }
 
+#pragma warning disable CS1591
+
     partial class InternalApi
     {
         partial class Chain
