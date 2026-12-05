@@ -29,6 +29,16 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>LogMessage.Generated.tt</DependentUpon>
     </Compile>
+
+    <None Update="LogMetadata.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>LogMetadata.cs</LastGenOutput>
+    </None>
+    <Compile Update="LogMetadata.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>LogMetadata.tt</DependentUpon>
+    </Compile>
   </ItemGroup>
 
 </Project>

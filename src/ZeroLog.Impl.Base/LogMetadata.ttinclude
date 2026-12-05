@@ -1,27 +1,27 @@
 <#+
-    private static readonly (string name, string argType, bool isFormattable, bool isNetCoreOnly)[] _valueTypes =
+    private static readonly ValueTypeInfo[] _valueTypes =
     {
-        ("bool", "Boolean", false, false),
-        ("byte", "Byte", true, false),
-        ("sbyte", "SByte", true, false),
-        ("char", "Char", false, false),
-        ("short", "Int16", true, false),
-        ("ushort", "UInt16", true, false),
-        ("int", "Int32", true, false),
-        ("uint", "UInt32", true, false),
-        ("long", "Int64", true, false),
-        ("ulong", "UInt64", true, false),
-        ("nint", "IntPtr", true, false),
-        ("nuint", "UIntPtr", true, false),
-        ("float", "Single", true, false),
-        ("double", "Double", true, false),
-        ("decimal", "Decimal", true, false),
-        ("Guid", "Guid", true, false),
-        ("DateTime", "DateTime", true, false),
-        ("TimeSpan", "TimeSpan", true, false),
-        ("DateOnly", "DateOnly", true, true),
-        ("TimeOnly", "TimeOnly", true, true),
-        ("DateTimeOffset", "DateTimeOffset", true, false),
+        new("bool", "Boolean") { IsFormattable = false },
+        new("byte", "Byte"),
+        new("sbyte", "SByte"),
+        new("char", "Char") { IsFormattable = false },
+        new("short", "Int16"),
+        new("ushort", "UInt16"),
+        new("int", "Int32"),
+        new("uint", "UInt32"),
+        new("long", "Int64"),
+        new("ulong", "UInt64"),
+        new("nint", "IntPtr"),
+        new("nuint", "UIntPtr"),
+        new("float", "Single"),
+        new("double", "Double"),
+        new("decimal", "Decimal"),
+        new("Guid", "Guid"),
+        new("DateTime", "DateTime"),
+        new("TimeSpan", "TimeSpan"),
+        new("DateOnly", "DateOnly") { IsAvailableInNetStandard = false },
+        new("TimeOnly", "TimeOnly") { IsAvailableInNetStandard = false },
+        new("DateTimeOffset", "DateTimeOffset")
     };
 
     private static readonly string[] _logLevels =
@@ -33,4 +33,12 @@
         "Error",
         "Fatal"
     };
+
+    public struct ValueTypeInfo(string typeName, string argumentTypeName)
+    {
+        public string TypeName { get; } = typeName;
+        public string ArgumentTypeName { get; } = argumentTypeName;
+        public bool IsFormattable { get; set; } = true;
+        public bool IsAvailableInNetStandard { get; set; } = true;
+    }
 #>
