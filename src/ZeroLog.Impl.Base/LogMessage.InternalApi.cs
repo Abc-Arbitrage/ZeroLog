@@ -65,22 +65,22 @@ partial class LogMessage
 
             public ref partial struct ChainExecutionContext
             {
-                public partial void OutputString();
-                public partial void OutputString(string? value);
+                public partial void ConsumeString();
+                public partial void WriteString(string? value);
 
-                public partial void OutputValueType<T>()
+                public partial void ConsumeValueType<T>()
                     where T : unmanaged;
 
-                public partial void OutputNullableValueType<T>()
+                public partial void ConsumeNullableValueType<T>()
                     where T : unmanaged;
 
-                public partial void OutputEnum();
-                public partial void OutputNullableEnum();
+                public partial void ConsumeEnum();
+                public partial void ConsumeNullableEnum();
 
-                public partial void SetFormatString();
+                public partial void ConsumeFormatString();
                 public partial void SetFormatString(string? format);
 
-                public partial void SetKeyString();
+                public partial void ConsumeKeyString();
                 public partial void SetKeyString(string? key);
             }
         }
@@ -140,17 +140,17 @@ partial class LogMessage
 
             ref partial struct ChainExecutionContext
             {
-                public partial void OutputString() { }
-                public partial void OutputString(string? value) { }
-                public partial void OutputValueType<T>() where T : unmanaged { }
-                public partial void OutputNullableValueType<T>() where T : unmanaged { }
-                public partial void OutputEnum() { }
-                public partial void OutputNullableEnum() { }
+                public partial void ConsumeString() { }
+                public partial void WriteString(string? value) { }
+                public partial void ConsumeValueType<T>() where T : unmanaged { }
+                public partial void ConsumeNullableValueType<T>() where T : unmanaged { }
+                public partial void ConsumeEnum() { }
+                public partial void ConsumeNullableEnum() { }
 
-                public partial void SetFormatString() { }
+                public partial void ConsumeFormatString() { }
                 public partial void SetFormatString(string? format) { }
 
-                public partial void SetKeyString() { }
+                public partial void ConsumeKeyString() { }
                 public partial void SetKeyString(string? key) { }
             }
         }

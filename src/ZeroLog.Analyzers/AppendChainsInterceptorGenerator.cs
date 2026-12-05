@@ -656,7 +656,7 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
                                 break;
 
                             case StringArgumentKind.Variable:
-                                _writer.AppendLine("context.SetKeyString();");
+                                _writer.AppendLine("context.ConsumeKeyString();");
                                 break;
                         }
 
@@ -667,34 +667,34 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
                                 break;
 
                             case StringArgumentKind.Variable:
-                                _writer.AppendLine("context.SetFormatString();");
+                                _writer.AppendLine("context.ConsumeFormatString();");
                                 break;
                         }
 
                         switch (call.AppendedType)
                         {
                             case AppendedType.String when call.ValueString.Kind is StringArgumentKind.Constant:
-                                _writer.AppendLine($"context.OutputString({FormatStringLiteral(call.ValueString.Value)});");
+                                _writer.AppendLine($"context.WriteString({FormatStringLiteral(call.ValueString.Value)});");
                                 break;
 
                             case AppendedType.String when call.ValueString.Kind is StringArgumentKind.Variable:
-                                _writer.AppendLine("context.OutputString();");
+                                _writer.AppendLine("context.ConsumeString();");
                                 break;
 
                             case AppendedType.ValueType:
-                                _writer.AppendLine($"context.OutputValueType<{call.UnderlyingTypeName}>();");
+                                _writer.AppendLine($"context.ConsumeValueType<{call.UnderlyingTypeName}>();");
                                 break;
 
                             case AppendedType.NullableValueType:
-                                _writer.AppendLine($"context.OutputNullableValueType<{call.UnderlyingTypeName}>();");
+                                _writer.AppendLine($"context.ConsumeNullableValueType<{call.UnderlyingTypeName}>();");
                                 break;
 
                             case AppendedType.Enum:
-                                _writer.AppendLine("context.OutputEnum();");
+                                _writer.AppendLine("context.ConsumeEnum();");
                                 break;
 
                             case AppendedType.NullableEnum:
-                                _writer.AppendLine("context.OutputNullableEnum();");
+                                _writer.AppendLine("context.ConsumeNullableEnum();");
                                 break;
                         }
                     }

@@ -18,39 +18,48 @@ partial class LogMessageTests
         [Test]
         public void should_write_chain_with_values()
         {
+            _logMessage.Append("> ");
+
             AppendChain(_logMessage, new ValuesChain());
             AppendValue(_logMessage, "answer: ");
             AppendValue(_logMessage, 42m);
             AppendValue(_logMessage, 42);
             AppendEnumValue(_logMessage, DayOfWeek.Friday);
+
             _logMessage.Append('.');
 
-            _logMessage.ToString().ShouldBe("answer: 42, which is 0x2A on Friday.");
+            _logMessage.ToString().ShouldBe("> answer: 42, which is 0x2A on Friday.");
         }
 
         [Test]
         public void should_write_chain_with_nullable_values()
         {
+            _logMessage.Append("> ");
+
             AppendChain(_logMessage, new NullableValuesChain());
             AppendValue(_logMessage, "answer: ");
             AppendValue(_logMessage, (decimal?)42m);
             AppendValue(_logMessage, (int?)42);
             AppendEnumValue(_logMessage, (DayOfWeek?)DayOfWeek.Friday);
+
             _logMessage.Append('.');
 
-            _logMessage.ToString().ShouldBe("answer: 42, which is 0x2A on Friday.");
+            _logMessage.ToString().ShouldBe("> answer: 42, which is 0x2A on Friday.");
         }
 
         [Test]
         public void should_write_null_append_chain_values()
         {
+            _logMessage.Append("> ");
+
             AppendChain(_logMessage, new NullValuesChain());
             AppendValue(_logMessage, null);
             AppendValue<int>(_logMessage, null);
             AppendEnumValue<DayOfWeek>(_logMessage, null);
+
             _logMessage.Append('.');
 
-            _logMessage.ToString().ShouldBe(string.Join(string.Empty, Enumerable.Repeat("null", 3)) + ".");
+            _logMessage.ToString().ShouldBe("> " + string.Concat(Enumerable.Repeat("null", 3)) + ".");
         }
 
         private abstract class TestChain() : LogMessage.InternalApi.Chain(LatestVersion);
@@ -59,13 +68,13 @@ partial class LogMessageTests
         {
             protected override void Execute(ref ChainExecutionContext context)
             {
-                context.OutputString();
-                context.OutputValueType<decimal>();
-                context.OutputString(", which is 0x");
+                context.ConsumeString();
+                context.ConsumeValueType<decimal>();
+                context.WriteString(", which is 0x");
                 context.SetFormatString("X");
-                context.OutputValueType<int>();
-                context.OutputString(" on ");
-                context.OutputEnum();
+                context.ConsumeValueType<int>();
+                context.WriteString(" on ");
+                context.ConsumeEnum();
             }
         }
 
@@ -73,13 +82,13 @@ partial class LogMessageTests
         {
             protected override void Execute(ref ChainExecutionContext context)
             {
-                context.OutputString();
-                context.OutputNullableValueType<decimal>();
-                context.OutputString(", which is 0x");
+                context.ConsumeString();
+                context.ConsumeNullableValueType<decimal>();
+                context.WriteString(", which is 0x");
                 context.SetFormatString("X");
-                context.OutputNullableValueType<int>();
-                context.OutputString(" on ");
-                context.OutputNullableEnum();
+                context.ConsumeNullableValueType<int>();
+                context.WriteString(" on ");
+                context.ConsumeNullableEnum();
             }
         }
 
@@ -87,9 +96,9 @@ partial class LogMessageTests
         {
             protected override void Execute(ref ChainExecutionContext context)
             {
-                context.OutputString();
-                context.OutputNullableValueType<int>();
-                context.OutputNullableEnum();
+                context.ConsumeString();
+                context.ConsumeNullableValueType<int>();
+                context.ConsumeNullableEnum();
             }
         }
     }

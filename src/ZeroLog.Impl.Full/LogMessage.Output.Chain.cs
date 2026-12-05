@@ -99,13 +99,13 @@ unsafe partial class LogMessage
                     _key = null;
                 }
 
-                public partial void OutputString()
+                public partial void ConsumeString()
                 {
                     if (TryReadVariableString(out var value))
-                        OutputString(value);
+                        WriteString(value);
                 }
 
-                public partial void OutputString(string? value)
+                public partial void WriteString(string? value)
                 {
                     if (_isTruncated)
                         return;
@@ -136,7 +136,7 @@ unsafe partial class LogMessage
                     ResetStatus();
                 }
 
-                public partial void OutputNullableValueType<T>()
+                public partial void ConsumeNullableValueType<T>()
                     where T : unmanaged
                 {
                     if (_isTruncated || _inputData.Length < sizeof(byte))
@@ -148,11 +148,11 @@ unsafe partial class LogMessage
                     switch (hasValue)
                     {
                         case 0:
-                            OutputString(null);
+                            WriteString(null);
                             return;
 
                         case 1:
-                            OutputValueType<T>();
+                            ConsumeValueType<T>();
                             return;
                     }
 
@@ -160,7 +160,7 @@ unsafe partial class LogMessage
                     _isTruncated = true;
                 }
 
-                public partial void OutputValueType<T>()
+                public partial void ConsumeValueType<T>()
                     where T : unmanaged
                 {
                     if (_isTruncated || _inputData.Length < sizeof(T))
@@ -246,7 +246,7 @@ unsafe partial class LogMessage
                     }
                 }
 
-                public partial void OutputNullableEnum()
+                public partial void ConsumeNullableEnum()
                 {
                     if (_isTruncated || _inputData.Length < sizeof(byte))
                         goto truncate;
@@ -257,11 +257,11 @@ unsafe partial class LogMessage
                     switch (hasValue)
                     {
                         case 0:
-                            OutputString(null);
+                            WriteString(null);
                             return;
 
                         case 1:
-                            OutputEnum();
+                            ConsumeEnum();
                             return;
                     }
 
@@ -269,7 +269,7 @@ unsafe partial class LogMessage
                     _isTruncated = true;
                 }
 
-                public partial void OutputEnum()
+                public partial void ConsumeEnum()
                 {
                     if (_isTruncated || _inputData.Length < sizeof(EnumArg))
                         goto truncate;
@@ -312,7 +312,7 @@ unsafe partial class LogMessage
                     _isTruncated = true;
                 }
 
-                public partial void SetFormatString()
+                public partial void ConsumeFormatString()
                 {
                     if (TryReadVariableString(out var format))
                         SetFormatString(format);
@@ -325,7 +325,7 @@ unsafe partial class LogMessage
                         : ReadOnlySpan<char>.Empty;
                 }
 
-                public partial void SetKeyString()
+                public partial void ConsumeKeyString()
                 {
                     if (TryReadVariableString(out var key))
                         SetKeyString(key);

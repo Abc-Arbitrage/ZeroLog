@@ -828,18 +828,18 @@ namespace ZeroLog
                     where T :  unmanaged { }
                 public ref struct ChainExecutionContext
                 {
-                    public void OutputEnum() { }
-                    public void OutputNullableEnum() { }
-                    public void OutputNullableValueType<T>()
+                    public void ConsumeEnum() { }
+                    public void ConsumeFormatString() { }
+                    public void ConsumeKeyString() { }
+                    public void ConsumeNullableEnum() { }
+                    public void ConsumeNullableValueType<T>()
                         where T :  unmanaged { }
-                    public void OutputString() { }
-                    public void OutputString(string? value) { }
-                    public void OutputValueType<T>()
+                    public void ConsumeString() { }
+                    public void ConsumeValueType<T>()
                         where T :  unmanaged { }
-                    public void SetFormatString() { }
                     public void SetFormatString(string? format) { }
-                    public void SetKeyString() { }
                     public void SetKeyString(string? key) { }
+                    public void WriteString(string? value) { }
                 }
             }
         }
