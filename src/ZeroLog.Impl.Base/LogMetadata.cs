@@ -4,6 +4,8 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
+using System;
+
 namespace ZeroLog;
 
 #nullable enable
@@ -12,30 +14,223 @@ internal static class LogMetadata
 {
     public static readonly ValueTypeInfo[] ValueTypes =
     [
-        new("bool", ArgumentType.Boolean, false, true),
-        new("byte", ArgumentType.Byte, true, true),
-        new("sbyte", ArgumentType.SByte, true, true),
-        new("char", ArgumentType.Char, false, true),
-        new("short", ArgumentType.Int16, true, true),
-        new("ushort", ArgumentType.UInt16, true, true),
-        new("int", ArgumentType.Int32, true, true),
-        new("uint", ArgumentType.UInt32, true, true),
-        new("long", ArgumentType.Int64, true, true),
-        new("ulong", ArgumentType.UInt64, true, true),
-        new("nint", ArgumentType.IntPtr, true, true),
-        new("nuint", ArgumentType.UIntPtr, true, true),
-        new("float", ArgumentType.Single, true, true),
-        new("double", ArgumentType.Double, true, true),
-        new("decimal", ArgumentType.Decimal, true, true),
-        new("Guid", ArgumentType.Guid, true, true),
-        new("DateTime", ArgumentType.DateTime, true, true),
-        new("TimeSpan", ArgumentType.TimeSpan, true, true),
-        new("DateOnly", ArgumentType.DateOnly, true, false),
-        new("TimeOnly", ArgumentType.TimeOnly, true, false),
-        new("DateTimeOffset", ArgumentType.DateTimeOffset, true, true),
+
+        new(
+#if NET
+            typeof(bool),
+#endif
+            "bool",
+            ArgumentType.Boolean,
+            false,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(byte),
+#endif
+            "byte",
+            ArgumentType.Byte,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(sbyte),
+#endif
+            "sbyte",
+            ArgumentType.SByte,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(char),
+#endif
+            "char",
+            ArgumentType.Char,
+            false,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(short),
+#endif
+            "short",
+            ArgumentType.Int16,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(ushort),
+#endif
+            "ushort",
+            ArgumentType.UInt16,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(int),
+#endif
+            "int",
+            ArgumentType.Int32,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(uint),
+#endif
+            "uint",
+            ArgumentType.UInt32,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(long),
+#endif
+            "long",
+            ArgumentType.Int64,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(ulong),
+#endif
+            "ulong",
+            ArgumentType.UInt64,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(nint),
+#endif
+            "nint",
+            ArgumentType.IntPtr,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(nuint),
+#endif
+            "nuint",
+            ArgumentType.UIntPtr,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(float),
+#endif
+            "float",
+            ArgumentType.Single,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(double),
+#endif
+            "double",
+            ArgumentType.Double,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(decimal),
+#endif
+            "decimal",
+            ArgumentType.Decimal,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(Guid),
+#endif
+            "Guid",
+            ArgumentType.Guid,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(DateTime),
+#endif
+            "DateTime",
+            ArgumentType.DateTime,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(TimeSpan),
+#endif
+            "TimeSpan",
+            ArgumentType.TimeSpan,
+            true,
+            true
+        ),
+
+        new(
+#if NET
+            typeof(DateOnly),
+#endif
+            "DateOnly",
+            ArgumentType.DateOnly,
+            true,
+            false
+        ),
+
+        new(
+#if NET
+            typeof(TimeOnly),
+#endif
+            "TimeOnly",
+            ArgumentType.TimeOnly,
+            true,
+            false
+        ),
+
+        new(
+#if NET
+            typeof(DateTimeOffset),
+#endif
+            "DateTimeOffset",
+            ArgumentType.DateTimeOffset,
+            true,
+            true
+        ),
+
     ];
 
     public readonly record struct ValueTypeInfo(
+#if NET
+        Type Type,
+#endif
         string TypeName,
         ArgumentType ArgumentType,
         bool IsFormattable,

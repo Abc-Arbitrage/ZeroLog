@@ -6,6 +6,8 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 <#@ include file="LogMetadata.ttinclude" #>
+using System;
+
 namespace ZeroLog;
 
 #nullable enable
@@ -14,17 +16,30 @@ internal static class LogMetadata
 {
     public static readonly ValueTypeInfo[] ValueTypes =
     [
+
 <#
     foreach (var type in _valueTypes)
     {
 #>
-        new("<#= type.TypeName #>", ArgumentType.<#= type.ArgumentTypeName #>, <#= FormatBool(type.IsFormattable) #>, <#= FormatBool(type.IsAvailableInNetStandard) #>),
+        new(
+#if NET
+            typeof(<#= type.TypeName #>),
+#endif
+            "<#= type.TypeName #>",
+            ArgumentType.<#= type.ArgumentTypeName #>,
+            <#= FormatBool(type.IsFormattable) #>,
+            <#= FormatBool(type.IsAvailableInNetStandard) #>
+        ),
+
 <#
     }
 #>
     ];
 
     public readonly record struct ValueTypeInfo(
+#if NET
+        Type Type,
+#endif
         string TypeName,
         ArgumentType ArgumentType,
         bool IsFormattable,

@@ -1,9 +1,11 @@
 ﻿using System;
+using System.Globalization;
 using System.Linq;
 using NUnit.Framework;
 using Shouldly;
 using ZeroLog.Configuration;
 using ZeroLog.Formatting;
+using ZeroLog.Tests.Support;
 using static ZeroLog.LogMessage.InternalApi.Chain;
 
 namespace ZeroLog.Tests;
@@ -106,7 +108,9 @@ partial class LogMessageTests
             AppendValue(_logMessage, (T?)null);
             _logMessage.Append('.');
 
-            var str = default(T).ToString();
+            var str = default(T) is IFormattable formattable
+                ? formattable.ToString(null, CultureInfo.InvariantCulture)
+                : default(T).ToString();
 
             var loggedMessage = new LoggedMessage(256, ZeroLogConfiguration.Default);
             loggedMessage.SetMessage(_logMessage);
@@ -131,7 +135,50 @@ partial class LogMessageTests
         }
 
         public static TestCaseData[] GetSupportedValueTypes()
-            => LogMetadata.ValueTypes.Select(i => new TestCaseData { TypeArgs = [Type.GetType($"System.{i.ArgumentType}")] }).ToArray();
+            => LogMetadata.ValueTypes.Select(i => new TestCaseData { TypeArgs = [i.Type] }).ToArray();
+
+        [Test]
+        public void should_not_allocate()
+        {
+            var log = new Log("Foo");
+
+            _logMessage = LogMessage.CreateTestMessage(LogLevel.Info, _bufferLength, 32);
+            var loggedMessage = new LoggedMessage(1024, ZeroLogConfiguration.Default);
+
+            GcTester.ShouldNotAllocate(() =>
+            {
+                _logMessage.Initialize(log, LogLevel.Info);
+
+                _logMessage.Append("> ");
+
+                AppendChain(_logMessage, AllocationTestChain.Instance);
+                AppendValue(_logMessage, "Foo");
+                AppendValue(_logMessage, null);
+
+                AppendValue(_logMessage, 42);
+                AppendValue(_logMessage, (int?)42);
+                AppendValue(_logMessage, (int?)null);
+
+                AppendValue(_logMessage, DayOfWeek.Friday);
+                AppendValue(_logMessage, (DayOfWeek?)DayOfWeek.Friday);
+                AppendValue(_logMessage, (DayOfWeek?)null);
+
+                AppendValue(_logMessage, 42);
+
+                AppendValue(_logMessage, "X");
+                AppendValue(_logMessage, 42);
+
+                AppendValue(_logMessage, 42);
+
+                AppendValue(_logMessage, "Key");
+                AppendValue(_logMessage, 42);
+
+                _logMessage.Append('.');
+
+                loggedMessage.SetMessage(_logMessage);
+                _logMessage.IsTruncated.ShouldBeFalse();
+            });
+        }
 
         private abstract class TestChain() : LogMessage.InternalApi.Chain(LatestVersion);
 
@@ -206,6 +253,38 @@ partial class LogMessageTests
                 context.ConsumeNullableValueType<T>();
                 context.SetKeyString("NullKey");
                 context.ConsumeNullableValueType<T>();
+            }
+        }
+
+        private sealed class AllocationTestChain : TestChain
+        {
+            public static AllocationTestChain Instance { get; } = new();
+
+            protected override void Execute(ref ChainExecutionContext context)
+            {
+                context.ConsumeString();
+                context.ConsumeString();
+                context.WriteString("Bar");
+
+                context.ConsumeValueType<int>();
+                context.ConsumeNullableValueType<int>();
+                context.ConsumeNullableValueType<int>();
+
+                context.ConsumeEnum();
+                context.ConsumeNullableEnum();
+                context.ConsumeNullableEnum();
+
+                context.SetFormatString("X");
+                context.ConsumeValueType<int>();
+
+                context.ConsumeFormatString();
+                context.ConsumeValueType<int>();
+
+                context.SetKeyString("Key");
+                context.ConsumeValueType<int>();
+
+                context.ConsumeKeyString();
+                context.ConsumeValueType<int>();
             }
         }
     }
