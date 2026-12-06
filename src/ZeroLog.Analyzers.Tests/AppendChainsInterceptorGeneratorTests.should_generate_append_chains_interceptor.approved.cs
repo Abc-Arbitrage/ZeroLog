@@ -149,7 +149,7 @@ namespace ZeroLog.Generated
 
     file static class AppendChainInterceptors
     {
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/4wAAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor0(this global::ZeroLog.LogMessage log, string? value)
         {
@@ -157,7 +157,7 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/xoBAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor1(this global::ZeroLog.LogMessage log, string? value)
         {
@@ -165,7 +165,7 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/+gBAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor2(this global::ZeroLog.LogMessage log, string? value)
         {
@@ -173,7 +173,7 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/0MCAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor3(this global::ZeroLog.LogMessage log, string? value)
         {
@@ -181,7 +181,7 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/7YCAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor4(this global::ZeroLog.LogMessage log, string? value)
         {
@@ -189,7 +189,7 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/z0DAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor5(this global::ZeroLog.LogMessage log, string? value)
         {
@@ -197,7 +197,7 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/8gDAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor6(this global::ZeroLog.LogMessage log, int value)
         {
@@ -206,7 +206,7 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/1UEAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor7(this global::ZeroLog.LogMessage log, string? value)
         {
@@ -214,7 +214,7 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/9cEAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor8(this global::ZeroLog.LogMessage log, string? value)
         {
@@ -222,21 +222,21 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/+4DAAA=")]
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT//oBAAA=")]
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/0EBAAA=")]
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/10DAAA=")]
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/1UCAAA=")]
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/7AAAAA=")]
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/9ICAAA=")]
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/9IDAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor9(this global::ZeroLog.LogMessage log, string? value)
         {
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/zMBAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor10(this global::ZeroLog.LogMessage log, string? value)
         {
@@ -244,16 +244,16 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT//cEAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor11(this global::ZeroLog.LogMessage log, string key, string? value)
         {
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/+QDAAA=")]
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/6UAAAA=")]
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/8gCAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor12(this global::ZeroLog.LogMessage log, int value)
         {
@@ -261,7 +261,7 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/2cEAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor13(this global::ZeroLog.LogMessage log, int value, string format)
         {
@@ -269,7 +269,7 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/3YEAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor14(this global::ZeroLog.LogMessage log, int value, string format)
         {
@@ -278,7 +278,7 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/yYFAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor15(this global::ZeroLog.LogMessage log, string key, int value)
         {
@@ -286,7 +286,7 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/1MFAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor16(this global::ZeroLog.LogMessage log, string key, int value)
         {
@@ -295,8 +295,8 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT//sDAAA=")]
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/98CAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor17(this global::ZeroLog.LogMessage log, int? value)
         {
@@ -304,7 +304,7 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/08DAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor18(this global::ZeroLog.LogMessage log, global::System.DayOfWeek value)
         {
@@ -312,7 +312,7 @@ namespace ZeroLog.Generated
             return log;
         }
 
-        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(1, "XWkMidQU3NIyo7++sIcT/2oDAAA=")]
+        [global::System.Runtime.CompilerServices.InterceptsLocationAttribute(0, "...")]
         [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
         public static global::ZeroLog.LogMessage Interceptor19(this global::ZeroLog.LogMessage log, global::System.DayOfWeek? value)
         {

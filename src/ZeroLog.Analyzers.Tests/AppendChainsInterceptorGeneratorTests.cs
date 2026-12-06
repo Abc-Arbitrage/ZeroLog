@@ -1,6 +1,7 @@
 #if ROSLYN5_0_OR_GREATER
 
 using System.Diagnostics.CodeAnalysis;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.CodeAnalysis;
@@ -13,7 +14,7 @@ using ZeroLog.Analyzers.Tests.Support;
 namespace ZeroLog.Analyzers.Tests;
 
 [TestFixture]
-public class AppendChainsInterceptorGeneratorTests
+public partial class AppendChainsInterceptorGeneratorTests
 {
     [Test]
     public async Task should_generate_append_chains_interceptor()
@@ -100,11 +101,15 @@ public class AppendChainsInterceptorGeneratorTests
         generated.ShouldMatchApproved(
             cfg => cfg.WithFileExtension(".cs")
                       .LocateTestMethodUsingAttribute<TestAttribute>()
+                      .WithScrubber(i => ScrubRegex.Replace(i, """InterceptsLocationAttribute(0, "...")"""))
         );
 
         diagnostics.ShouldBeEmpty();
         outputCompilation.GetDiagnostics().ShouldBeEmpty();
     }
+
+    [GeneratedRegex("""InterceptsLocationAttribute\(\d+, "[^"]+"\)""")]
+    private static partial Regex ScrubRegex { get; }
 }
 
 #endif
