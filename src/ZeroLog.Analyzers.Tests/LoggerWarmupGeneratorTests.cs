@@ -94,7 +94,7 @@ public class LoggerWarmupGeneratorTests
             "TestAssembly",
             [CSharpSyntaxTree.ParseText(source, parseOptions)],
             [
-                .. await (referenceAssemblies ?? ReferenceAssemblies.Net.Net100).ResolveAsync(null, CancellationToken.None),
+                .. await (referenceAssemblies ?? Global.NetReferenceAssemblies).ResolveAsync(null, CancellationToken.None),
                 MetadataReference.CreateFromFile(typeof(LogManager).Assembly.Location)
             ],
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)

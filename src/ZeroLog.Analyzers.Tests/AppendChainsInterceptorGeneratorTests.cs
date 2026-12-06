@@ -6,7 +6,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
-using Microsoft.CodeAnalysis.Testing;
 using NUnit.Framework;
 using Shouldly;
 using ZeroLog.Analyzers.Tests.Support;
@@ -75,7 +74,7 @@ public partial class AppendChainsInterceptorGeneratorTests
             "TestAssembly",
             [CSharpSyntaxTree.ParseText(source, parseOptions)],
             [
-                .. await ReferenceAssemblies.Net.Net100.ResolveAsync(null, CancellationToken.None),
+                .. await Global.NetReferenceAssemblies.ResolveAsync(null, CancellationToken.None),
                 MetadataReference.CreateFromFile(typeof(LogManager).Assembly.Location)
             ],
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)

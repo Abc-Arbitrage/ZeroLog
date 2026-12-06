@@ -14,10 +14,12 @@
 
   <PropertyGroup Condition="'$(TargetFramework)' != ''">
     <TargetFrameworkIdentifier>.NETCoreApp</TargetFrameworkIdentifier>
-    <TargetFrameworkVersion>v10.0</TargetFrameworkVersion>
+
+    <TargetFrameworkVersion Condition="'$(TargetFramework)' == 'roslyn4.0'">v10.0</TargetFrameworkVersion>
+    <TargetFrameworkVersion Condition="'$(TargetFramework)' == 'roslyn5.0'">v11.0</TargetFrameworkVersion>
 
     <RoslynVersion Condition="'$(TargetFramework)' == 'roslyn4.0'">4.14.0</RoslynVersion>
-    <RoslynVersion Condition="'$(TargetFramework)' == 'roslyn5.0'">5.9.0</RoslynVersion>
+    <RoslynVersion Condition="'$(TargetFramework)' == 'roslyn5.0'">5.12.0</RoslynVersion>
     <RoslynTestingVersion>1.1.4</RoslynTestingVersion>
 
     <DefineConstants Condition="$([MSBuild]::VersionGreaterThanOrEquals('$(RoslynVersion)', '4.0'))">$(DefineConstants);ROSLYN4_0_OR_GREATER</DefineConstants>

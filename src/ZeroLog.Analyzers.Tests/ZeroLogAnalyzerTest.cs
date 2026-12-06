@@ -1,5 +1,4 @@
 using System.Diagnostics.CodeAnalysis;
-using System.IO;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CodeFixes;
 using Microsoft.CodeAnalysis.CSharp;
@@ -11,15 +10,9 @@ namespace ZeroLog.Analyzers.Tests;
 
 internal static class ZeroLogAnalyzerTest
 {
-    private static readonly ReferenceAssemblies _netReferenceAssemblies = new(
-        "net10.0",
-        new PackageIdentity("Microsoft.NETCore.App.Ref", "10.0.0"),
-        Path.Combine("ref", "net10.0")
-    );
-
     public static void ConfigureTest(AnalyzerTest<DefaultVerifier> test)
     {
-        test.ReferenceAssemblies = _netReferenceAssemblies;
+        test.ReferenceAssemblies = Global.NetReferenceAssemblies;
         test.TestState.AdditionalReferences.Add(typeof(LogManager).Assembly);
     }
 }
