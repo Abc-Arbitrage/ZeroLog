@@ -36,7 +36,6 @@ using ZeroLog.Tests.Support;
 
 namespace ZeroLog.Tests;
 
-[SuppressMessage("ReSharper", "RedundantCast")]
 partial class LogTests
 {
 <#
@@ -156,21 +155,21 @@ partial class LogTests
     [Test]
     public void should_log_<#= type.ArgumentTypeName #>_<#= logLevel #>()
     {
-        _log.<#= logLevel #>($"foo {TestValues.<#= type.ArgumentTypeName #>} bar");
+        _log.<#= logLevel #>($"foo {GetExampleValue<<#= type.TypeName #>>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.<#= logLevel #>);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.<#= type.ArgumentTypeName #>} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<<#= type.TypeName #>>()} bar"));
     }
 
     [Test]
     public void should_log_<#= type.ArgumentTypeName #>_<#= logLevel #>_nullable()
     {
-        _log.<#= logLevel #>($"foo {(<#= type.TypeName #>?)TestValues.<#= type.ArgumentTypeName #>} bar");
+        _log.<#= logLevel #>($"foo {(<#= type.TypeName #>?)GetExampleValue<<#= type.TypeName #>>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.<#= logLevel #>);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.<#= type.ArgumentTypeName #>} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<<#= type.TypeName #>>()} bar"));
     }
 
 <#
@@ -180,21 +179,21 @@ partial class LogTests
     [Test]
     public void should_log_<#= type.ArgumentTypeName #>_<#= logLevel #>_formatted()
     {
-        _log.<#= logLevel #>($"foo {TestValues.<#= type.ArgumentTypeName #>:<#= testFormats[type.ArgumentTypeName] #>} bar");
+        _log.<#= logLevel #>($"foo {GetExampleValue<<#= type.TypeName #>>():<#= testFormats[type.ArgumentTypeName] #>} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.<#= logLevel #>);
-        message.ToString().ShouldBe($"foo {TestValues.<#= type.ArgumentTypeName #>.ToString("<#= testFormats[type.ArgumentTypeName] #>", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<<#= type.TypeName #>>().ToString("<#= testFormats[type.ArgumentTypeName] #>", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_<#= type.ArgumentTypeName #>_<#= logLevel #>_nullable_formatted()
     {
-        _log.<#= logLevel #>($"foo {(<#= type.TypeName #>?)TestValues.<#= type.ArgumentTypeName #>:<#= testFormats[type.ArgumentTypeName] #>} bar");
+        _log.<#= logLevel #>($"foo {(<#= type.TypeName #>?)GetExampleValue<<#= type.TypeName #>>():<#= testFormats[type.ArgumentTypeName] #>} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.<#= logLevel #>);
-        message.ToString().ShouldBe($"foo {TestValues.<#= type.ArgumentTypeName #>.ToString("<#= testFormats[type.ArgumentTypeName] #>", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<<#= type.TypeName #>>().ToString("<#= testFormats[type.ArgumentTypeName] #>", CultureInfo.InvariantCulture)} bar");
     }
 
 <#
@@ -203,7 +202,8 @@ partial class LogTests
     [Test]
     public void should_not_allocate_<#= type.ArgumentTypeName #>_<#= logLevel #>()
     {
-        GcTester.ShouldNotAllocate(() => _log.<#= logLevel #>($"foo {TestValues.<#= type.ArgumentTypeName #>} bar"));
+        var testValue = GetExampleValue<<#= type.TypeName #>>();
+        GcTester.ShouldNotAllocate(() => _log.<#= logLevel #>($"foo {testValue} bar"));
     }
 
 <#

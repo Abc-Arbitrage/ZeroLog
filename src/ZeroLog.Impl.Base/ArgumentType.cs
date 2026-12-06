@@ -9,6 +9,7 @@ internal enum ArgumentType : byte
 
     String,
     Null,
+
     Char,
     Boolean,
 
@@ -22,6 +23,7 @@ internal enum ArgumentType : byte
     UInt64,
     IntPtr,
     UIntPtr,
+
     Single,
     Double,
     Decimal,

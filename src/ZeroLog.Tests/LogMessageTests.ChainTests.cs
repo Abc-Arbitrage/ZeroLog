@@ -92,25 +92,27 @@ partial class LogMessageTests
         }
 
         [Test]
-        [TestCaseSource(nameof(GetSupportedValueTypes))]
+        [TestCaseSource(nameof(SupportedValueTypes))]
         public void should_handle_value_type<T>()
             where T : unmanaged
         {
             _logMessage.Append("> ");
             AppendChain(_logMessage, new ValueTypeChain<T>());
 
-            AppendValue(_logMessage, default(T));
-            AppendValue(_logMessage, (T?)default(T));
+            var value = LogTests.GetExampleValue<T>();
+
+            AppendValue(_logMessage, value);
+            AppendValue(_logMessage, (T?)value);
             AppendValue(_logMessage, (T?)null);
 
-            AppendValue(_logMessage, default(T));
-            AppendValue(_logMessage, (T?)default(T));
+            AppendValue(_logMessage, value);
+            AppendValue(_logMessage, (T?)value);
             AppendValue(_logMessage, (T?)null);
             _logMessage.Append('.');
 
-            var str = default(T) is IFormattable formattable
+            var str = value is IFormattable formattable
                 ? formattable.ToString(null, CultureInfo.InvariantCulture)
-                : default(T).ToString();
+                : value.ToString();
 
             var loggedMessage = new LoggedMessage(256, ZeroLogConfiguration.Default);
             loggedMessage.SetMessage(_logMessage);
@@ -120,22 +122,22 @@ partial class LogMessageTests
             loggedMessage.KeyValues[0].Key.ShouldBe("Key");
             loggedMessage.KeyValues[0].ValueType.ShouldBe(typeof(T));
             loggedMessage.KeyValues[0].IsNull.ShouldBeFalse();
-            loggedMessage.KeyValues[0].TryGetValue(out T value).ShouldBeTrue();
-            value.ShouldBe(default);
+            loggedMessage.KeyValues[0].TryGetValue(out T value1).ShouldBeTrue();
+            value1.ShouldBe(value);
 
             loggedMessage.KeyValues[1].Key.ShouldBe("NullableKey");
             loggedMessage.KeyValues[1].ValueType.ShouldBe(typeof(T));
             loggedMessage.KeyValues[1].IsNull.ShouldBeFalse();
             loggedMessage.KeyValues[1].TryGetValue(out T value2).ShouldBeTrue();
-            value2.ShouldBe(default);
+            value2.ShouldBe(value);
 
             loggedMessage.KeyValues[2].Key.ShouldBe("NullKey");
             loggedMessage.KeyValues[2].ValueType.ShouldBeNull();
             loggedMessage.KeyValues[2].IsNull.ShouldBeTrue();
         }
 
-        public static TestCaseData[] GetSupportedValueTypes()
-            => LogMetadata.ValueTypes.Select(i => new TestCaseData { TypeArgs = [i.Type] }).ToArray();
+        public static readonly TestCaseData[] SupportedValueTypes
+            = [.. LogMetadata.ValueTypes.Select(i => new TestCaseData { TypeArgs = [i.Type] })];
 
         [Test]
         public void should_not_allocate()

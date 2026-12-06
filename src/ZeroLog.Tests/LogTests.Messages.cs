@@ -9,7 +9,6 @@ using ZeroLog.Tests.Support;
 
 namespace ZeroLog.Tests;
 
-[SuppressMessage("ReSharper", "RedundantCast")]
 partial class LogTests
 {
     [Test]
@@ -121,927 +120,948 @@ partial class LogTests
     [Test]
     public void should_log_Boolean_Trace()
     {
-        _log.Trace($"foo {TestValues.Boolean} bar");
+        _log.Trace($"foo {GetExampleValue<bool>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Boolean} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<bool>()} bar"));
     }
 
     [Test]
     public void should_log_Boolean_Trace_nullable()
     {
-        _log.Trace($"foo {(bool?)TestValues.Boolean} bar");
+        _log.Trace($"foo {(bool?)GetExampleValue<bool>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Boolean} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<bool>()} bar"));
     }
 
     [Test]
     public void should_not_allocate_Boolean_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.Boolean} bar"));
+        var testValue = GetExampleValue<bool>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Byte_Trace()
     {
-        _log.Trace($"foo {TestValues.Byte} bar");
+        _log.Trace($"foo {GetExampleValue<byte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Byte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<byte>()} bar"));
     }
 
     [Test]
     public void should_log_Byte_Trace_nullable()
     {
-        _log.Trace($"foo {(byte?)TestValues.Byte} bar");
+        _log.Trace($"foo {(byte?)GetExampleValue<byte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Byte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<byte>()} bar"));
     }
 
     [Test]
     public void should_log_Byte_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.Byte:X} bar");
+        _log.Trace($"foo {GetExampleValue<byte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Byte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<byte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Byte_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(byte?)TestValues.Byte:X} bar");
+        _log.Trace($"foo {(byte?)GetExampleValue<byte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Byte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<byte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Byte_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.Byte} bar"));
+        var testValue = GetExampleValue<byte>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_SByte_Trace()
     {
-        _log.Trace($"foo {TestValues.SByte} bar");
+        _log.Trace($"foo {GetExampleValue<sbyte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.SByte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<sbyte>()} bar"));
     }
 
     [Test]
     public void should_log_SByte_Trace_nullable()
     {
-        _log.Trace($"foo {(sbyte?)TestValues.SByte} bar");
+        _log.Trace($"foo {(sbyte?)GetExampleValue<sbyte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.SByte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<sbyte>()} bar"));
     }
 
     [Test]
     public void should_log_SByte_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.SByte:X} bar");
+        _log.Trace($"foo {GetExampleValue<sbyte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.SByte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<sbyte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_SByte_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(sbyte?)TestValues.SByte:X} bar");
+        _log.Trace($"foo {(sbyte?)GetExampleValue<sbyte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.SByte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<sbyte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_SByte_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.SByte} bar"));
+        var testValue = GetExampleValue<sbyte>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Char_Trace()
     {
-        _log.Trace($"foo {TestValues.Char} bar");
+        _log.Trace($"foo {GetExampleValue<char>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Char} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<char>()} bar"));
     }
 
     [Test]
     public void should_log_Char_Trace_nullable()
     {
-        _log.Trace($"foo {(char?)TestValues.Char} bar");
+        _log.Trace($"foo {(char?)GetExampleValue<char>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Char} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<char>()} bar"));
     }
 
     [Test]
     public void should_not_allocate_Char_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.Char} bar"));
+        var testValue = GetExampleValue<char>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int16_Trace()
     {
-        _log.Trace($"foo {TestValues.Int16} bar");
+        _log.Trace($"foo {GetExampleValue<short>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<short>()} bar"));
     }
 
     [Test]
     public void should_log_Int16_Trace_nullable()
     {
-        _log.Trace($"foo {(short?)TestValues.Int16} bar");
+        _log.Trace($"foo {(short?)GetExampleValue<short>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<short>()} bar"));
     }
 
     [Test]
     public void should_log_Int16_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.Int16:X} bar");
+        _log.Trace($"foo {GetExampleValue<short>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Int16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<short>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int16_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(short?)TestValues.Int16:X} bar");
+        _log.Trace($"foo {(short?)GetExampleValue<short>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Int16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<short>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int16_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.Int16} bar"));
+        var testValue = GetExampleValue<short>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Trace()
     {
-        _log.Trace($"foo {TestValues.UInt16} bar");
+        _log.Trace($"foo {GetExampleValue<ushort>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ushort>()} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Trace_nullable()
     {
-        _log.Trace($"foo {(ushort?)TestValues.UInt16} bar");
+        _log.Trace($"foo {(ushort?)GetExampleValue<ushort>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ushort>()} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.UInt16:X} bar");
+        _log.Trace($"foo {GetExampleValue<ushort>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.UInt16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ushort>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt16_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(ushort?)TestValues.UInt16:X} bar");
+        _log.Trace($"foo {(ushort?)GetExampleValue<ushort>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.UInt16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ushort>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt16_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.UInt16} bar"));
+        var testValue = GetExampleValue<ushort>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int32_Trace()
     {
-        _log.Trace($"foo {TestValues.Int32} bar");
+        _log.Trace($"foo {GetExampleValue<int>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<int>()} bar"));
     }
 
     [Test]
     public void should_log_Int32_Trace_nullable()
     {
-        _log.Trace($"foo {(int?)TestValues.Int32} bar");
+        _log.Trace($"foo {(int?)GetExampleValue<int>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<int>()} bar"));
     }
 
     [Test]
     public void should_log_Int32_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.Int32:X} bar");
+        _log.Trace($"foo {GetExampleValue<int>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Int32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<int>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int32_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(int?)TestValues.Int32:X} bar");
+        _log.Trace($"foo {(int?)GetExampleValue<int>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Int32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<int>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int32_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.Int32} bar"));
+        var testValue = GetExampleValue<int>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Trace()
     {
-        _log.Trace($"foo {TestValues.UInt32} bar");
+        _log.Trace($"foo {GetExampleValue<uint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<uint>()} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Trace_nullable()
     {
-        _log.Trace($"foo {(uint?)TestValues.UInt32} bar");
+        _log.Trace($"foo {(uint?)GetExampleValue<uint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<uint>()} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.UInt32:X} bar");
+        _log.Trace($"foo {GetExampleValue<uint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.UInt32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<uint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt32_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(uint?)TestValues.UInt32:X} bar");
+        _log.Trace($"foo {(uint?)GetExampleValue<uint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.UInt32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<uint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt32_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.UInt32} bar"));
+        var testValue = GetExampleValue<uint>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int64_Trace()
     {
-        _log.Trace($"foo {TestValues.Int64} bar");
+        _log.Trace($"foo {GetExampleValue<long>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<long>()} bar"));
     }
 
     [Test]
     public void should_log_Int64_Trace_nullable()
     {
-        _log.Trace($"foo {(long?)TestValues.Int64} bar");
+        _log.Trace($"foo {(long?)GetExampleValue<long>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<long>()} bar"));
     }
 
     [Test]
     public void should_log_Int64_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.Int64:X} bar");
+        _log.Trace($"foo {GetExampleValue<long>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Int64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<long>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int64_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(long?)TestValues.Int64:X} bar");
+        _log.Trace($"foo {(long?)GetExampleValue<long>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Int64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<long>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int64_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.Int64} bar"));
+        var testValue = GetExampleValue<long>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Trace()
     {
-        _log.Trace($"foo {TestValues.UInt64} bar");
+        _log.Trace($"foo {GetExampleValue<ulong>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ulong>()} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Trace_nullable()
     {
-        _log.Trace($"foo {(ulong?)TestValues.UInt64} bar");
+        _log.Trace($"foo {(ulong?)GetExampleValue<ulong>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ulong>()} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.UInt64:X} bar");
+        _log.Trace($"foo {GetExampleValue<ulong>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.UInt64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ulong>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt64_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(ulong?)TestValues.UInt64:X} bar");
+        _log.Trace($"foo {(ulong?)GetExampleValue<ulong>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.UInt64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ulong>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt64_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.UInt64} bar"));
+        var testValue = GetExampleValue<ulong>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Trace()
     {
-        _log.Trace($"foo {TestValues.IntPtr} bar");
+        _log.Trace($"foo {GetExampleValue<nint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.IntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nint>()} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Trace_nullable()
     {
-        _log.Trace($"foo {(nint?)TestValues.IntPtr} bar");
+        _log.Trace($"foo {(nint?)GetExampleValue<nint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.IntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nint>()} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.IntPtr:X} bar");
+        _log.Trace($"foo {GetExampleValue<nint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.IntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_IntPtr_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(nint?)TestValues.IntPtr:X} bar");
+        _log.Trace($"foo {(nint?)GetExampleValue<nint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.IntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_IntPtr_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.IntPtr} bar"));
+        var testValue = GetExampleValue<nint>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Trace()
     {
-        _log.Trace($"foo {TestValues.UIntPtr} bar");
+        _log.Trace($"foo {GetExampleValue<nuint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UIntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nuint>()} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Trace_nullable()
     {
-        _log.Trace($"foo {(nuint?)TestValues.UIntPtr} bar");
+        _log.Trace($"foo {(nuint?)GetExampleValue<nuint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UIntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nuint>()} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.UIntPtr:X} bar");
+        _log.Trace($"foo {GetExampleValue<nuint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.UIntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nuint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UIntPtr_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(nuint?)TestValues.UIntPtr:X} bar");
+        _log.Trace($"foo {(nuint?)GetExampleValue<nuint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.UIntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nuint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UIntPtr_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.UIntPtr} bar"));
+        var testValue = GetExampleValue<nuint>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Single_Trace()
     {
-        _log.Trace($"foo {TestValues.Single} bar");
+        _log.Trace($"foo {GetExampleValue<float>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Single} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<float>()} bar"));
     }
 
     [Test]
     public void should_log_Single_Trace_nullable()
     {
-        _log.Trace($"foo {(float?)TestValues.Single} bar");
+        _log.Trace($"foo {(float?)GetExampleValue<float>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Single} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<float>()} bar"));
     }
 
     [Test]
     public void should_log_Single_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.Single:F4} bar");
+        _log.Trace($"foo {GetExampleValue<float>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Single.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<float>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Single_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(float?)TestValues.Single:F4} bar");
+        _log.Trace($"foo {(float?)GetExampleValue<float>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Single.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<float>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Single_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.Single} bar"));
+        var testValue = GetExampleValue<float>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Double_Trace()
     {
-        _log.Trace($"foo {TestValues.Double} bar");
+        _log.Trace($"foo {GetExampleValue<double>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Double} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<double>()} bar"));
     }
 
     [Test]
     public void should_log_Double_Trace_nullable()
     {
-        _log.Trace($"foo {(double?)TestValues.Double} bar");
+        _log.Trace($"foo {(double?)GetExampleValue<double>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Double} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<double>()} bar"));
     }
 
     [Test]
     public void should_log_Double_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.Double:F4} bar");
+        _log.Trace($"foo {GetExampleValue<double>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Double.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<double>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Double_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(double?)TestValues.Double:F4} bar");
+        _log.Trace($"foo {(double?)GetExampleValue<double>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Double.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<double>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Double_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.Double} bar"));
+        var testValue = GetExampleValue<double>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Trace()
     {
-        _log.Trace($"foo {TestValues.Decimal} bar");
+        _log.Trace($"foo {GetExampleValue<decimal>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Decimal} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<decimal>()} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Trace_nullable()
     {
-        _log.Trace($"foo {(decimal?)TestValues.Decimal} bar");
+        _log.Trace($"foo {(decimal?)GetExampleValue<decimal>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Decimal} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<decimal>()} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.Decimal:F4} bar");
+        _log.Trace($"foo {GetExampleValue<decimal>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Decimal.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<decimal>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Decimal_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(decimal?)TestValues.Decimal:F4} bar");
+        _log.Trace($"foo {(decimal?)GetExampleValue<decimal>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Decimal.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<decimal>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Decimal_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.Decimal} bar"));
+        var testValue = GetExampleValue<decimal>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Guid_Trace()
     {
-        _log.Trace($"foo {TestValues.Guid} bar");
+        _log.Trace($"foo {GetExampleValue<Guid>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Guid} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<Guid>()} bar"));
     }
 
     [Test]
     public void should_log_Guid_Trace_nullable()
     {
-        _log.Trace($"foo {(Guid?)TestValues.Guid} bar");
+        _log.Trace($"foo {(Guid?)GetExampleValue<Guid>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Guid} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<Guid>()} bar"));
     }
 
     [Test]
     public void should_log_Guid_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.Guid:B} bar");
+        _log.Trace($"foo {GetExampleValue<Guid>():B} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Guid.ToString("B", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<Guid>().ToString("B", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Guid_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(Guid?)TestValues.Guid:B} bar");
+        _log.Trace($"foo {(Guid?)GetExampleValue<Guid>():B} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.Guid.ToString("B", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<Guid>().ToString("B", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Guid_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.Guid} bar"));
+        var testValue = GetExampleValue<Guid>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Trace()
     {
-        _log.Trace($"foo {TestValues.DateTime} bar");
+        _log.Trace($"foo {GetExampleValue<DateTime>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTime} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTime>()} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Trace_nullable()
     {
-        _log.Trace($"foo {(DateTime?)TestValues.DateTime} bar");
+        _log.Trace($"foo {(DateTime?)GetExampleValue<DateTime>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTime} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTime>()} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.DateTime:yyyy-MM-dd} bar");
+        _log.Trace($"foo {GetExampleValue<DateTime>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.DateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTime>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateTime_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(DateTime?)TestValues.DateTime:yyyy-MM-dd} bar");
+        _log.Trace($"foo {(DateTime?)GetExampleValue<DateTime>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.DateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTime>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateTime_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.DateTime} bar"));
+        var testValue = GetExampleValue<DateTime>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Trace()
     {
-        _log.Trace($"foo {TestValues.TimeSpan} bar");
+        _log.Trace($"foo {GetExampleValue<TimeSpan>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeSpan} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeSpan>()} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Trace_nullable()
     {
-        _log.Trace($"foo {(TimeSpan?)TestValues.TimeSpan} bar");
+        _log.Trace($"foo {(TimeSpan?)GetExampleValue<TimeSpan>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeSpan} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeSpan>()} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.TimeSpan:g} bar");
+        _log.Trace($"foo {GetExampleValue<TimeSpan>():g} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.TimeSpan.ToString("g", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeSpan>().ToString("g", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_TimeSpan_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(TimeSpan?)TestValues.TimeSpan:g} bar");
+        _log.Trace($"foo {(TimeSpan?)GetExampleValue<TimeSpan>():g} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.TimeSpan.ToString("g", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeSpan>().ToString("g", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_TimeSpan_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.TimeSpan} bar"));
+        var testValue = GetExampleValue<TimeSpan>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Trace()
     {
-        _log.Trace($"foo {TestValues.DateOnly} bar");
+        _log.Trace($"foo {GetExampleValue<DateOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateOnly>()} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Trace_nullable()
     {
-        _log.Trace($"foo {(DateOnly?)TestValues.DateOnly} bar");
+        _log.Trace($"foo {(DateOnly?)GetExampleValue<DateOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateOnly>()} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.DateOnly:yyyy-MM-dd} bar");
+        _log.Trace($"foo {GetExampleValue<DateOnly>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.DateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateOnly>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateOnly_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(DateOnly?)TestValues.DateOnly:yyyy-MM-dd} bar");
+        _log.Trace($"foo {(DateOnly?)GetExampleValue<DateOnly>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.DateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateOnly>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateOnly_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.DateOnly} bar"));
+        var testValue = GetExampleValue<DateOnly>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Trace()
     {
-        _log.Trace($"foo {TestValues.TimeOnly} bar");
+        _log.Trace($"foo {GetExampleValue<TimeOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeOnly>()} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Trace_nullable()
     {
-        _log.Trace($"foo {(TimeOnly?)TestValues.TimeOnly} bar");
+        _log.Trace($"foo {(TimeOnly?)GetExampleValue<TimeOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeOnly>()} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.TimeOnly:t} bar");
+        _log.Trace($"foo {GetExampleValue<TimeOnly>():t} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.TimeOnly.ToString("t", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeOnly>().ToString("t", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_TimeOnly_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(TimeOnly?)TestValues.TimeOnly:t} bar");
+        _log.Trace($"foo {(TimeOnly?)GetExampleValue<TimeOnly>():t} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.TimeOnly.ToString("t", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeOnly>().ToString("t", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_TimeOnly_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.TimeOnly} bar"));
+        var testValue = GetExampleValue<TimeOnly>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Trace()
     {
-        _log.Trace($"foo {TestValues.DateTimeOffset} bar");
+        _log.Trace($"foo {GetExampleValue<DateTimeOffset>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTimeOffset} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTimeOffset>()} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Trace_nullable()
     {
-        _log.Trace($"foo {(DateTimeOffset?)TestValues.DateTimeOffset} bar");
+        _log.Trace($"foo {(DateTimeOffset?)GetExampleValue<DateTimeOffset>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTimeOffset} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTimeOffset>()} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Trace_formatted()
     {
-        _log.Trace($"foo {TestValues.DateTimeOffset:o} bar");
+        _log.Trace($"foo {GetExampleValue<DateTimeOffset>():o} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.DateTimeOffset.ToString("o", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTimeOffset>().ToString("o", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateTimeOffset_Trace_nullable_formatted()
     {
-        _log.Trace($"foo {(DateTimeOffset?)TestValues.DateTimeOffset:o} bar");
+        _log.Trace($"foo {(DateTimeOffset?)GetExampleValue<DateTimeOffset>():o} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Trace);
-        message.ToString().ShouldBe($"foo {TestValues.DateTimeOffset.ToString("o", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTimeOffset>().ToString("o", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateTimeOffset_Trace()
     {
-        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {TestValues.DateTimeOffset} bar"));
+        var testValue = GetExampleValue<DateTimeOffset>();
+        GcTester.ShouldNotAllocate(() => _log.Trace($"foo {testValue} bar"));
     }
 
     [Test]
@@ -1195,927 +1215,948 @@ partial class LogTests
     [Test]
     public void should_log_Boolean_Debug()
     {
-        _log.Debug($"foo {TestValues.Boolean} bar");
+        _log.Debug($"foo {GetExampleValue<bool>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Boolean} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<bool>()} bar"));
     }
 
     [Test]
     public void should_log_Boolean_Debug_nullable()
     {
-        _log.Debug($"foo {(bool?)TestValues.Boolean} bar");
+        _log.Debug($"foo {(bool?)GetExampleValue<bool>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Boolean} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<bool>()} bar"));
     }
 
     [Test]
     public void should_not_allocate_Boolean_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.Boolean} bar"));
+        var testValue = GetExampleValue<bool>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Byte_Debug()
     {
-        _log.Debug($"foo {TestValues.Byte} bar");
+        _log.Debug($"foo {GetExampleValue<byte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Byte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<byte>()} bar"));
     }
 
     [Test]
     public void should_log_Byte_Debug_nullable()
     {
-        _log.Debug($"foo {(byte?)TestValues.Byte} bar");
+        _log.Debug($"foo {(byte?)GetExampleValue<byte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Byte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<byte>()} bar"));
     }
 
     [Test]
     public void should_log_Byte_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.Byte:X} bar");
+        _log.Debug($"foo {GetExampleValue<byte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Byte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<byte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Byte_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(byte?)TestValues.Byte:X} bar");
+        _log.Debug($"foo {(byte?)GetExampleValue<byte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Byte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<byte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Byte_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.Byte} bar"));
+        var testValue = GetExampleValue<byte>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_SByte_Debug()
     {
-        _log.Debug($"foo {TestValues.SByte} bar");
+        _log.Debug($"foo {GetExampleValue<sbyte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.SByte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<sbyte>()} bar"));
     }
 
     [Test]
     public void should_log_SByte_Debug_nullable()
     {
-        _log.Debug($"foo {(sbyte?)TestValues.SByte} bar");
+        _log.Debug($"foo {(sbyte?)GetExampleValue<sbyte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.SByte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<sbyte>()} bar"));
     }
 
     [Test]
     public void should_log_SByte_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.SByte:X} bar");
+        _log.Debug($"foo {GetExampleValue<sbyte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.SByte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<sbyte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_SByte_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(sbyte?)TestValues.SByte:X} bar");
+        _log.Debug($"foo {(sbyte?)GetExampleValue<sbyte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.SByte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<sbyte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_SByte_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.SByte} bar"));
+        var testValue = GetExampleValue<sbyte>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Char_Debug()
     {
-        _log.Debug($"foo {TestValues.Char} bar");
+        _log.Debug($"foo {GetExampleValue<char>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Char} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<char>()} bar"));
     }
 
     [Test]
     public void should_log_Char_Debug_nullable()
     {
-        _log.Debug($"foo {(char?)TestValues.Char} bar");
+        _log.Debug($"foo {(char?)GetExampleValue<char>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Char} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<char>()} bar"));
     }
 
     [Test]
     public void should_not_allocate_Char_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.Char} bar"));
+        var testValue = GetExampleValue<char>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int16_Debug()
     {
-        _log.Debug($"foo {TestValues.Int16} bar");
+        _log.Debug($"foo {GetExampleValue<short>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<short>()} bar"));
     }
 
     [Test]
     public void should_log_Int16_Debug_nullable()
     {
-        _log.Debug($"foo {(short?)TestValues.Int16} bar");
+        _log.Debug($"foo {(short?)GetExampleValue<short>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<short>()} bar"));
     }
 
     [Test]
     public void should_log_Int16_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.Int16:X} bar");
+        _log.Debug($"foo {GetExampleValue<short>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Int16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<short>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int16_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(short?)TestValues.Int16:X} bar");
+        _log.Debug($"foo {(short?)GetExampleValue<short>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Int16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<short>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int16_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.Int16} bar"));
+        var testValue = GetExampleValue<short>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Debug()
     {
-        _log.Debug($"foo {TestValues.UInt16} bar");
+        _log.Debug($"foo {GetExampleValue<ushort>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ushort>()} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Debug_nullable()
     {
-        _log.Debug($"foo {(ushort?)TestValues.UInt16} bar");
+        _log.Debug($"foo {(ushort?)GetExampleValue<ushort>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ushort>()} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.UInt16:X} bar");
+        _log.Debug($"foo {GetExampleValue<ushort>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.UInt16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ushort>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt16_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(ushort?)TestValues.UInt16:X} bar");
+        _log.Debug($"foo {(ushort?)GetExampleValue<ushort>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.UInt16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ushort>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt16_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.UInt16} bar"));
+        var testValue = GetExampleValue<ushort>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int32_Debug()
     {
-        _log.Debug($"foo {TestValues.Int32} bar");
+        _log.Debug($"foo {GetExampleValue<int>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<int>()} bar"));
     }
 
     [Test]
     public void should_log_Int32_Debug_nullable()
     {
-        _log.Debug($"foo {(int?)TestValues.Int32} bar");
+        _log.Debug($"foo {(int?)GetExampleValue<int>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<int>()} bar"));
     }
 
     [Test]
     public void should_log_Int32_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.Int32:X} bar");
+        _log.Debug($"foo {GetExampleValue<int>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Int32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<int>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int32_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(int?)TestValues.Int32:X} bar");
+        _log.Debug($"foo {(int?)GetExampleValue<int>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Int32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<int>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int32_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.Int32} bar"));
+        var testValue = GetExampleValue<int>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Debug()
     {
-        _log.Debug($"foo {TestValues.UInt32} bar");
+        _log.Debug($"foo {GetExampleValue<uint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<uint>()} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Debug_nullable()
     {
-        _log.Debug($"foo {(uint?)TestValues.UInt32} bar");
+        _log.Debug($"foo {(uint?)GetExampleValue<uint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<uint>()} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.UInt32:X} bar");
+        _log.Debug($"foo {GetExampleValue<uint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.UInt32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<uint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt32_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(uint?)TestValues.UInt32:X} bar");
+        _log.Debug($"foo {(uint?)GetExampleValue<uint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.UInt32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<uint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt32_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.UInt32} bar"));
+        var testValue = GetExampleValue<uint>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int64_Debug()
     {
-        _log.Debug($"foo {TestValues.Int64} bar");
+        _log.Debug($"foo {GetExampleValue<long>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<long>()} bar"));
     }
 
     [Test]
     public void should_log_Int64_Debug_nullable()
     {
-        _log.Debug($"foo {(long?)TestValues.Int64} bar");
+        _log.Debug($"foo {(long?)GetExampleValue<long>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<long>()} bar"));
     }
 
     [Test]
     public void should_log_Int64_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.Int64:X} bar");
+        _log.Debug($"foo {GetExampleValue<long>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Int64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<long>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int64_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(long?)TestValues.Int64:X} bar");
+        _log.Debug($"foo {(long?)GetExampleValue<long>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Int64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<long>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int64_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.Int64} bar"));
+        var testValue = GetExampleValue<long>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Debug()
     {
-        _log.Debug($"foo {TestValues.UInt64} bar");
+        _log.Debug($"foo {GetExampleValue<ulong>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ulong>()} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Debug_nullable()
     {
-        _log.Debug($"foo {(ulong?)TestValues.UInt64} bar");
+        _log.Debug($"foo {(ulong?)GetExampleValue<ulong>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ulong>()} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.UInt64:X} bar");
+        _log.Debug($"foo {GetExampleValue<ulong>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.UInt64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ulong>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt64_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(ulong?)TestValues.UInt64:X} bar");
+        _log.Debug($"foo {(ulong?)GetExampleValue<ulong>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.UInt64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ulong>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt64_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.UInt64} bar"));
+        var testValue = GetExampleValue<ulong>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Debug()
     {
-        _log.Debug($"foo {TestValues.IntPtr} bar");
+        _log.Debug($"foo {GetExampleValue<nint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.IntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nint>()} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Debug_nullable()
     {
-        _log.Debug($"foo {(nint?)TestValues.IntPtr} bar");
+        _log.Debug($"foo {(nint?)GetExampleValue<nint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.IntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nint>()} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.IntPtr:X} bar");
+        _log.Debug($"foo {GetExampleValue<nint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.IntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_IntPtr_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(nint?)TestValues.IntPtr:X} bar");
+        _log.Debug($"foo {(nint?)GetExampleValue<nint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.IntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_IntPtr_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.IntPtr} bar"));
+        var testValue = GetExampleValue<nint>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Debug()
     {
-        _log.Debug($"foo {TestValues.UIntPtr} bar");
+        _log.Debug($"foo {GetExampleValue<nuint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UIntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nuint>()} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Debug_nullable()
     {
-        _log.Debug($"foo {(nuint?)TestValues.UIntPtr} bar");
+        _log.Debug($"foo {(nuint?)GetExampleValue<nuint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UIntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nuint>()} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.UIntPtr:X} bar");
+        _log.Debug($"foo {GetExampleValue<nuint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.UIntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nuint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UIntPtr_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(nuint?)TestValues.UIntPtr:X} bar");
+        _log.Debug($"foo {(nuint?)GetExampleValue<nuint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.UIntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nuint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UIntPtr_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.UIntPtr} bar"));
+        var testValue = GetExampleValue<nuint>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Single_Debug()
     {
-        _log.Debug($"foo {TestValues.Single} bar");
+        _log.Debug($"foo {GetExampleValue<float>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Single} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<float>()} bar"));
     }
 
     [Test]
     public void should_log_Single_Debug_nullable()
     {
-        _log.Debug($"foo {(float?)TestValues.Single} bar");
+        _log.Debug($"foo {(float?)GetExampleValue<float>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Single} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<float>()} bar"));
     }
 
     [Test]
     public void should_log_Single_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.Single:F4} bar");
+        _log.Debug($"foo {GetExampleValue<float>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Single.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<float>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Single_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(float?)TestValues.Single:F4} bar");
+        _log.Debug($"foo {(float?)GetExampleValue<float>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Single.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<float>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Single_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.Single} bar"));
+        var testValue = GetExampleValue<float>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Double_Debug()
     {
-        _log.Debug($"foo {TestValues.Double} bar");
+        _log.Debug($"foo {GetExampleValue<double>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Double} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<double>()} bar"));
     }
 
     [Test]
     public void should_log_Double_Debug_nullable()
     {
-        _log.Debug($"foo {(double?)TestValues.Double} bar");
+        _log.Debug($"foo {(double?)GetExampleValue<double>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Double} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<double>()} bar"));
     }
 
     [Test]
     public void should_log_Double_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.Double:F4} bar");
+        _log.Debug($"foo {GetExampleValue<double>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Double.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<double>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Double_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(double?)TestValues.Double:F4} bar");
+        _log.Debug($"foo {(double?)GetExampleValue<double>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Double.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<double>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Double_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.Double} bar"));
+        var testValue = GetExampleValue<double>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Debug()
     {
-        _log.Debug($"foo {TestValues.Decimal} bar");
+        _log.Debug($"foo {GetExampleValue<decimal>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Decimal} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<decimal>()} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Debug_nullable()
     {
-        _log.Debug($"foo {(decimal?)TestValues.Decimal} bar");
+        _log.Debug($"foo {(decimal?)GetExampleValue<decimal>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Decimal} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<decimal>()} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.Decimal:F4} bar");
+        _log.Debug($"foo {GetExampleValue<decimal>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Decimal.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<decimal>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Decimal_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(decimal?)TestValues.Decimal:F4} bar");
+        _log.Debug($"foo {(decimal?)GetExampleValue<decimal>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Decimal.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<decimal>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Decimal_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.Decimal} bar"));
+        var testValue = GetExampleValue<decimal>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Guid_Debug()
     {
-        _log.Debug($"foo {TestValues.Guid} bar");
+        _log.Debug($"foo {GetExampleValue<Guid>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Guid} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<Guid>()} bar"));
     }
 
     [Test]
     public void should_log_Guid_Debug_nullable()
     {
-        _log.Debug($"foo {(Guid?)TestValues.Guid} bar");
+        _log.Debug($"foo {(Guid?)GetExampleValue<Guid>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Guid} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<Guid>()} bar"));
     }
 
     [Test]
     public void should_log_Guid_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.Guid:B} bar");
+        _log.Debug($"foo {GetExampleValue<Guid>():B} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Guid.ToString("B", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<Guid>().ToString("B", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Guid_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(Guid?)TestValues.Guid:B} bar");
+        _log.Debug($"foo {(Guid?)GetExampleValue<Guid>():B} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.Guid.ToString("B", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<Guid>().ToString("B", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Guid_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.Guid} bar"));
+        var testValue = GetExampleValue<Guid>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Debug()
     {
-        _log.Debug($"foo {TestValues.DateTime} bar");
+        _log.Debug($"foo {GetExampleValue<DateTime>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTime} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTime>()} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Debug_nullable()
     {
-        _log.Debug($"foo {(DateTime?)TestValues.DateTime} bar");
+        _log.Debug($"foo {(DateTime?)GetExampleValue<DateTime>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTime} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTime>()} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.DateTime:yyyy-MM-dd} bar");
+        _log.Debug($"foo {GetExampleValue<DateTime>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.DateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTime>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateTime_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(DateTime?)TestValues.DateTime:yyyy-MM-dd} bar");
+        _log.Debug($"foo {(DateTime?)GetExampleValue<DateTime>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.DateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTime>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateTime_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.DateTime} bar"));
+        var testValue = GetExampleValue<DateTime>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Debug()
     {
-        _log.Debug($"foo {TestValues.TimeSpan} bar");
+        _log.Debug($"foo {GetExampleValue<TimeSpan>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeSpan} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeSpan>()} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Debug_nullable()
     {
-        _log.Debug($"foo {(TimeSpan?)TestValues.TimeSpan} bar");
+        _log.Debug($"foo {(TimeSpan?)GetExampleValue<TimeSpan>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeSpan} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeSpan>()} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.TimeSpan:g} bar");
+        _log.Debug($"foo {GetExampleValue<TimeSpan>():g} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.TimeSpan.ToString("g", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeSpan>().ToString("g", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_TimeSpan_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(TimeSpan?)TestValues.TimeSpan:g} bar");
+        _log.Debug($"foo {(TimeSpan?)GetExampleValue<TimeSpan>():g} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.TimeSpan.ToString("g", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeSpan>().ToString("g", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_TimeSpan_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.TimeSpan} bar"));
+        var testValue = GetExampleValue<TimeSpan>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Debug()
     {
-        _log.Debug($"foo {TestValues.DateOnly} bar");
+        _log.Debug($"foo {GetExampleValue<DateOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateOnly>()} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Debug_nullable()
     {
-        _log.Debug($"foo {(DateOnly?)TestValues.DateOnly} bar");
+        _log.Debug($"foo {(DateOnly?)GetExampleValue<DateOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateOnly>()} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.DateOnly:yyyy-MM-dd} bar");
+        _log.Debug($"foo {GetExampleValue<DateOnly>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.DateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateOnly>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateOnly_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(DateOnly?)TestValues.DateOnly:yyyy-MM-dd} bar");
+        _log.Debug($"foo {(DateOnly?)GetExampleValue<DateOnly>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.DateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateOnly>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateOnly_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.DateOnly} bar"));
+        var testValue = GetExampleValue<DateOnly>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Debug()
     {
-        _log.Debug($"foo {TestValues.TimeOnly} bar");
+        _log.Debug($"foo {GetExampleValue<TimeOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeOnly>()} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Debug_nullable()
     {
-        _log.Debug($"foo {(TimeOnly?)TestValues.TimeOnly} bar");
+        _log.Debug($"foo {(TimeOnly?)GetExampleValue<TimeOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeOnly>()} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.TimeOnly:t} bar");
+        _log.Debug($"foo {GetExampleValue<TimeOnly>():t} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.TimeOnly.ToString("t", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeOnly>().ToString("t", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_TimeOnly_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(TimeOnly?)TestValues.TimeOnly:t} bar");
+        _log.Debug($"foo {(TimeOnly?)GetExampleValue<TimeOnly>():t} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.TimeOnly.ToString("t", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeOnly>().ToString("t", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_TimeOnly_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.TimeOnly} bar"));
+        var testValue = GetExampleValue<TimeOnly>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Debug()
     {
-        _log.Debug($"foo {TestValues.DateTimeOffset} bar");
+        _log.Debug($"foo {GetExampleValue<DateTimeOffset>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTimeOffset} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTimeOffset>()} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Debug_nullable()
     {
-        _log.Debug($"foo {(DateTimeOffset?)TestValues.DateTimeOffset} bar");
+        _log.Debug($"foo {(DateTimeOffset?)GetExampleValue<DateTimeOffset>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTimeOffset} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTimeOffset>()} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Debug_formatted()
     {
-        _log.Debug($"foo {TestValues.DateTimeOffset:o} bar");
+        _log.Debug($"foo {GetExampleValue<DateTimeOffset>():o} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.DateTimeOffset.ToString("o", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTimeOffset>().ToString("o", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateTimeOffset_Debug_nullable_formatted()
     {
-        _log.Debug($"foo {(DateTimeOffset?)TestValues.DateTimeOffset:o} bar");
+        _log.Debug($"foo {(DateTimeOffset?)GetExampleValue<DateTimeOffset>():o} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Debug);
-        message.ToString().ShouldBe($"foo {TestValues.DateTimeOffset.ToString("o", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTimeOffset>().ToString("o", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateTimeOffset_Debug()
     {
-        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {TestValues.DateTimeOffset} bar"));
+        var testValue = GetExampleValue<DateTimeOffset>();
+        GcTester.ShouldNotAllocate(() => _log.Debug($"foo {testValue} bar"));
     }
 
     [Test]
@@ -2269,927 +2310,948 @@ partial class LogTests
     [Test]
     public void should_log_Boolean_Info()
     {
-        _log.Info($"foo {TestValues.Boolean} bar");
+        _log.Info($"foo {GetExampleValue<bool>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Boolean} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<bool>()} bar"));
     }
 
     [Test]
     public void should_log_Boolean_Info_nullable()
     {
-        _log.Info($"foo {(bool?)TestValues.Boolean} bar");
+        _log.Info($"foo {(bool?)GetExampleValue<bool>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Boolean} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<bool>()} bar"));
     }
 
     [Test]
     public void should_not_allocate_Boolean_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.Boolean} bar"));
+        var testValue = GetExampleValue<bool>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Byte_Info()
     {
-        _log.Info($"foo {TestValues.Byte} bar");
+        _log.Info($"foo {GetExampleValue<byte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Byte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<byte>()} bar"));
     }
 
     [Test]
     public void should_log_Byte_Info_nullable()
     {
-        _log.Info($"foo {(byte?)TestValues.Byte} bar");
+        _log.Info($"foo {(byte?)GetExampleValue<byte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Byte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<byte>()} bar"));
     }
 
     [Test]
     public void should_log_Byte_Info_formatted()
     {
-        _log.Info($"foo {TestValues.Byte:X} bar");
+        _log.Info($"foo {GetExampleValue<byte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Byte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<byte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Byte_Info_nullable_formatted()
     {
-        _log.Info($"foo {(byte?)TestValues.Byte:X} bar");
+        _log.Info($"foo {(byte?)GetExampleValue<byte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Byte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<byte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Byte_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.Byte} bar"));
+        var testValue = GetExampleValue<byte>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_SByte_Info()
     {
-        _log.Info($"foo {TestValues.SByte} bar");
+        _log.Info($"foo {GetExampleValue<sbyte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.SByte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<sbyte>()} bar"));
     }
 
     [Test]
     public void should_log_SByte_Info_nullable()
     {
-        _log.Info($"foo {(sbyte?)TestValues.SByte} bar");
+        _log.Info($"foo {(sbyte?)GetExampleValue<sbyte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.SByte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<sbyte>()} bar"));
     }
 
     [Test]
     public void should_log_SByte_Info_formatted()
     {
-        _log.Info($"foo {TestValues.SByte:X} bar");
+        _log.Info($"foo {GetExampleValue<sbyte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.SByte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<sbyte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_SByte_Info_nullable_formatted()
     {
-        _log.Info($"foo {(sbyte?)TestValues.SByte:X} bar");
+        _log.Info($"foo {(sbyte?)GetExampleValue<sbyte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.SByte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<sbyte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_SByte_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.SByte} bar"));
+        var testValue = GetExampleValue<sbyte>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Char_Info()
     {
-        _log.Info($"foo {TestValues.Char} bar");
+        _log.Info($"foo {GetExampleValue<char>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Char} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<char>()} bar"));
     }
 
     [Test]
     public void should_log_Char_Info_nullable()
     {
-        _log.Info($"foo {(char?)TestValues.Char} bar");
+        _log.Info($"foo {(char?)GetExampleValue<char>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Char} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<char>()} bar"));
     }
 
     [Test]
     public void should_not_allocate_Char_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.Char} bar"));
+        var testValue = GetExampleValue<char>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int16_Info()
     {
-        _log.Info($"foo {TestValues.Int16} bar");
+        _log.Info($"foo {GetExampleValue<short>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<short>()} bar"));
     }
 
     [Test]
     public void should_log_Int16_Info_nullable()
     {
-        _log.Info($"foo {(short?)TestValues.Int16} bar");
+        _log.Info($"foo {(short?)GetExampleValue<short>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<short>()} bar"));
     }
 
     [Test]
     public void should_log_Int16_Info_formatted()
     {
-        _log.Info($"foo {TestValues.Int16:X} bar");
+        _log.Info($"foo {GetExampleValue<short>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Int16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<short>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int16_Info_nullable_formatted()
     {
-        _log.Info($"foo {(short?)TestValues.Int16:X} bar");
+        _log.Info($"foo {(short?)GetExampleValue<short>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Int16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<short>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int16_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.Int16} bar"));
+        var testValue = GetExampleValue<short>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Info()
     {
-        _log.Info($"foo {TestValues.UInt16} bar");
+        _log.Info($"foo {GetExampleValue<ushort>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ushort>()} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Info_nullable()
     {
-        _log.Info($"foo {(ushort?)TestValues.UInt16} bar");
+        _log.Info($"foo {(ushort?)GetExampleValue<ushort>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ushort>()} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Info_formatted()
     {
-        _log.Info($"foo {TestValues.UInt16:X} bar");
+        _log.Info($"foo {GetExampleValue<ushort>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.UInt16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ushort>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt16_Info_nullable_formatted()
     {
-        _log.Info($"foo {(ushort?)TestValues.UInt16:X} bar");
+        _log.Info($"foo {(ushort?)GetExampleValue<ushort>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.UInt16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ushort>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt16_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.UInt16} bar"));
+        var testValue = GetExampleValue<ushort>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int32_Info()
     {
-        _log.Info($"foo {TestValues.Int32} bar");
+        _log.Info($"foo {GetExampleValue<int>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<int>()} bar"));
     }
 
     [Test]
     public void should_log_Int32_Info_nullable()
     {
-        _log.Info($"foo {(int?)TestValues.Int32} bar");
+        _log.Info($"foo {(int?)GetExampleValue<int>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<int>()} bar"));
     }
 
     [Test]
     public void should_log_Int32_Info_formatted()
     {
-        _log.Info($"foo {TestValues.Int32:X} bar");
+        _log.Info($"foo {GetExampleValue<int>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Int32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<int>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int32_Info_nullable_formatted()
     {
-        _log.Info($"foo {(int?)TestValues.Int32:X} bar");
+        _log.Info($"foo {(int?)GetExampleValue<int>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Int32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<int>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int32_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.Int32} bar"));
+        var testValue = GetExampleValue<int>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Info()
     {
-        _log.Info($"foo {TestValues.UInt32} bar");
+        _log.Info($"foo {GetExampleValue<uint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<uint>()} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Info_nullable()
     {
-        _log.Info($"foo {(uint?)TestValues.UInt32} bar");
+        _log.Info($"foo {(uint?)GetExampleValue<uint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<uint>()} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Info_formatted()
     {
-        _log.Info($"foo {TestValues.UInt32:X} bar");
+        _log.Info($"foo {GetExampleValue<uint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.UInt32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<uint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt32_Info_nullable_formatted()
     {
-        _log.Info($"foo {(uint?)TestValues.UInt32:X} bar");
+        _log.Info($"foo {(uint?)GetExampleValue<uint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.UInt32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<uint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt32_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.UInt32} bar"));
+        var testValue = GetExampleValue<uint>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int64_Info()
     {
-        _log.Info($"foo {TestValues.Int64} bar");
+        _log.Info($"foo {GetExampleValue<long>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<long>()} bar"));
     }
 
     [Test]
     public void should_log_Int64_Info_nullable()
     {
-        _log.Info($"foo {(long?)TestValues.Int64} bar");
+        _log.Info($"foo {(long?)GetExampleValue<long>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<long>()} bar"));
     }
 
     [Test]
     public void should_log_Int64_Info_formatted()
     {
-        _log.Info($"foo {TestValues.Int64:X} bar");
+        _log.Info($"foo {GetExampleValue<long>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Int64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<long>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int64_Info_nullable_formatted()
     {
-        _log.Info($"foo {(long?)TestValues.Int64:X} bar");
+        _log.Info($"foo {(long?)GetExampleValue<long>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Int64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<long>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int64_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.Int64} bar"));
+        var testValue = GetExampleValue<long>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Info()
     {
-        _log.Info($"foo {TestValues.UInt64} bar");
+        _log.Info($"foo {GetExampleValue<ulong>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ulong>()} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Info_nullable()
     {
-        _log.Info($"foo {(ulong?)TestValues.UInt64} bar");
+        _log.Info($"foo {(ulong?)GetExampleValue<ulong>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ulong>()} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Info_formatted()
     {
-        _log.Info($"foo {TestValues.UInt64:X} bar");
+        _log.Info($"foo {GetExampleValue<ulong>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.UInt64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ulong>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt64_Info_nullable_formatted()
     {
-        _log.Info($"foo {(ulong?)TestValues.UInt64:X} bar");
+        _log.Info($"foo {(ulong?)GetExampleValue<ulong>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.UInt64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ulong>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt64_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.UInt64} bar"));
+        var testValue = GetExampleValue<ulong>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Info()
     {
-        _log.Info($"foo {TestValues.IntPtr} bar");
+        _log.Info($"foo {GetExampleValue<nint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.IntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nint>()} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Info_nullable()
     {
-        _log.Info($"foo {(nint?)TestValues.IntPtr} bar");
+        _log.Info($"foo {(nint?)GetExampleValue<nint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.IntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nint>()} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Info_formatted()
     {
-        _log.Info($"foo {TestValues.IntPtr:X} bar");
+        _log.Info($"foo {GetExampleValue<nint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.IntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_IntPtr_Info_nullable_formatted()
     {
-        _log.Info($"foo {(nint?)TestValues.IntPtr:X} bar");
+        _log.Info($"foo {(nint?)GetExampleValue<nint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.IntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_IntPtr_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.IntPtr} bar"));
+        var testValue = GetExampleValue<nint>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Info()
     {
-        _log.Info($"foo {TestValues.UIntPtr} bar");
+        _log.Info($"foo {GetExampleValue<nuint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UIntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nuint>()} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Info_nullable()
     {
-        _log.Info($"foo {(nuint?)TestValues.UIntPtr} bar");
+        _log.Info($"foo {(nuint?)GetExampleValue<nuint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UIntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nuint>()} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Info_formatted()
     {
-        _log.Info($"foo {TestValues.UIntPtr:X} bar");
+        _log.Info($"foo {GetExampleValue<nuint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.UIntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nuint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UIntPtr_Info_nullable_formatted()
     {
-        _log.Info($"foo {(nuint?)TestValues.UIntPtr:X} bar");
+        _log.Info($"foo {(nuint?)GetExampleValue<nuint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.UIntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nuint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UIntPtr_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.UIntPtr} bar"));
+        var testValue = GetExampleValue<nuint>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Single_Info()
     {
-        _log.Info($"foo {TestValues.Single} bar");
+        _log.Info($"foo {GetExampleValue<float>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Single} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<float>()} bar"));
     }
 
     [Test]
     public void should_log_Single_Info_nullable()
     {
-        _log.Info($"foo {(float?)TestValues.Single} bar");
+        _log.Info($"foo {(float?)GetExampleValue<float>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Single} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<float>()} bar"));
     }
 
     [Test]
     public void should_log_Single_Info_formatted()
     {
-        _log.Info($"foo {TestValues.Single:F4} bar");
+        _log.Info($"foo {GetExampleValue<float>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Single.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<float>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Single_Info_nullable_formatted()
     {
-        _log.Info($"foo {(float?)TestValues.Single:F4} bar");
+        _log.Info($"foo {(float?)GetExampleValue<float>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Single.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<float>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Single_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.Single} bar"));
+        var testValue = GetExampleValue<float>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Double_Info()
     {
-        _log.Info($"foo {TestValues.Double} bar");
+        _log.Info($"foo {GetExampleValue<double>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Double} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<double>()} bar"));
     }
 
     [Test]
     public void should_log_Double_Info_nullable()
     {
-        _log.Info($"foo {(double?)TestValues.Double} bar");
+        _log.Info($"foo {(double?)GetExampleValue<double>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Double} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<double>()} bar"));
     }
 
     [Test]
     public void should_log_Double_Info_formatted()
     {
-        _log.Info($"foo {TestValues.Double:F4} bar");
+        _log.Info($"foo {GetExampleValue<double>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Double.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<double>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Double_Info_nullable_formatted()
     {
-        _log.Info($"foo {(double?)TestValues.Double:F4} bar");
+        _log.Info($"foo {(double?)GetExampleValue<double>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Double.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<double>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Double_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.Double} bar"));
+        var testValue = GetExampleValue<double>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Info()
     {
-        _log.Info($"foo {TestValues.Decimal} bar");
+        _log.Info($"foo {GetExampleValue<decimal>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Decimal} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<decimal>()} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Info_nullable()
     {
-        _log.Info($"foo {(decimal?)TestValues.Decimal} bar");
+        _log.Info($"foo {(decimal?)GetExampleValue<decimal>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Decimal} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<decimal>()} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Info_formatted()
     {
-        _log.Info($"foo {TestValues.Decimal:F4} bar");
+        _log.Info($"foo {GetExampleValue<decimal>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Decimal.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<decimal>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Decimal_Info_nullable_formatted()
     {
-        _log.Info($"foo {(decimal?)TestValues.Decimal:F4} bar");
+        _log.Info($"foo {(decimal?)GetExampleValue<decimal>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Decimal.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<decimal>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Decimal_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.Decimal} bar"));
+        var testValue = GetExampleValue<decimal>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Guid_Info()
     {
-        _log.Info($"foo {TestValues.Guid} bar");
+        _log.Info($"foo {GetExampleValue<Guid>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Guid} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<Guid>()} bar"));
     }
 
     [Test]
     public void should_log_Guid_Info_nullable()
     {
-        _log.Info($"foo {(Guid?)TestValues.Guid} bar");
+        _log.Info($"foo {(Guid?)GetExampleValue<Guid>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Guid} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<Guid>()} bar"));
     }
 
     [Test]
     public void should_log_Guid_Info_formatted()
     {
-        _log.Info($"foo {TestValues.Guid:B} bar");
+        _log.Info($"foo {GetExampleValue<Guid>():B} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Guid.ToString("B", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<Guid>().ToString("B", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Guid_Info_nullable_formatted()
     {
-        _log.Info($"foo {(Guid?)TestValues.Guid:B} bar");
+        _log.Info($"foo {(Guid?)GetExampleValue<Guid>():B} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.Guid.ToString("B", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<Guid>().ToString("B", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Guid_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.Guid} bar"));
+        var testValue = GetExampleValue<Guid>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Info()
     {
-        _log.Info($"foo {TestValues.DateTime} bar");
+        _log.Info($"foo {GetExampleValue<DateTime>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTime} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTime>()} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Info_nullable()
     {
-        _log.Info($"foo {(DateTime?)TestValues.DateTime} bar");
+        _log.Info($"foo {(DateTime?)GetExampleValue<DateTime>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTime} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTime>()} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Info_formatted()
     {
-        _log.Info($"foo {TestValues.DateTime:yyyy-MM-dd} bar");
+        _log.Info($"foo {GetExampleValue<DateTime>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.DateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTime>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateTime_Info_nullable_formatted()
     {
-        _log.Info($"foo {(DateTime?)TestValues.DateTime:yyyy-MM-dd} bar");
+        _log.Info($"foo {(DateTime?)GetExampleValue<DateTime>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.DateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTime>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateTime_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.DateTime} bar"));
+        var testValue = GetExampleValue<DateTime>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Info()
     {
-        _log.Info($"foo {TestValues.TimeSpan} bar");
+        _log.Info($"foo {GetExampleValue<TimeSpan>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeSpan} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeSpan>()} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Info_nullable()
     {
-        _log.Info($"foo {(TimeSpan?)TestValues.TimeSpan} bar");
+        _log.Info($"foo {(TimeSpan?)GetExampleValue<TimeSpan>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeSpan} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeSpan>()} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Info_formatted()
     {
-        _log.Info($"foo {TestValues.TimeSpan:g} bar");
+        _log.Info($"foo {GetExampleValue<TimeSpan>():g} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.TimeSpan.ToString("g", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeSpan>().ToString("g", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_TimeSpan_Info_nullable_formatted()
     {
-        _log.Info($"foo {(TimeSpan?)TestValues.TimeSpan:g} bar");
+        _log.Info($"foo {(TimeSpan?)GetExampleValue<TimeSpan>():g} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.TimeSpan.ToString("g", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeSpan>().ToString("g", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_TimeSpan_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.TimeSpan} bar"));
+        var testValue = GetExampleValue<TimeSpan>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Info()
     {
-        _log.Info($"foo {TestValues.DateOnly} bar");
+        _log.Info($"foo {GetExampleValue<DateOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateOnly>()} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Info_nullable()
     {
-        _log.Info($"foo {(DateOnly?)TestValues.DateOnly} bar");
+        _log.Info($"foo {(DateOnly?)GetExampleValue<DateOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateOnly>()} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Info_formatted()
     {
-        _log.Info($"foo {TestValues.DateOnly:yyyy-MM-dd} bar");
+        _log.Info($"foo {GetExampleValue<DateOnly>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.DateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateOnly>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateOnly_Info_nullable_formatted()
     {
-        _log.Info($"foo {(DateOnly?)TestValues.DateOnly:yyyy-MM-dd} bar");
+        _log.Info($"foo {(DateOnly?)GetExampleValue<DateOnly>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.DateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateOnly>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateOnly_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.DateOnly} bar"));
+        var testValue = GetExampleValue<DateOnly>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Info()
     {
-        _log.Info($"foo {TestValues.TimeOnly} bar");
+        _log.Info($"foo {GetExampleValue<TimeOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeOnly>()} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Info_nullable()
     {
-        _log.Info($"foo {(TimeOnly?)TestValues.TimeOnly} bar");
+        _log.Info($"foo {(TimeOnly?)GetExampleValue<TimeOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeOnly>()} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Info_formatted()
     {
-        _log.Info($"foo {TestValues.TimeOnly:t} bar");
+        _log.Info($"foo {GetExampleValue<TimeOnly>():t} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.TimeOnly.ToString("t", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeOnly>().ToString("t", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_TimeOnly_Info_nullable_formatted()
     {
-        _log.Info($"foo {(TimeOnly?)TestValues.TimeOnly:t} bar");
+        _log.Info($"foo {(TimeOnly?)GetExampleValue<TimeOnly>():t} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.TimeOnly.ToString("t", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeOnly>().ToString("t", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_TimeOnly_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.TimeOnly} bar"));
+        var testValue = GetExampleValue<TimeOnly>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Info()
     {
-        _log.Info($"foo {TestValues.DateTimeOffset} bar");
+        _log.Info($"foo {GetExampleValue<DateTimeOffset>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTimeOffset} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTimeOffset>()} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Info_nullable()
     {
-        _log.Info($"foo {(DateTimeOffset?)TestValues.DateTimeOffset} bar");
+        _log.Info($"foo {(DateTimeOffset?)GetExampleValue<DateTimeOffset>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTimeOffset} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTimeOffset>()} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Info_formatted()
     {
-        _log.Info($"foo {TestValues.DateTimeOffset:o} bar");
+        _log.Info($"foo {GetExampleValue<DateTimeOffset>():o} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.DateTimeOffset.ToString("o", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTimeOffset>().ToString("o", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateTimeOffset_Info_nullable_formatted()
     {
-        _log.Info($"foo {(DateTimeOffset?)TestValues.DateTimeOffset:o} bar");
+        _log.Info($"foo {(DateTimeOffset?)GetExampleValue<DateTimeOffset>():o} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Info);
-        message.ToString().ShouldBe($"foo {TestValues.DateTimeOffset.ToString("o", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTimeOffset>().ToString("o", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateTimeOffset_Info()
     {
-        GcTester.ShouldNotAllocate(() => _log.Info($"foo {TestValues.DateTimeOffset} bar"));
+        var testValue = GetExampleValue<DateTimeOffset>();
+        GcTester.ShouldNotAllocate(() => _log.Info($"foo {testValue} bar"));
     }
 
     [Test]
@@ -3343,927 +3405,948 @@ partial class LogTests
     [Test]
     public void should_log_Boolean_Warn()
     {
-        _log.Warn($"foo {TestValues.Boolean} bar");
+        _log.Warn($"foo {GetExampleValue<bool>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Boolean} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<bool>()} bar"));
     }
 
     [Test]
     public void should_log_Boolean_Warn_nullable()
     {
-        _log.Warn($"foo {(bool?)TestValues.Boolean} bar");
+        _log.Warn($"foo {(bool?)GetExampleValue<bool>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Boolean} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<bool>()} bar"));
     }
 
     [Test]
     public void should_not_allocate_Boolean_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.Boolean} bar"));
+        var testValue = GetExampleValue<bool>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Byte_Warn()
     {
-        _log.Warn($"foo {TestValues.Byte} bar");
+        _log.Warn($"foo {GetExampleValue<byte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Byte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<byte>()} bar"));
     }
 
     [Test]
     public void should_log_Byte_Warn_nullable()
     {
-        _log.Warn($"foo {(byte?)TestValues.Byte} bar");
+        _log.Warn($"foo {(byte?)GetExampleValue<byte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Byte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<byte>()} bar"));
     }
 
     [Test]
     public void should_log_Byte_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.Byte:X} bar");
+        _log.Warn($"foo {GetExampleValue<byte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Byte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<byte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Byte_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(byte?)TestValues.Byte:X} bar");
+        _log.Warn($"foo {(byte?)GetExampleValue<byte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Byte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<byte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Byte_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.Byte} bar"));
+        var testValue = GetExampleValue<byte>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_SByte_Warn()
     {
-        _log.Warn($"foo {TestValues.SByte} bar");
+        _log.Warn($"foo {GetExampleValue<sbyte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.SByte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<sbyte>()} bar"));
     }
 
     [Test]
     public void should_log_SByte_Warn_nullable()
     {
-        _log.Warn($"foo {(sbyte?)TestValues.SByte} bar");
+        _log.Warn($"foo {(sbyte?)GetExampleValue<sbyte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.SByte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<sbyte>()} bar"));
     }
 
     [Test]
     public void should_log_SByte_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.SByte:X} bar");
+        _log.Warn($"foo {GetExampleValue<sbyte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.SByte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<sbyte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_SByte_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(sbyte?)TestValues.SByte:X} bar");
+        _log.Warn($"foo {(sbyte?)GetExampleValue<sbyte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.SByte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<sbyte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_SByte_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.SByte} bar"));
+        var testValue = GetExampleValue<sbyte>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Char_Warn()
     {
-        _log.Warn($"foo {TestValues.Char} bar");
+        _log.Warn($"foo {GetExampleValue<char>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Char} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<char>()} bar"));
     }
 
     [Test]
     public void should_log_Char_Warn_nullable()
     {
-        _log.Warn($"foo {(char?)TestValues.Char} bar");
+        _log.Warn($"foo {(char?)GetExampleValue<char>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Char} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<char>()} bar"));
     }
 
     [Test]
     public void should_not_allocate_Char_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.Char} bar"));
+        var testValue = GetExampleValue<char>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int16_Warn()
     {
-        _log.Warn($"foo {TestValues.Int16} bar");
+        _log.Warn($"foo {GetExampleValue<short>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<short>()} bar"));
     }
 
     [Test]
     public void should_log_Int16_Warn_nullable()
     {
-        _log.Warn($"foo {(short?)TestValues.Int16} bar");
+        _log.Warn($"foo {(short?)GetExampleValue<short>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<short>()} bar"));
     }
 
     [Test]
     public void should_log_Int16_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.Int16:X} bar");
+        _log.Warn($"foo {GetExampleValue<short>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Int16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<short>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int16_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(short?)TestValues.Int16:X} bar");
+        _log.Warn($"foo {(short?)GetExampleValue<short>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Int16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<short>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int16_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.Int16} bar"));
+        var testValue = GetExampleValue<short>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Warn()
     {
-        _log.Warn($"foo {TestValues.UInt16} bar");
+        _log.Warn($"foo {GetExampleValue<ushort>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ushort>()} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Warn_nullable()
     {
-        _log.Warn($"foo {(ushort?)TestValues.UInt16} bar");
+        _log.Warn($"foo {(ushort?)GetExampleValue<ushort>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ushort>()} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.UInt16:X} bar");
+        _log.Warn($"foo {GetExampleValue<ushort>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.UInt16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ushort>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt16_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(ushort?)TestValues.UInt16:X} bar");
+        _log.Warn($"foo {(ushort?)GetExampleValue<ushort>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.UInt16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ushort>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt16_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.UInt16} bar"));
+        var testValue = GetExampleValue<ushort>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int32_Warn()
     {
-        _log.Warn($"foo {TestValues.Int32} bar");
+        _log.Warn($"foo {GetExampleValue<int>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<int>()} bar"));
     }
 
     [Test]
     public void should_log_Int32_Warn_nullable()
     {
-        _log.Warn($"foo {(int?)TestValues.Int32} bar");
+        _log.Warn($"foo {(int?)GetExampleValue<int>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<int>()} bar"));
     }
 
     [Test]
     public void should_log_Int32_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.Int32:X} bar");
+        _log.Warn($"foo {GetExampleValue<int>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Int32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<int>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int32_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(int?)TestValues.Int32:X} bar");
+        _log.Warn($"foo {(int?)GetExampleValue<int>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Int32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<int>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int32_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.Int32} bar"));
+        var testValue = GetExampleValue<int>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Warn()
     {
-        _log.Warn($"foo {TestValues.UInt32} bar");
+        _log.Warn($"foo {GetExampleValue<uint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<uint>()} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Warn_nullable()
     {
-        _log.Warn($"foo {(uint?)TestValues.UInt32} bar");
+        _log.Warn($"foo {(uint?)GetExampleValue<uint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<uint>()} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.UInt32:X} bar");
+        _log.Warn($"foo {GetExampleValue<uint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.UInt32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<uint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt32_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(uint?)TestValues.UInt32:X} bar");
+        _log.Warn($"foo {(uint?)GetExampleValue<uint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.UInt32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<uint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt32_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.UInt32} bar"));
+        var testValue = GetExampleValue<uint>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int64_Warn()
     {
-        _log.Warn($"foo {TestValues.Int64} bar");
+        _log.Warn($"foo {GetExampleValue<long>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<long>()} bar"));
     }
 
     [Test]
     public void should_log_Int64_Warn_nullable()
     {
-        _log.Warn($"foo {(long?)TestValues.Int64} bar");
+        _log.Warn($"foo {(long?)GetExampleValue<long>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<long>()} bar"));
     }
 
     [Test]
     public void should_log_Int64_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.Int64:X} bar");
+        _log.Warn($"foo {GetExampleValue<long>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Int64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<long>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int64_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(long?)TestValues.Int64:X} bar");
+        _log.Warn($"foo {(long?)GetExampleValue<long>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Int64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<long>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int64_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.Int64} bar"));
+        var testValue = GetExampleValue<long>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Warn()
     {
-        _log.Warn($"foo {TestValues.UInt64} bar");
+        _log.Warn($"foo {GetExampleValue<ulong>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ulong>()} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Warn_nullable()
     {
-        _log.Warn($"foo {(ulong?)TestValues.UInt64} bar");
+        _log.Warn($"foo {(ulong?)GetExampleValue<ulong>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ulong>()} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.UInt64:X} bar");
+        _log.Warn($"foo {GetExampleValue<ulong>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.UInt64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ulong>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt64_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(ulong?)TestValues.UInt64:X} bar");
+        _log.Warn($"foo {(ulong?)GetExampleValue<ulong>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.UInt64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ulong>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt64_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.UInt64} bar"));
+        var testValue = GetExampleValue<ulong>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Warn()
     {
-        _log.Warn($"foo {TestValues.IntPtr} bar");
+        _log.Warn($"foo {GetExampleValue<nint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.IntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nint>()} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Warn_nullable()
     {
-        _log.Warn($"foo {(nint?)TestValues.IntPtr} bar");
+        _log.Warn($"foo {(nint?)GetExampleValue<nint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.IntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nint>()} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.IntPtr:X} bar");
+        _log.Warn($"foo {GetExampleValue<nint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.IntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_IntPtr_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(nint?)TestValues.IntPtr:X} bar");
+        _log.Warn($"foo {(nint?)GetExampleValue<nint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.IntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_IntPtr_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.IntPtr} bar"));
+        var testValue = GetExampleValue<nint>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Warn()
     {
-        _log.Warn($"foo {TestValues.UIntPtr} bar");
+        _log.Warn($"foo {GetExampleValue<nuint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UIntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nuint>()} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Warn_nullable()
     {
-        _log.Warn($"foo {(nuint?)TestValues.UIntPtr} bar");
+        _log.Warn($"foo {(nuint?)GetExampleValue<nuint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UIntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nuint>()} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.UIntPtr:X} bar");
+        _log.Warn($"foo {GetExampleValue<nuint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.UIntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nuint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UIntPtr_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(nuint?)TestValues.UIntPtr:X} bar");
+        _log.Warn($"foo {(nuint?)GetExampleValue<nuint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.UIntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nuint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UIntPtr_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.UIntPtr} bar"));
+        var testValue = GetExampleValue<nuint>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Single_Warn()
     {
-        _log.Warn($"foo {TestValues.Single} bar");
+        _log.Warn($"foo {GetExampleValue<float>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Single} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<float>()} bar"));
     }
 
     [Test]
     public void should_log_Single_Warn_nullable()
     {
-        _log.Warn($"foo {(float?)TestValues.Single} bar");
+        _log.Warn($"foo {(float?)GetExampleValue<float>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Single} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<float>()} bar"));
     }
 
     [Test]
     public void should_log_Single_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.Single:F4} bar");
+        _log.Warn($"foo {GetExampleValue<float>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Single.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<float>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Single_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(float?)TestValues.Single:F4} bar");
+        _log.Warn($"foo {(float?)GetExampleValue<float>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Single.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<float>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Single_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.Single} bar"));
+        var testValue = GetExampleValue<float>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Double_Warn()
     {
-        _log.Warn($"foo {TestValues.Double} bar");
+        _log.Warn($"foo {GetExampleValue<double>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Double} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<double>()} bar"));
     }
 
     [Test]
     public void should_log_Double_Warn_nullable()
     {
-        _log.Warn($"foo {(double?)TestValues.Double} bar");
+        _log.Warn($"foo {(double?)GetExampleValue<double>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Double} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<double>()} bar"));
     }
 
     [Test]
     public void should_log_Double_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.Double:F4} bar");
+        _log.Warn($"foo {GetExampleValue<double>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Double.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<double>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Double_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(double?)TestValues.Double:F4} bar");
+        _log.Warn($"foo {(double?)GetExampleValue<double>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Double.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<double>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Double_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.Double} bar"));
+        var testValue = GetExampleValue<double>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Warn()
     {
-        _log.Warn($"foo {TestValues.Decimal} bar");
+        _log.Warn($"foo {GetExampleValue<decimal>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Decimal} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<decimal>()} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Warn_nullable()
     {
-        _log.Warn($"foo {(decimal?)TestValues.Decimal} bar");
+        _log.Warn($"foo {(decimal?)GetExampleValue<decimal>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Decimal} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<decimal>()} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.Decimal:F4} bar");
+        _log.Warn($"foo {GetExampleValue<decimal>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Decimal.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<decimal>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Decimal_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(decimal?)TestValues.Decimal:F4} bar");
+        _log.Warn($"foo {(decimal?)GetExampleValue<decimal>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Decimal.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<decimal>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Decimal_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.Decimal} bar"));
+        var testValue = GetExampleValue<decimal>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Guid_Warn()
     {
-        _log.Warn($"foo {TestValues.Guid} bar");
+        _log.Warn($"foo {GetExampleValue<Guid>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Guid} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<Guid>()} bar"));
     }
 
     [Test]
     public void should_log_Guid_Warn_nullable()
     {
-        _log.Warn($"foo {(Guid?)TestValues.Guid} bar");
+        _log.Warn($"foo {(Guid?)GetExampleValue<Guid>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Guid} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<Guid>()} bar"));
     }
 
     [Test]
     public void should_log_Guid_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.Guid:B} bar");
+        _log.Warn($"foo {GetExampleValue<Guid>():B} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Guid.ToString("B", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<Guid>().ToString("B", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Guid_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(Guid?)TestValues.Guid:B} bar");
+        _log.Warn($"foo {(Guid?)GetExampleValue<Guid>():B} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.Guid.ToString("B", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<Guid>().ToString("B", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Guid_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.Guid} bar"));
+        var testValue = GetExampleValue<Guid>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Warn()
     {
-        _log.Warn($"foo {TestValues.DateTime} bar");
+        _log.Warn($"foo {GetExampleValue<DateTime>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTime} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTime>()} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Warn_nullable()
     {
-        _log.Warn($"foo {(DateTime?)TestValues.DateTime} bar");
+        _log.Warn($"foo {(DateTime?)GetExampleValue<DateTime>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTime} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTime>()} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.DateTime:yyyy-MM-dd} bar");
+        _log.Warn($"foo {GetExampleValue<DateTime>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.DateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTime>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateTime_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(DateTime?)TestValues.DateTime:yyyy-MM-dd} bar");
+        _log.Warn($"foo {(DateTime?)GetExampleValue<DateTime>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.DateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTime>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateTime_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.DateTime} bar"));
+        var testValue = GetExampleValue<DateTime>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Warn()
     {
-        _log.Warn($"foo {TestValues.TimeSpan} bar");
+        _log.Warn($"foo {GetExampleValue<TimeSpan>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeSpan} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeSpan>()} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Warn_nullable()
     {
-        _log.Warn($"foo {(TimeSpan?)TestValues.TimeSpan} bar");
+        _log.Warn($"foo {(TimeSpan?)GetExampleValue<TimeSpan>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeSpan} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeSpan>()} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.TimeSpan:g} bar");
+        _log.Warn($"foo {GetExampleValue<TimeSpan>():g} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.TimeSpan.ToString("g", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeSpan>().ToString("g", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_TimeSpan_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(TimeSpan?)TestValues.TimeSpan:g} bar");
+        _log.Warn($"foo {(TimeSpan?)GetExampleValue<TimeSpan>():g} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.TimeSpan.ToString("g", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeSpan>().ToString("g", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_TimeSpan_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.TimeSpan} bar"));
+        var testValue = GetExampleValue<TimeSpan>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Warn()
     {
-        _log.Warn($"foo {TestValues.DateOnly} bar");
+        _log.Warn($"foo {GetExampleValue<DateOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateOnly>()} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Warn_nullable()
     {
-        _log.Warn($"foo {(DateOnly?)TestValues.DateOnly} bar");
+        _log.Warn($"foo {(DateOnly?)GetExampleValue<DateOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateOnly>()} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.DateOnly:yyyy-MM-dd} bar");
+        _log.Warn($"foo {GetExampleValue<DateOnly>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.DateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateOnly>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateOnly_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(DateOnly?)TestValues.DateOnly:yyyy-MM-dd} bar");
+        _log.Warn($"foo {(DateOnly?)GetExampleValue<DateOnly>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.DateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateOnly>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateOnly_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.DateOnly} bar"));
+        var testValue = GetExampleValue<DateOnly>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Warn()
     {
-        _log.Warn($"foo {TestValues.TimeOnly} bar");
+        _log.Warn($"foo {GetExampleValue<TimeOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeOnly>()} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Warn_nullable()
     {
-        _log.Warn($"foo {(TimeOnly?)TestValues.TimeOnly} bar");
+        _log.Warn($"foo {(TimeOnly?)GetExampleValue<TimeOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeOnly>()} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.TimeOnly:t} bar");
+        _log.Warn($"foo {GetExampleValue<TimeOnly>():t} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.TimeOnly.ToString("t", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeOnly>().ToString("t", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_TimeOnly_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(TimeOnly?)TestValues.TimeOnly:t} bar");
+        _log.Warn($"foo {(TimeOnly?)GetExampleValue<TimeOnly>():t} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.TimeOnly.ToString("t", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeOnly>().ToString("t", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_TimeOnly_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.TimeOnly} bar"));
+        var testValue = GetExampleValue<TimeOnly>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Warn()
     {
-        _log.Warn($"foo {TestValues.DateTimeOffset} bar");
+        _log.Warn($"foo {GetExampleValue<DateTimeOffset>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTimeOffset} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTimeOffset>()} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Warn_nullable()
     {
-        _log.Warn($"foo {(DateTimeOffset?)TestValues.DateTimeOffset} bar");
+        _log.Warn($"foo {(DateTimeOffset?)GetExampleValue<DateTimeOffset>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTimeOffset} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTimeOffset>()} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Warn_formatted()
     {
-        _log.Warn($"foo {TestValues.DateTimeOffset:o} bar");
+        _log.Warn($"foo {GetExampleValue<DateTimeOffset>():o} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.DateTimeOffset.ToString("o", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTimeOffset>().ToString("o", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateTimeOffset_Warn_nullable_formatted()
     {
-        _log.Warn($"foo {(DateTimeOffset?)TestValues.DateTimeOffset:o} bar");
+        _log.Warn($"foo {(DateTimeOffset?)GetExampleValue<DateTimeOffset>():o} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Warn);
-        message.ToString().ShouldBe($"foo {TestValues.DateTimeOffset.ToString("o", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTimeOffset>().ToString("o", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateTimeOffset_Warn()
     {
-        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {TestValues.DateTimeOffset} bar"));
+        var testValue = GetExampleValue<DateTimeOffset>();
+        GcTester.ShouldNotAllocate(() => _log.Warn($"foo {testValue} bar"));
     }
 
     [Test]
@@ -4417,927 +4500,948 @@ partial class LogTests
     [Test]
     public void should_log_Boolean_Error()
     {
-        _log.Error($"foo {TestValues.Boolean} bar");
+        _log.Error($"foo {GetExampleValue<bool>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Boolean} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<bool>()} bar"));
     }
 
     [Test]
     public void should_log_Boolean_Error_nullable()
     {
-        _log.Error($"foo {(bool?)TestValues.Boolean} bar");
+        _log.Error($"foo {(bool?)GetExampleValue<bool>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Boolean} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<bool>()} bar"));
     }
 
     [Test]
     public void should_not_allocate_Boolean_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.Boolean} bar"));
+        var testValue = GetExampleValue<bool>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Byte_Error()
     {
-        _log.Error($"foo {TestValues.Byte} bar");
+        _log.Error($"foo {GetExampleValue<byte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Byte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<byte>()} bar"));
     }
 
     [Test]
     public void should_log_Byte_Error_nullable()
     {
-        _log.Error($"foo {(byte?)TestValues.Byte} bar");
+        _log.Error($"foo {(byte?)GetExampleValue<byte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Byte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<byte>()} bar"));
     }
 
     [Test]
     public void should_log_Byte_Error_formatted()
     {
-        _log.Error($"foo {TestValues.Byte:X} bar");
+        _log.Error($"foo {GetExampleValue<byte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Byte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<byte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Byte_Error_nullable_formatted()
     {
-        _log.Error($"foo {(byte?)TestValues.Byte:X} bar");
+        _log.Error($"foo {(byte?)GetExampleValue<byte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Byte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<byte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Byte_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.Byte} bar"));
+        var testValue = GetExampleValue<byte>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_SByte_Error()
     {
-        _log.Error($"foo {TestValues.SByte} bar");
+        _log.Error($"foo {GetExampleValue<sbyte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.SByte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<sbyte>()} bar"));
     }
 
     [Test]
     public void should_log_SByte_Error_nullable()
     {
-        _log.Error($"foo {(sbyte?)TestValues.SByte} bar");
+        _log.Error($"foo {(sbyte?)GetExampleValue<sbyte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.SByte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<sbyte>()} bar"));
     }
 
     [Test]
     public void should_log_SByte_Error_formatted()
     {
-        _log.Error($"foo {TestValues.SByte:X} bar");
+        _log.Error($"foo {GetExampleValue<sbyte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.SByte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<sbyte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_SByte_Error_nullable_formatted()
     {
-        _log.Error($"foo {(sbyte?)TestValues.SByte:X} bar");
+        _log.Error($"foo {(sbyte?)GetExampleValue<sbyte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.SByte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<sbyte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_SByte_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.SByte} bar"));
+        var testValue = GetExampleValue<sbyte>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Char_Error()
     {
-        _log.Error($"foo {TestValues.Char} bar");
+        _log.Error($"foo {GetExampleValue<char>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Char} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<char>()} bar"));
     }
 
     [Test]
     public void should_log_Char_Error_nullable()
     {
-        _log.Error($"foo {(char?)TestValues.Char} bar");
+        _log.Error($"foo {(char?)GetExampleValue<char>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Char} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<char>()} bar"));
     }
 
     [Test]
     public void should_not_allocate_Char_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.Char} bar"));
+        var testValue = GetExampleValue<char>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int16_Error()
     {
-        _log.Error($"foo {TestValues.Int16} bar");
+        _log.Error($"foo {GetExampleValue<short>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<short>()} bar"));
     }
 
     [Test]
     public void should_log_Int16_Error_nullable()
     {
-        _log.Error($"foo {(short?)TestValues.Int16} bar");
+        _log.Error($"foo {(short?)GetExampleValue<short>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<short>()} bar"));
     }
 
     [Test]
     public void should_log_Int16_Error_formatted()
     {
-        _log.Error($"foo {TestValues.Int16:X} bar");
+        _log.Error($"foo {GetExampleValue<short>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Int16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<short>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int16_Error_nullable_formatted()
     {
-        _log.Error($"foo {(short?)TestValues.Int16:X} bar");
+        _log.Error($"foo {(short?)GetExampleValue<short>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Int16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<short>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int16_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.Int16} bar"));
+        var testValue = GetExampleValue<short>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Error()
     {
-        _log.Error($"foo {TestValues.UInt16} bar");
+        _log.Error($"foo {GetExampleValue<ushort>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ushort>()} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Error_nullable()
     {
-        _log.Error($"foo {(ushort?)TestValues.UInt16} bar");
+        _log.Error($"foo {(ushort?)GetExampleValue<ushort>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ushort>()} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Error_formatted()
     {
-        _log.Error($"foo {TestValues.UInt16:X} bar");
+        _log.Error($"foo {GetExampleValue<ushort>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.UInt16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ushort>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt16_Error_nullable_formatted()
     {
-        _log.Error($"foo {(ushort?)TestValues.UInt16:X} bar");
+        _log.Error($"foo {(ushort?)GetExampleValue<ushort>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.UInt16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ushort>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt16_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.UInt16} bar"));
+        var testValue = GetExampleValue<ushort>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int32_Error()
     {
-        _log.Error($"foo {TestValues.Int32} bar");
+        _log.Error($"foo {GetExampleValue<int>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<int>()} bar"));
     }
 
     [Test]
     public void should_log_Int32_Error_nullable()
     {
-        _log.Error($"foo {(int?)TestValues.Int32} bar");
+        _log.Error($"foo {(int?)GetExampleValue<int>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<int>()} bar"));
     }
 
     [Test]
     public void should_log_Int32_Error_formatted()
     {
-        _log.Error($"foo {TestValues.Int32:X} bar");
+        _log.Error($"foo {GetExampleValue<int>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Int32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<int>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int32_Error_nullable_formatted()
     {
-        _log.Error($"foo {(int?)TestValues.Int32:X} bar");
+        _log.Error($"foo {(int?)GetExampleValue<int>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Int32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<int>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int32_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.Int32} bar"));
+        var testValue = GetExampleValue<int>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Error()
     {
-        _log.Error($"foo {TestValues.UInt32} bar");
+        _log.Error($"foo {GetExampleValue<uint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<uint>()} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Error_nullable()
     {
-        _log.Error($"foo {(uint?)TestValues.UInt32} bar");
+        _log.Error($"foo {(uint?)GetExampleValue<uint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<uint>()} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Error_formatted()
     {
-        _log.Error($"foo {TestValues.UInt32:X} bar");
+        _log.Error($"foo {GetExampleValue<uint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.UInt32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<uint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt32_Error_nullable_formatted()
     {
-        _log.Error($"foo {(uint?)TestValues.UInt32:X} bar");
+        _log.Error($"foo {(uint?)GetExampleValue<uint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.UInt32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<uint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt32_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.UInt32} bar"));
+        var testValue = GetExampleValue<uint>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int64_Error()
     {
-        _log.Error($"foo {TestValues.Int64} bar");
+        _log.Error($"foo {GetExampleValue<long>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<long>()} bar"));
     }
 
     [Test]
     public void should_log_Int64_Error_nullable()
     {
-        _log.Error($"foo {(long?)TestValues.Int64} bar");
+        _log.Error($"foo {(long?)GetExampleValue<long>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<long>()} bar"));
     }
 
     [Test]
     public void should_log_Int64_Error_formatted()
     {
-        _log.Error($"foo {TestValues.Int64:X} bar");
+        _log.Error($"foo {GetExampleValue<long>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Int64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<long>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int64_Error_nullable_formatted()
     {
-        _log.Error($"foo {(long?)TestValues.Int64:X} bar");
+        _log.Error($"foo {(long?)GetExampleValue<long>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Int64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<long>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int64_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.Int64} bar"));
+        var testValue = GetExampleValue<long>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Error()
     {
-        _log.Error($"foo {TestValues.UInt64} bar");
+        _log.Error($"foo {GetExampleValue<ulong>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ulong>()} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Error_nullable()
     {
-        _log.Error($"foo {(ulong?)TestValues.UInt64} bar");
+        _log.Error($"foo {(ulong?)GetExampleValue<ulong>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ulong>()} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Error_formatted()
     {
-        _log.Error($"foo {TestValues.UInt64:X} bar");
+        _log.Error($"foo {GetExampleValue<ulong>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.UInt64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ulong>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt64_Error_nullable_formatted()
     {
-        _log.Error($"foo {(ulong?)TestValues.UInt64:X} bar");
+        _log.Error($"foo {(ulong?)GetExampleValue<ulong>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.UInt64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ulong>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt64_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.UInt64} bar"));
+        var testValue = GetExampleValue<ulong>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Error()
     {
-        _log.Error($"foo {TestValues.IntPtr} bar");
+        _log.Error($"foo {GetExampleValue<nint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.IntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nint>()} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Error_nullable()
     {
-        _log.Error($"foo {(nint?)TestValues.IntPtr} bar");
+        _log.Error($"foo {(nint?)GetExampleValue<nint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.IntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nint>()} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Error_formatted()
     {
-        _log.Error($"foo {TestValues.IntPtr:X} bar");
+        _log.Error($"foo {GetExampleValue<nint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.IntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_IntPtr_Error_nullable_formatted()
     {
-        _log.Error($"foo {(nint?)TestValues.IntPtr:X} bar");
+        _log.Error($"foo {(nint?)GetExampleValue<nint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.IntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_IntPtr_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.IntPtr} bar"));
+        var testValue = GetExampleValue<nint>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Error()
     {
-        _log.Error($"foo {TestValues.UIntPtr} bar");
+        _log.Error($"foo {GetExampleValue<nuint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UIntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nuint>()} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Error_nullable()
     {
-        _log.Error($"foo {(nuint?)TestValues.UIntPtr} bar");
+        _log.Error($"foo {(nuint?)GetExampleValue<nuint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UIntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nuint>()} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Error_formatted()
     {
-        _log.Error($"foo {TestValues.UIntPtr:X} bar");
+        _log.Error($"foo {GetExampleValue<nuint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.UIntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nuint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UIntPtr_Error_nullable_formatted()
     {
-        _log.Error($"foo {(nuint?)TestValues.UIntPtr:X} bar");
+        _log.Error($"foo {(nuint?)GetExampleValue<nuint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.UIntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nuint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UIntPtr_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.UIntPtr} bar"));
+        var testValue = GetExampleValue<nuint>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Single_Error()
     {
-        _log.Error($"foo {TestValues.Single} bar");
+        _log.Error($"foo {GetExampleValue<float>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Single} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<float>()} bar"));
     }
 
     [Test]
     public void should_log_Single_Error_nullable()
     {
-        _log.Error($"foo {(float?)TestValues.Single} bar");
+        _log.Error($"foo {(float?)GetExampleValue<float>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Single} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<float>()} bar"));
     }
 
     [Test]
     public void should_log_Single_Error_formatted()
     {
-        _log.Error($"foo {TestValues.Single:F4} bar");
+        _log.Error($"foo {GetExampleValue<float>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Single.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<float>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Single_Error_nullable_formatted()
     {
-        _log.Error($"foo {(float?)TestValues.Single:F4} bar");
+        _log.Error($"foo {(float?)GetExampleValue<float>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Single.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<float>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Single_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.Single} bar"));
+        var testValue = GetExampleValue<float>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Double_Error()
     {
-        _log.Error($"foo {TestValues.Double} bar");
+        _log.Error($"foo {GetExampleValue<double>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Double} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<double>()} bar"));
     }
 
     [Test]
     public void should_log_Double_Error_nullable()
     {
-        _log.Error($"foo {(double?)TestValues.Double} bar");
+        _log.Error($"foo {(double?)GetExampleValue<double>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Double} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<double>()} bar"));
     }
 
     [Test]
     public void should_log_Double_Error_formatted()
     {
-        _log.Error($"foo {TestValues.Double:F4} bar");
+        _log.Error($"foo {GetExampleValue<double>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Double.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<double>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Double_Error_nullable_formatted()
     {
-        _log.Error($"foo {(double?)TestValues.Double:F4} bar");
+        _log.Error($"foo {(double?)GetExampleValue<double>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Double.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<double>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Double_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.Double} bar"));
+        var testValue = GetExampleValue<double>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Error()
     {
-        _log.Error($"foo {TestValues.Decimal} bar");
+        _log.Error($"foo {GetExampleValue<decimal>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Decimal} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<decimal>()} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Error_nullable()
     {
-        _log.Error($"foo {(decimal?)TestValues.Decimal} bar");
+        _log.Error($"foo {(decimal?)GetExampleValue<decimal>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Decimal} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<decimal>()} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Error_formatted()
     {
-        _log.Error($"foo {TestValues.Decimal:F4} bar");
+        _log.Error($"foo {GetExampleValue<decimal>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Decimal.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<decimal>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Decimal_Error_nullable_formatted()
     {
-        _log.Error($"foo {(decimal?)TestValues.Decimal:F4} bar");
+        _log.Error($"foo {(decimal?)GetExampleValue<decimal>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Decimal.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<decimal>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Decimal_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.Decimal} bar"));
+        var testValue = GetExampleValue<decimal>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Guid_Error()
     {
-        _log.Error($"foo {TestValues.Guid} bar");
+        _log.Error($"foo {GetExampleValue<Guid>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Guid} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<Guid>()} bar"));
     }
 
     [Test]
     public void should_log_Guid_Error_nullable()
     {
-        _log.Error($"foo {(Guid?)TestValues.Guid} bar");
+        _log.Error($"foo {(Guid?)GetExampleValue<Guid>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Guid} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<Guid>()} bar"));
     }
 
     [Test]
     public void should_log_Guid_Error_formatted()
     {
-        _log.Error($"foo {TestValues.Guid:B} bar");
+        _log.Error($"foo {GetExampleValue<Guid>():B} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Guid.ToString("B", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<Guid>().ToString("B", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Guid_Error_nullable_formatted()
     {
-        _log.Error($"foo {(Guid?)TestValues.Guid:B} bar");
+        _log.Error($"foo {(Guid?)GetExampleValue<Guid>():B} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.Guid.ToString("B", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<Guid>().ToString("B", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Guid_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.Guid} bar"));
+        var testValue = GetExampleValue<Guid>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Error()
     {
-        _log.Error($"foo {TestValues.DateTime} bar");
+        _log.Error($"foo {GetExampleValue<DateTime>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTime} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTime>()} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Error_nullable()
     {
-        _log.Error($"foo {(DateTime?)TestValues.DateTime} bar");
+        _log.Error($"foo {(DateTime?)GetExampleValue<DateTime>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTime} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTime>()} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Error_formatted()
     {
-        _log.Error($"foo {TestValues.DateTime:yyyy-MM-dd} bar");
+        _log.Error($"foo {GetExampleValue<DateTime>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.DateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTime>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateTime_Error_nullable_formatted()
     {
-        _log.Error($"foo {(DateTime?)TestValues.DateTime:yyyy-MM-dd} bar");
+        _log.Error($"foo {(DateTime?)GetExampleValue<DateTime>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.DateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTime>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateTime_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.DateTime} bar"));
+        var testValue = GetExampleValue<DateTime>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Error()
     {
-        _log.Error($"foo {TestValues.TimeSpan} bar");
+        _log.Error($"foo {GetExampleValue<TimeSpan>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeSpan} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeSpan>()} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Error_nullable()
     {
-        _log.Error($"foo {(TimeSpan?)TestValues.TimeSpan} bar");
+        _log.Error($"foo {(TimeSpan?)GetExampleValue<TimeSpan>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeSpan} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeSpan>()} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Error_formatted()
     {
-        _log.Error($"foo {TestValues.TimeSpan:g} bar");
+        _log.Error($"foo {GetExampleValue<TimeSpan>():g} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.TimeSpan.ToString("g", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeSpan>().ToString("g", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_TimeSpan_Error_nullable_formatted()
     {
-        _log.Error($"foo {(TimeSpan?)TestValues.TimeSpan:g} bar");
+        _log.Error($"foo {(TimeSpan?)GetExampleValue<TimeSpan>():g} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.TimeSpan.ToString("g", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeSpan>().ToString("g", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_TimeSpan_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.TimeSpan} bar"));
+        var testValue = GetExampleValue<TimeSpan>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Error()
     {
-        _log.Error($"foo {TestValues.DateOnly} bar");
+        _log.Error($"foo {GetExampleValue<DateOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateOnly>()} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Error_nullable()
     {
-        _log.Error($"foo {(DateOnly?)TestValues.DateOnly} bar");
+        _log.Error($"foo {(DateOnly?)GetExampleValue<DateOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateOnly>()} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Error_formatted()
     {
-        _log.Error($"foo {TestValues.DateOnly:yyyy-MM-dd} bar");
+        _log.Error($"foo {GetExampleValue<DateOnly>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.DateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateOnly>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateOnly_Error_nullable_formatted()
     {
-        _log.Error($"foo {(DateOnly?)TestValues.DateOnly:yyyy-MM-dd} bar");
+        _log.Error($"foo {(DateOnly?)GetExampleValue<DateOnly>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.DateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateOnly>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateOnly_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.DateOnly} bar"));
+        var testValue = GetExampleValue<DateOnly>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Error()
     {
-        _log.Error($"foo {TestValues.TimeOnly} bar");
+        _log.Error($"foo {GetExampleValue<TimeOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeOnly>()} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Error_nullable()
     {
-        _log.Error($"foo {(TimeOnly?)TestValues.TimeOnly} bar");
+        _log.Error($"foo {(TimeOnly?)GetExampleValue<TimeOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeOnly>()} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Error_formatted()
     {
-        _log.Error($"foo {TestValues.TimeOnly:t} bar");
+        _log.Error($"foo {GetExampleValue<TimeOnly>():t} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.TimeOnly.ToString("t", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeOnly>().ToString("t", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_TimeOnly_Error_nullable_formatted()
     {
-        _log.Error($"foo {(TimeOnly?)TestValues.TimeOnly:t} bar");
+        _log.Error($"foo {(TimeOnly?)GetExampleValue<TimeOnly>():t} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.TimeOnly.ToString("t", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeOnly>().ToString("t", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_TimeOnly_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.TimeOnly} bar"));
+        var testValue = GetExampleValue<TimeOnly>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Error()
     {
-        _log.Error($"foo {TestValues.DateTimeOffset} bar");
+        _log.Error($"foo {GetExampleValue<DateTimeOffset>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTimeOffset} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTimeOffset>()} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Error_nullable()
     {
-        _log.Error($"foo {(DateTimeOffset?)TestValues.DateTimeOffset} bar");
+        _log.Error($"foo {(DateTimeOffset?)GetExampleValue<DateTimeOffset>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTimeOffset} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTimeOffset>()} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Error_formatted()
     {
-        _log.Error($"foo {TestValues.DateTimeOffset:o} bar");
+        _log.Error($"foo {GetExampleValue<DateTimeOffset>():o} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.DateTimeOffset.ToString("o", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTimeOffset>().ToString("o", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateTimeOffset_Error_nullable_formatted()
     {
-        _log.Error($"foo {(DateTimeOffset?)TestValues.DateTimeOffset:o} bar");
+        _log.Error($"foo {(DateTimeOffset?)GetExampleValue<DateTimeOffset>():o} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Error);
-        message.ToString().ShouldBe($"foo {TestValues.DateTimeOffset.ToString("o", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTimeOffset>().ToString("o", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateTimeOffset_Error()
     {
-        GcTester.ShouldNotAllocate(() => _log.Error($"foo {TestValues.DateTimeOffset} bar"));
+        var testValue = GetExampleValue<DateTimeOffset>();
+        GcTester.ShouldNotAllocate(() => _log.Error($"foo {testValue} bar"));
     }
 
     [Test]
@@ -5491,927 +5595,948 @@ partial class LogTests
     [Test]
     public void should_log_Boolean_Fatal()
     {
-        _log.Fatal($"foo {TestValues.Boolean} bar");
+        _log.Fatal($"foo {GetExampleValue<bool>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Boolean} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<bool>()} bar"));
     }
 
     [Test]
     public void should_log_Boolean_Fatal_nullable()
     {
-        _log.Fatal($"foo {(bool?)TestValues.Boolean} bar");
+        _log.Fatal($"foo {(bool?)GetExampleValue<bool>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Boolean} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<bool>()} bar"));
     }
 
     [Test]
     public void should_not_allocate_Boolean_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.Boolean} bar"));
+        var testValue = GetExampleValue<bool>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Byte_Fatal()
     {
-        _log.Fatal($"foo {TestValues.Byte} bar");
+        _log.Fatal($"foo {GetExampleValue<byte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Byte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<byte>()} bar"));
     }
 
     [Test]
     public void should_log_Byte_Fatal_nullable()
     {
-        _log.Fatal($"foo {(byte?)TestValues.Byte} bar");
+        _log.Fatal($"foo {(byte?)GetExampleValue<byte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Byte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<byte>()} bar"));
     }
 
     [Test]
     public void should_log_Byte_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.Byte:X} bar");
+        _log.Fatal($"foo {GetExampleValue<byte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Byte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<byte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Byte_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(byte?)TestValues.Byte:X} bar");
+        _log.Fatal($"foo {(byte?)GetExampleValue<byte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Byte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<byte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Byte_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.Byte} bar"));
+        var testValue = GetExampleValue<byte>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_SByte_Fatal()
     {
-        _log.Fatal($"foo {TestValues.SByte} bar");
+        _log.Fatal($"foo {GetExampleValue<sbyte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.SByte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<sbyte>()} bar"));
     }
 
     [Test]
     public void should_log_SByte_Fatal_nullable()
     {
-        _log.Fatal($"foo {(sbyte?)TestValues.SByte} bar");
+        _log.Fatal($"foo {(sbyte?)GetExampleValue<sbyte>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.SByte} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<sbyte>()} bar"));
     }
 
     [Test]
     public void should_log_SByte_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.SByte:X} bar");
+        _log.Fatal($"foo {GetExampleValue<sbyte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.SByte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<sbyte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_SByte_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(sbyte?)TestValues.SByte:X} bar");
+        _log.Fatal($"foo {(sbyte?)GetExampleValue<sbyte>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.SByte.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<sbyte>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_SByte_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.SByte} bar"));
+        var testValue = GetExampleValue<sbyte>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Char_Fatal()
     {
-        _log.Fatal($"foo {TestValues.Char} bar");
+        _log.Fatal($"foo {GetExampleValue<char>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Char} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<char>()} bar"));
     }
 
     [Test]
     public void should_log_Char_Fatal_nullable()
     {
-        _log.Fatal($"foo {(char?)TestValues.Char} bar");
+        _log.Fatal($"foo {(char?)GetExampleValue<char>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Char} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<char>()} bar"));
     }
 
     [Test]
     public void should_not_allocate_Char_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.Char} bar"));
+        var testValue = GetExampleValue<char>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int16_Fatal()
     {
-        _log.Fatal($"foo {TestValues.Int16} bar");
+        _log.Fatal($"foo {GetExampleValue<short>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<short>()} bar"));
     }
 
     [Test]
     public void should_log_Int16_Fatal_nullable()
     {
-        _log.Fatal($"foo {(short?)TestValues.Int16} bar");
+        _log.Fatal($"foo {(short?)GetExampleValue<short>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<short>()} bar"));
     }
 
     [Test]
     public void should_log_Int16_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.Int16:X} bar");
+        _log.Fatal($"foo {GetExampleValue<short>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Int16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<short>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int16_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(short?)TestValues.Int16:X} bar");
+        _log.Fatal($"foo {(short?)GetExampleValue<short>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Int16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<short>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int16_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.Int16} bar"));
+        var testValue = GetExampleValue<short>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Fatal()
     {
-        _log.Fatal($"foo {TestValues.UInt16} bar");
+        _log.Fatal($"foo {GetExampleValue<ushort>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ushort>()} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Fatal_nullable()
     {
-        _log.Fatal($"foo {(ushort?)TestValues.UInt16} bar");
+        _log.Fatal($"foo {(ushort?)GetExampleValue<ushort>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt16} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ushort>()} bar"));
     }
 
     [Test]
     public void should_log_UInt16_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.UInt16:X} bar");
+        _log.Fatal($"foo {GetExampleValue<ushort>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.UInt16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ushort>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt16_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(ushort?)TestValues.UInt16:X} bar");
+        _log.Fatal($"foo {(ushort?)GetExampleValue<ushort>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.UInt16.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ushort>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt16_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.UInt16} bar"));
+        var testValue = GetExampleValue<ushort>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int32_Fatal()
     {
-        _log.Fatal($"foo {TestValues.Int32} bar");
+        _log.Fatal($"foo {GetExampleValue<int>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<int>()} bar"));
     }
 
     [Test]
     public void should_log_Int32_Fatal_nullable()
     {
-        _log.Fatal($"foo {(int?)TestValues.Int32} bar");
+        _log.Fatal($"foo {(int?)GetExampleValue<int>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<int>()} bar"));
     }
 
     [Test]
     public void should_log_Int32_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.Int32:X} bar");
+        _log.Fatal($"foo {GetExampleValue<int>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Int32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<int>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int32_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(int?)TestValues.Int32:X} bar");
+        _log.Fatal($"foo {(int?)GetExampleValue<int>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Int32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<int>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int32_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.Int32} bar"));
+        var testValue = GetExampleValue<int>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Fatal()
     {
-        _log.Fatal($"foo {TestValues.UInt32} bar");
+        _log.Fatal($"foo {GetExampleValue<uint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<uint>()} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Fatal_nullable()
     {
-        _log.Fatal($"foo {(uint?)TestValues.UInt32} bar");
+        _log.Fatal($"foo {(uint?)GetExampleValue<uint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt32} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<uint>()} bar"));
     }
 
     [Test]
     public void should_log_UInt32_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.UInt32:X} bar");
+        _log.Fatal($"foo {GetExampleValue<uint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.UInt32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<uint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt32_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(uint?)TestValues.UInt32:X} bar");
+        _log.Fatal($"foo {(uint?)GetExampleValue<uint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.UInt32.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<uint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt32_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.UInt32} bar"));
+        var testValue = GetExampleValue<uint>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Int64_Fatal()
     {
-        _log.Fatal($"foo {TestValues.Int64} bar");
+        _log.Fatal($"foo {GetExampleValue<long>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<long>()} bar"));
     }
 
     [Test]
     public void should_log_Int64_Fatal_nullable()
     {
-        _log.Fatal($"foo {(long?)TestValues.Int64} bar");
+        _log.Fatal($"foo {(long?)GetExampleValue<long>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Int64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<long>()} bar"));
     }
 
     [Test]
     public void should_log_Int64_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.Int64:X} bar");
+        _log.Fatal($"foo {GetExampleValue<long>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Int64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<long>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Int64_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(long?)TestValues.Int64:X} bar");
+        _log.Fatal($"foo {(long?)GetExampleValue<long>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Int64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<long>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Int64_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.Int64} bar"));
+        var testValue = GetExampleValue<long>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Fatal()
     {
-        _log.Fatal($"foo {TestValues.UInt64} bar");
+        _log.Fatal($"foo {GetExampleValue<ulong>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ulong>()} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Fatal_nullable()
     {
-        _log.Fatal($"foo {(ulong?)TestValues.UInt64} bar");
+        _log.Fatal($"foo {(ulong?)GetExampleValue<ulong>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UInt64} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<ulong>()} bar"));
     }
 
     [Test]
     public void should_log_UInt64_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.UInt64:X} bar");
+        _log.Fatal($"foo {GetExampleValue<ulong>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.UInt64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ulong>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UInt64_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(ulong?)TestValues.UInt64:X} bar");
+        _log.Fatal($"foo {(ulong?)GetExampleValue<ulong>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.UInt64.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<ulong>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UInt64_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.UInt64} bar"));
+        var testValue = GetExampleValue<ulong>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Fatal()
     {
-        _log.Fatal($"foo {TestValues.IntPtr} bar");
+        _log.Fatal($"foo {GetExampleValue<nint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.IntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nint>()} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Fatal_nullable()
     {
-        _log.Fatal($"foo {(nint?)TestValues.IntPtr} bar");
+        _log.Fatal($"foo {(nint?)GetExampleValue<nint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.IntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nint>()} bar"));
     }
 
     [Test]
     public void should_log_IntPtr_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.IntPtr:X} bar");
+        _log.Fatal($"foo {GetExampleValue<nint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.IntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_IntPtr_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(nint?)TestValues.IntPtr:X} bar");
+        _log.Fatal($"foo {(nint?)GetExampleValue<nint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.IntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_IntPtr_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.IntPtr} bar"));
+        var testValue = GetExampleValue<nint>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Fatal()
     {
-        _log.Fatal($"foo {TestValues.UIntPtr} bar");
+        _log.Fatal($"foo {GetExampleValue<nuint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UIntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nuint>()} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Fatal_nullable()
     {
-        _log.Fatal($"foo {(nuint?)TestValues.UIntPtr} bar");
+        _log.Fatal($"foo {(nuint?)GetExampleValue<nuint>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.UIntPtr} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<nuint>()} bar"));
     }
 
     [Test]
     public void should_log_UIntPtr_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.UIntPtr:X} bar");
+        _log.Fatal($"foo {GetExampleValue<nuint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.UIntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nuint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_UIntPtr_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(nuint?)TestValues.UIntPtr:X} bar");
+        _log.Fatal($"foo {(nuint?)GetExampleValue<nuint>():X} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.UIntPtr.ToString("X", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<nuint>().ToString("X", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_UIntPtr_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.UIntPtr} bar"));
+        var testValue = GetExampleValue<nuint>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Single_Fatal()
     {
-        _log.Fatal($"foo {TestValues.Single} bar");
+        _log.Fatal($"foo {GetExampleValue<float>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Single} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<float>()} bar"));
     }
 
     [Test]
     public void should_log_Single_Fatal_nullable()
     {
-        _log.Fatal($"foo {(float?)TestValues.Single} bar");
+        _log.Fatal($"foo {(float?)GetExampleValue<float>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Single} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<float>()} bar"));
     }
 
     [Test]
     public void should_log_Single_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.Single:F4} bar");
+        _log.Fatal($"foo {GetExampleValue<float>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Single.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<float>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Single_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(float?)TestValues.Single:F4} bar");
+        _log.Fatal($"foo {(float?)GetExampleValue<float>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Single.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<float>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Single_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.Single} bar"));
+        var testValue = GetExampleValue<float>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Double_Fatal()
     {
-        _log.Fatal($"foo {TestValues.Double} bar");
+        _log.Fatal($"foo {GetExampleValue<double>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Double} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<double>()} bar"));
     }
 
     [Test]
     public void should_log_Double_Fatal_nullable()
     {
-        _log.Fatal($"foo {(double?)TestValues.Double} bar");
+        _log.Fatal($"foo {(double?)GetExampleValue<double>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Double} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<double>()} bar"));
     }
 
     [Test]
     public void should_log_Double_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.Double:F4} bar");
+        _log.Fatal($"foo {GetExampleValue<double>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Double.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<double>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Double_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(double?)TestValues.Double:F4} bar");
+        _log.Fatal($"foo {(double?)GetExampleValue<double>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Double.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<double>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Double_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.Double} bar"));
+        var testValue = GetExampleValue<double>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Fatal()
     {
-        _log.Fatal($"foo {TestValues.Decimal} bar");
+        _log.Fatal($"foo {GetExampleValue<decimal>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Decimal} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<decimal>()} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Fatal_nullable()
     {
-        _log.Fatal($"foo {(decimal?)TestValues.Decimal} bar");
+        _log.Fatal($"foo {(decimal?)GetExampleValue<decimal>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Decimal} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<decimal>()} bar"));
     }
 
     [Test]
     public void should_log_Decimal_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.Decimal:F4} bar");
+        _log.Fatal($"foo {GetExampleValue<decimal>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Decimal.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<decimal>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Decimal_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(decimal?)TestValues.Decimal:F4} bar");
+        _log.Fatal($"foo {(decimal?)GetExampleValue<decimal>():F4} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Decimal.ToString("F4", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<decimal>().ToString("F4", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Decimal_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.Decimal} bar"));
+        var testValue = GetExampleValue<decimal>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_Guid_Fatal()
     {
-        _log.Fatal($"foo {TestValues.Guid} bar");
+        _log.Fatal($"foo {GetExampleValue<Guid>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Guid} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<Guid>()} bar"));
     }
 
     [Test]
     public void should_log_Guid_Fatal_nullable()
     {
-        _log.Fatal($"foo {(Guid?)TestValues.Guid} bar");
+        _log.Fatal($"foo {(Guid?)GetExampleValue<Guid>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.Guid} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<Guid>()} bar"));
     }
 
     [Test]
     public void should_log_Guid_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.Guid:B} bar");
+        _log.Fatal($"foo {GetExampleValue<Guid>():B} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Guid.ToString("B", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<Guid>().ToString("B", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_Guid_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(Guid?)TestValues.Guid:B} bar");
+        _log.Fatal($"foo {(Guid?)GetExampleValue<Guid>():B} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.Guid.ToString("B", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<Guid>().ToString("B", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_Guid_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.Guid} bar"));
+        var testValue = GetExampleValue<Guid>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Fatal()
     {
-        _log.Fatal($"foo {TestValues.DateTime} bar");
+        _log.Fatal($"foo {GetExampleValue<DateTime>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTime} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTime>()} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Fatal_nullable()
     {
-        _log.Fatal($"foo {(DateTime?)TestValues.DateTime} bar");
+        _log.Fatal($"foo {(DateTime?)GetExampleValue<DateTime>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTime} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTime>()} bar"));
     }
 
     [Test]
     public void should_log_DateTime_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.DateTime:yyyy-MM-dd} bar");
+        _log.Fatal($"foo {GetExampleValue<DateTime>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.DateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTime>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateTime_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(DateTime?)TestValues.DateTime:yyyy-MM-dd} bar");
+        _log.Fatal($"foo {(DateTime?)GetExampleValue<DateTime>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.DateTime.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTime>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateTime_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.DateTime} bar"));
+        var testValue = GetExampleValue<DateTime>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Fatal()
     {
-        _log.Fatal($"foo {TestValues.TimeSpan} bar");
+        _log.Fatal($"foo {GetExampleValue<TimeSpan>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeSpan} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeSpan>()} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Fatal_nullable()
     {
-        _log.Fatal($"foo {(TimeSpan?)TestValues.TimeSpan} bar");
+        _log.Fatal($"foo {(TimeSpan?)GetExampleValue<TimeSpan>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeSpan} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeSpan>()} bar"));
     }
 
     [Test]
     public void should_log_TimeSpan_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.TimeSpan:g} bar");
+        _log.Fatal($"foo {GetExampleValue<TimeSpan>():g} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.TimeSpan.ToString("g", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeSpan>().ToString("g", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_TimeSpan_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(TimeSpan?)TestValues.TimeSpan:g} bar");
+        _log.Fatal($"foo {(TimeSpan?)GetExampleValue<TimeSpan>():g} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.TimeSpan.ToString("g", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeSpan>().ToString("g", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_TimeSpan_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.TimeSpan} bar"));
+        var testValue = GetExampleValue<TimeSpan>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Fatal()
     {
-        _log.Fatal($"foo {TestValues.DateOnly} bar");
+        _log.Fatal($"foo {GetExampleValue<DateOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateOnly>()} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Fatal_nullable()
     {
-        _log.Fatal($"foo {(DateOnly?)TestValues.DateOnly} bar");
+        _log.Fatal($"foo {(DateOnly?)GetExampleValue<DateOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateOnly>()} bar"));
     }
 
     [Test]
     public void should_log_DateOnly_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.DateOnly:yyyy-MM-dd} bar");
+        _log.Fatal($"foo {GetExampleValue<DateOnly>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.DateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateOnly>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateOnly_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(DateOnly?)TestValues.DateOnly:yyyy-MM-dd} bar");
+        _log.Fatal($"foo {(DateOnly?)GetExampleValue<DateOnly>():yyyy-MM-dd} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.DateOnly.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateOnly>().ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateOnly_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.DateOnly} bar"));
+        var testValue = GetExampleValue<DateOnly>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Fatal()
     {
-        _log.Fatal($"foo {TestValues.TimeOnly} bar");
+        _log.Fatal($"foo {GetExampleValue<TimeOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeOnly>()} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Fatal_nullable()
     {
-        _log.Fatal($"foo {(TimeOnly?)TestValues.TimeOnly} bar");
+        _log.Fatal($"foo {(TimeOnly?)GetExampleValue<TimeOnly>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.TimeOnly} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<TimeOnly>()} bar"));
     }
 
     [Test]
     public void should_log_TimeOnly_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.TimeOnly:t} bar");
+        _log.Fatal($"foo {GetExampleValue<TimeOnly>():t} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.TimeOnly.ToString("t", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeOnly>().ToString("t", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_TimeOnly_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(TimeOnly?)TestValues.TimeOnly:t} bar");
+        _log.Fatal($"foo {(TimeOnly?)GetExampleValue<TimeOnly>():t} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.TimeOnly.ToString("t", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<TimeOnly>().ToString("t", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_TimeOnly_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.TimeOnly} bar"));
+        var testValue = GetExampleValue<TimeOnly>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Fatal()
     {
-        _log.Fatal($"foo {TestValues.DateTimeOffset} bar");
+        _log.Fatal($"foo {GetExampleValue<DateTimeOffset>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTimeOffset} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTimeOffset>()} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Fatal_nullable()
     {
-        _log.Fatal($"foo {(DateTimeOffset?)TestValues.DateTimeOffset} bar");
+        _log.Fatal($"foo {(DateTimeOffset?)GetExampleValue<DateTimeOffset>()} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe(FormattableString.Invariant($"foo {TestValues.DateTimeOffset} bar"));
+        message.ToString().ShouldBe(FormattableString.Invariant($"foo {GetExampleValue<DateTimeOffset>()} bar"));
     }
 
     [Test]
     public void should_log_DateTimeOffset_Fatal_formatted()
     {
-        _log.Fatal($"foo {TestValues.DateTimeOffset:o} bar");
+        _log.Fatal($"foo {GetExampleValue<DateTimeOffset>():o} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.DateTimeOffset.ToString("o", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTimeOffset>().ToString("o", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_log_DateTimeOffset_Fatal_nullable_formatted()
     {
-        _log.Fatal($"foo {(DateTimeOffset?)TestValues.DateTimeOffset:o} bar");
+        _log.Fatal($"foo {(DateTimeOffset?)GetExampleValue<DateTimeOffset>():o} bar");
 
         var message = _provider.GetSubmittedMessage();
         message.Level.ShouldBe(LogLevel.Fatal);
-        message.ToString().ShouldBe($"foo {TestValues.DateTimeOffset.ToString("o", CultureInfo.InvariantCulture)} bar");
+        message.ToString().ShouldBe($"foo {GetExampleValue<DateTimeOffset>().ToString("o", CultureInfo.InvariantCulture)} bar");
     }
 
     [Test]
     public void should_not_allocate_DateTimeOffset_Fatal()
     {
-        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {TestValues.DateTimeOffset} bar"));
+        var testValue = GetExampleValue<DateTimeOffset>();
+        GcTester.ShouldNotAllocate(() => _log.Fatal($"foo {testValue} bar"));
     }
 
     [Test]
