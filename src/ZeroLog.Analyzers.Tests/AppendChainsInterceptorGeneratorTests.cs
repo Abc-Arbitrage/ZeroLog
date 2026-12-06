@@ -1,6 +1,5 @@
 #if ROSLYN5_0_OR_GREATER
 
-using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Threading;
 using System.Threading.Tasks;
@@ -21,6 +20,7 @@ public class AppendChainsInterceptorGeneratorTests
     {
         await Verify(
             """
+            using System;
             using ZeroLog;
 
             namespace Test.Namespace;
@@ -45,11 +45,20 @@ public class AppendChainsInterceptorGeneratorTests
                 LogMessage Nullables(LogMessage log, int a, int? b)
                     => log.Append("Hello, ").Append(a).Append(", ").Append(b);
 
+                LogMessage Enums(LogMessage log, DayOfWeek a, DayOfWeek? b)
+                    => log.Append("Hello, ").AppendEnum(a).Append(", ").AppendEnum(b);
+
                 LogMessage StartsWithInt(LogMessage log, int a, int? b)
                     => log.Append(a).Append("Hello, ").Append(a).Append(", ").Append(b);
 
-                LogMessage Format(LogMessage log, int a)
-                    => log.Append("Hello, ").Append(a, "X");
+                LogMessage Format(LogMessage log, int a, string format)
+                    => log.Append("Hello, ").Append(a, "X").Append(a, format);
+
+                LogMessage KeyValue(LogMessage log, int a, string key)
+                    => log.Append("Hello")
+                          .AppendKeyValue("Foo", "World")
+                          .AppendKeyValue("Answer", 42)
+                          .AppendKeyValue(key, 42);
             }
             """
         );
@@ -88,13 +97,10 @@ public class AppendChainsInterceptorGeneratorTests
         var syntaxTree = result.GeneratedTrees.ShouldHaveSingleItem();
         var generated = (await syntaxTree.GetTextAsync()).ToString();
 
-        Console.WriteLine(generated);
-
-        // TODO: Uncomment when stable
-        // generated.ShouldMatchApproved(
-        //     cfg => cfg.WithFileExtension(".cs")
-        //               .LocateTestMethodUsingAttribute<TestAttribute>()
-        // );
+        generated.ShouldMatchApproved(
+            cfg => cfg.WithFileExtension(".cs")
+                      .LocateTestMethodUsingAttribute<TestAttribute>()
+        );
 
         diagnostics.ShouldBeEmpty();
         outputCompilation.GetDiagnostics().ShouldBeEmpty();
