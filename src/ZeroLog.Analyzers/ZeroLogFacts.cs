@@ -21,7 +21,6 @@ internal static class ZeroLogFacts
         public const string LogManager = "LogManager";
         public const string LogMessage = "LogMessage";
         public const string InternalApi = "InternalApi";
-        public const string Chain = "Chain";
     }
 
     public static class FullTypeNames
@@ -32,7 +31,7 @@ internal static class ZeroLogFacts
 
         public static class InternalApi
         {
-            public const string Chain = $"{LogMessage}.{ShortTypeNames.InternalApi}.{ShortTypeNames.Chain}";
+            public const string Chain = $"{LogMessage}.{ShortTypeNames.InternalApi}.Chain";
             public const string ChainExecutionContext = $"{Chain}.ChainExecutionContext";
         }
     }
@@ -40,7 +39,7 @@ internal static class ZeroLogFacts
     public static class MetadataNames
     {
         public const string LogManagerInternalApi = $"{FullTypeNames.LogManager}+{ShortTypeNames.InternalApi}";
-        public const string LogMessageInternalApiChain = $"{FullTypeNames.LogMessage}+{ShortTypeNames.InternalApi}+{ShortTypeNames.Chain}";
+        public const string LogMessageInternalApiChain = $"{FullTypeNames.LogMessage}+{ShortTypeNames.InternalApi}+Chain";
     }
 
     public static class MethodNames
@@ -48,16 +47,27 @@ internal static class ZeroLogFacts
         public const string Append = "Append";
         public const string AppendEnum = "AppendEnum";
         public const string AppendKeyValue = "AppendKeyValue";
-        public const string WithException = "WithException";
         public const string GetLogger = "GetLogger";
         public const string Log = "Log";
+        public const string WithException = "WithException";
 
         public static class InternalApi
         {
             public const string AppendChain = "AppendChain";
-            public const string AppendValue = "AppendValue";
             public const string AppendEnumValue = "AppendEnumValue";
+            public const string AppendValue = "AppendValue";
+            public const string ConsumeEnum = "ConsumeEnum";
+            public const string ConsumeFormatString = "ConsumeFormatString";
+            public const string ConsumeKeyString = "ConsumeKeyString";
+            public const string ConsumeNullableEnum = "ConsumeNullableEnum";
+            public const string ConsumeNullableValueType = "ConsumeNullableValueType";
+            public const string ConsumeString = "ConsumeString";
+            public const string ConsumeValueType = "ConsumeValueType";
+            public const string Execute = "Execute";
             public const string Initialize = "Initialize";
+            public const string SetFormatString = "SetFormatString";
+            public const string SetKeyString = "SetKeyString";
+            public const string WriteString = "WriteString";
         }
     }
 

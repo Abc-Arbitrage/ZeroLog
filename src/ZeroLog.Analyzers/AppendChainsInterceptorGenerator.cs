@@ -645,56 +645,56 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
                 _writer.AppendLine($"public static readonly {chainId} Instance = new();")
                        .AppendLine();
 
-                using (_writer.WriteBlock($"protected override void Execute(ref global::{ZeroLogFacts.FullTypeNames.InternalApi.ChainExecutionContext} context)"))
+                using (_writer.WriteBlock($"protected override void {ZeroLogFacts.MethodNames.InternalApi.Execute}(ref global::{ZeroLogFacts.FullTypeNames.InternalApi.ChainExecutionContext} context)"))
                 {
                     foreach (var call in body.Calls)
                     {
                         switch (call.KeyString.Kind)
                         {
                             case StringArgumentKind.Constant:
-                                _writer.AppendLine($"context.SetKeyString({FormatStringLiteral(call.KeyString.Value)});");
+                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.SetKeyString}({FormatStringLiteral(call.KeyString.Value)});");
                                 break;
 
                             case StringArgumentKind.Variable:
-                                _writer.AppendLine("context.ConsumeKeyString();");
+                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.ConsumeKeyString}();");
                                 break;
                         }
 
                         switch (call.FormatString.Kind)
                         {
                             case StringArgumentKind.Constant:
-                                _writer.AppendLine($"context.SetFormatString({FormatStringLiteral(call.FormatString.Value)});");
+                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.SetFormatString}({FormatStringLiteral(call.FormatString.Value)});");
                                 break;
 
                             case StringArgumentKind.Variable:
-                                _writer.AppendLine("context.ConsumeFormatString();");
+                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.ConsumeFormatString}();");
                                 break;
                         }
 
                         switch (call.AppendedType)
                         {
                             case AppendedType.String when call.ValueString.Kind is StringArgumentKind.Constant:
-                                _writer.AppendLine($"context.WriteString({FormatStringLiteral(call.ValueString.Value)});");
+                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.WriteString}({FormatStringLiteral(call.ValueString.Value)});");
                                 break;
 
                             case AppendedType.String when call.ValueString.Kind is StringArgumentKind.Variable:
-                                _writer.AppendLine("context.ConsumeString();");
+                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.ConsumeString}();");
                                 break;
 
                             case AppendedType.ValueType:
-                                _writer.AppendLine($"context.ConsumeValueType<{call.UnderlyingTypeName}>();");
+                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.ConsumeValueType}<{call.UnderlyingTypeName}>();");
                                 break;
 
                             case AppendedType.NullableValueType:
-                                _writer.AppendLine($"context.ConsumeNullableValueType<{call.UnderlyingTypeName}>();");
+                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.ConsumeNullableValueType}<{call.UnderlyingTypeName}>();");
                                 break;
 
                             case AppendedType.Enum:
-                                _writer.AppendLine("context.ConsumeEnum();");
+                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.ConsumeEnum}();");
                                 break;
 
                             case AppendedType.NullableEnum:
-                                _writer.AppendLine("context.ConsumeNullableEnum();");
+                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.ConsumeNullableEnum}();");
                                 break;
                         }
                     }
