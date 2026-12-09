@@ -11,6 +11,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 using ZeroLog.Analyzers.Support;
+using static ZeroLog.Analyzers.ZeroLogFacts;
 
 namespace ZeroLog.Analyzers;
 
@@ -54,8 +55,8 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
     {
         // C# 11 is required for file-scoped types
         return compilation is CSharpCompilation { LanguageVersion: >= LanguageVersion.CSharp11 }
-               && compilation.GetTypeByMetadataName($"{ZeroLogFacts.MetadataNames.LogMessageInternalApiChain}") is { } chainType
-               && chainType.GetMembers(ZeroLogFacts.FieldNames.LatestVersion) is [IFieldSymbol { IsConst: true, ConstantValue: _apiVersion }];
+               && compilation.GetTypeByMetadataName(MetadataNames.LogMessageInternalApiChain) is { } chainType
+               && chainType.GetMembers(FieldNames.LatestVersion) is [IFieldSymbol { IsConst: true, ConstantValue: _apiVersion }];
     }
 
     private static bool SyntaxPredicate(SyntaxNode node, CancellationToken cancellationToken)
@@ -122,16 +123,16 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
            && IsLogMessageType(method.ContainingType);
 
     private static bool IsPotentiallyChainableMethodName(string methodName)
-        => methodName is ZeroLogFacts.MethodNames.Append
-            or ZeroLogFacts.MethodNames.AppendEnum
-            or ZeroLogFacts.MethodNames.AppendKeyValue;
+        => methodName is MethodNames.Append
+            or MethodNames.AppendEnum
+            or MethodNames.AppendKeyValue;
 
     private static bool IsLogMessageType(ITypeSymbol type)
         => type is
         {
-            Name: ZeroLogFacts.ShortTypeNames.LogMessage,
+            Name: ShortTypeNames.LogMessage,
             ContainingType: null,
-            ContainingNamespace: { Name: ZeroLogFacts.Namespaces.ZeroLog, ContainingNamespace.IsGlobalNamespace: true }
+            ContainingNamespace: { Name: Namespaces.ZeroLog, ContainingNamespace.IsGlobalNamespace: true }
         };
 
     private static bool TryGetAppendCallDescriptor(IInvocationOperation invocation,
@@ -148,7 +149,7 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
 
         switch (method.Name)
         {
-            case ZeroLogFacts.MethodNames.Append when method.Parameters.Length is 1 or 2:
+            case MethodNames.Append when method.Parameters.Length is 1 or 2:
             {
                 if (method.Parameters[0].Type is not { } valueParameterType)
                     break;
@@ -176,7 +177,7 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
                 return true;
             }
 
-            case ZeroLogFacts.MethodNames.AppendEnum when method.Parameters.Length is 1:
+            case MethodNames.AppendEnum when method.Parameters.Length is 1:
             {
                 if (method.Parameters[0].Type is not { } valueParameterType)
                     break;
@@ -195,7 +196,7 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
                 return true;
             }
 
-            case ZeroLogFacts.MethodNames.AppendKeyValue when method.Parameters.Length is 2:
+            case MethodNames.AppendKeyValue when method.Parameters.Length is 2:
             {
                 if (method.Parameters[0].Type.SpecialType is not SpecialType.System_String)
                     break;
@@ -245,14 +246,14 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
             return null;
         }
 
-        var isNullableValueType = namedType.OriginalDefinition.SpecialType is SpecialType.System_Nullable_T;
-        var underlyingType = isNullableValueType ? namedType.TypeArguments[0] : namedType;
-
-        if (underlyingType.SpecialType is SpecialType.System_String)
+        if (namedType.SpecialType is SpecialType.System_String)
         {
             appendedType = AppendedType.String;
             return "string";
         }
+
+        var isNullableValueType = namedType.OriginalDefinition.SpecialType is SpecialType.System_Nullable_T;
+        var underlyingType = isNullableValueType ? namedType.TypeArguments[0] : namedType;
 
         var specialValueTypeName = underlyingType.SpecialType switch
         {
@@ -572,7 +573,7 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
 
             AppendHeader();
 
-            using (_writer.WriteBlock($"namespace {ZeroLogFacts.Namespaces.Generated}"))
+            using (_writer.WriteBlock($"namespace {Namespaces.Generated}"))
             {
                 GenerateBaseChainClass();
 
@@ -620,7 +621,7 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
 
         private void GenerateBaseChainClass()
         {
-            using (_writer.WriteBlock($"file abstract class GeneratedChain : global::{ZeroLogFacts.FullTypeNames.InternalApi.Chain}"))
+            using (_writer.WriteBlock($"file abstract class GeneratedChain : global::{FullTypeNames.InternalApi.Chain}"))
             {
                 _writer.AppendLine(
                     $$"""
@@ -638,63 +639,63 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
         {
             var (chainId, body) = chainDefinition;
 
-            _writer.AppendLine($"file sealed class {chainId} : global::{ZeroLogFacts.Namespaces.Generated}.GeneratedChain");
+            _writer.AppendLine($"file sealed class {chainId} : global::{Namespaces.Generated}.GeneratedChain");
 
             using (_writer.WriteBlock())
             {
                 _writer.AppendLine($"public static readonly {chainId} Instance = new();")
                        .AppendLine();
 
-                using (_writer.WriteBlock($"protected override void {ZeroLogFacts.MethodNames.InternalApi.Execute}(ref global::{ZeroLogFacts.FullTypeNames.InternalApi.ChainExecutionContext} context)"))
+                using (_writer.WriteBlock($"protected override void {MethodNames.InternalApi.Execute}(ref global::{FullTypeNames.InternalApi.ChainExecutionContext} context)"))
                 {
                     foreach (var call in body.Calls)
                     {
                         switch (call.KeyString.Kind)
                         {
                             case StringArgumentKind.Constant:
-                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.SetKeyString}({FormatStringLiteral(call.KeyString.Value)});");
+                                _writer.AppendLine($"context.{MethodNames.InternalApi.SetKeyString}({FormatStringLiteral(call.KeyString.Value)});");
                                 break;
 
                             case StringArgumentKind.Variable:
-                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.ConsumeKeyString}();");
+                                _writer.AppendLine($"context.{MethodNames.InternalApi.ConsumeKeyString}();");
                                 break;
                         }
 
                         switch (call.FormatString.Kind)
                         {
                             case StringArgumentKind.Constant:
-                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.SetFormatString}({FormatStringLiteral(call.FormatString.Value)});");
+                                _writer.AppendLine($"context.{MethodNames.InternalApi.SetFormatString}({FormatStringLiteral(call.FormatString.Value)});");
                                 break;
 
                             case StringArgumentKind.Variable:
-                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.ConsumeFormatString}();");
+                                _writer.AppendLine($"context.{MethodNames.InternalApi.ConsumeFormatString}();");
                                 break;
                         }
 
                         switch (call.AppendedType)
                         {
                             case AppendedType.String when call.ValueString.Kind is StringArgumentKind.Constant:
-                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.WriteString}({FormatStringLiteral(call.ValueString.Value)});");
+                                _writer.AppendLine($"context.{MethodNames.InternalApi.WriteString}({FormatStringLiteral(call.ValueString.Value)});");
                                 break;
 
                             case AppendedType.String when call.ValueString.Kind is StringArgumentKind.Variable:
-                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.ConsumeString}();");
+                                _writer.AppendLine($"context.{MethodNames.InternalApi.ConsumeString}();");
                                 break;
 
                             case AppendedType.ValueType:
-                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.ConsumeValueType}<{call.UnderlyingTypeName}>();");
+                                _writer.AppendLine($"context.{MethodNames.InternalApi.ConsumeValueType}<{call.UnderlyingTypeName}>();");
                                 break;
 
                             case AppendedType.NullableValueType:
-                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.ConsumeNullableValueType}<{call.UnderlyingTypeName}>();");
+                                _writer.AppendLine($"context.{MethodNames.InternalApi.ConsumeNullableValueType}<{call.UnderlyingTypeName}>();");
                                 break;
 
                             case AppendedType.Enum:
-                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.ConsumeEnum}();");
+                                _writer.AppendLine($"context.{MethodNames.InternalApi.ConsumeEnum}();");
                                 break;
 
                             case AppendedType.NullableEnum:
-                                _writer.AppendLine($"context.{ZeroLogFacts.MethodNames.InternalApi.ConsumeNullableEnum}();");
+                                _writer.AppendLine($"context.{MethodNames.InternalApi.ConsumeNullableEnum}();");
                                 break;
                         }
                     }
@@ -719,11 +720,11 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
                 _writer.Append(
                     $"""
                     [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-                    public static global::{ZeroLogFacts.FullTypeNames.LogMessage} Interceptor{interceptorIndex}
+                    public static global::{FullTypeNames.LogMessage} Interceptor{interceptorIndex}
                     """
                 );
 
-                _writer.Append($"(this global::{ZeroLogFacts.FullTypeNames.LogMessage} log, ");
+                _writer.Append($"(this global::{FullTypeNames.LogMessage} log, ");
 
                 if (call.KeyStringKind is not StringArgumentKind.None)
                     _writer.Append("string key, ");
@@ -743,28 +744,28 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
                 using (_writer.WriteBlock())
                 {
                     if (call.ChainId is { } chainId)
-                        _writer.AppendLine($"global::{ZeroLogFacts.FullTypeNames.InternalApi.Chain}.{ZeroLogFacts.MethodNames.InternalApi.AppendChain}(log, global::{ZeroLogFacts.Namespaces.Generated}.{chainId}.Instance);");
+                        _writer.AppendLine($"global::{FullTypeNames.InternalApi.Chain}.{MethodNames.InternalApi.AppendChain}(log, global::{Namespaces.Generated}.{chainId}.Instance);");
 
                     if (call.KeyStringKind is StringArgumentKind.Variable)
-                        _writer.AppendLine($"global::{ZeroLogFacts.FullTypeNames.InternalApi.Chain}.{ZeroLogFacts.MethodNames.InternalApi.AppendValue}(log, key);");
+                        _writer.AppendLine($"global::{FullTypeNames.InternalApi.Chain}.{MethodNames.InternalApi.AppendValue}(log, key);");
 
                     if (call.ValueStringKind is StringArgumentKind.Variable)
-                        _writer.AppendLine($"global::{ZeroLogFacts.FullTypeNames.InternalApi.Chain}.{ZeroLogFacts.MethodNames.InternalApi.AppendValue}(log, value);");
+                        _writer.AppendLine($"global::{FullTypeNames.InternalApi.Chain}.{MethodNames.InternalApi.AppendValue}(log, value);");
 
                     if (call.FormatStringKind is StringArgumentKind.Variable)
-                        _writer.AppendLine($"global::{ZeroLogFacts.FullTypeNames.InternalApi.Chain}.{ZeroLogFacts.MethodNames.InternalApi.AppendValue}(log, format);");
+                        _writer.AppendLine($"global::{FullTypeNames.InternalApi.Chain}.{MethodNames.InternalApi.AppendValue}(log, format);");
 
                     var methodName = call.AppendedType switch
                     {
-                        AppendedType.ValueType         => ZeroLogFacts.MethodNames.InternalApi.AppendValue,
-                        AppendedType.NullableValueType => ZeroLogFacts.MethodNames.InternalApi.AppendValue,
-                        AppendedType.Enum              => ZeroLogFacts.MethodNames.InternalApi.AppendEnumValue,
-                        AppendedType.NullableEnum      => ZeroLogFacts.MethodNames.InternalApi.AppendEnumValue,
+                        AppendedType.ValueType         => MethodNames.InternalApi.AppendValue,
+                        AppendedType.NullableValueType => MethodNames.InternalApi.AppendValue,
+                        AppendedType.Enum              => MethodNames.InternalApi.AppendEnumValue,
+                        AppendedType.NullableEnum      => MethodNames.InternalApi.AppendEnumValue,
                         _                              => null
                     };
 
                     if (methodName is not null)
-                        _writer.AppendLine($"global::{ZeroLogFacts.FullTypeNames.InternalApi.Chain}.{methodName}(log, value);");
+                        _writer.AppendLine($"global::{FullTypeNames.InternalApi.Chain}.{methodName}(log, value);");
 
                     _writer.AppendLine("return log;");
                 }
@@ -794,7 +795,7 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
 
                     [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
                     static void AttachEventHandler()
-                        => global::{{ZeroLogFacts.FullTypeNames.LogManager}}.{{ZeroLogFacts.ShortTypeNames.InternalApi}}.{{ZeroLogFacts.EventNames.Initialized}} += OnInitialized;
+                        => global::{{FullTypeNames.LogManager}}.{{ShortTypeNames.InternalApi}}.{{EventNames.Initialized}} += OnInitialized;
                 }
 
                 """
@@ -806,7 +807,7 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
                 // chains used at runtime will also throw, so we want to know about it as early as possible.
 
                 foreach (var chainDefinition in chainDefinitions)
-                    _writer.AppendLine($"global::{ZeroLogFacts.Namespaces.Generated}.{chainDefinition.ChainId}.Instance.{ZeroLogFacts.MethodNames.InternalApi.Initialize}();");
+                    _writer.AppendLine($"global::{Namespaces.Generated}.{chainDefinition.ChainId}.Instance.{MethodNames.InternalApi.Initialize}();");
             }
         }
     }
