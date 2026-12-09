@@ -206,6 +206,10 @@ unsafe partial class LogMessage
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void TruncateMessage()
     {
+        // Avoid writes to the Empty message memory.
+        if (ReferenceEquals(this, Empty))
+            return;
+
         IsTruncated = true;
         _endOfBuffer = _dataPointer;
     }
