@@ -7,35 +7,42 @@ unsafe partial class LogMessage
 {
     private partial void InternalAppendKeyValue(string key, string? value)
     {
-        if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(ArgumentType) + sizeof(byte) <= _endOfBuffer && _objectIndex + 1 < _objects.Length)
+        var dataPointer = _dataPointer;
+        var objectIndex = _objectIndex;
+        var objects = _objects;
+
+        if (dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(ArgumentType) + sizeof(byte) <= _endOfBuffer && objectIndex + 1 < objects.Length)
         {
-            *(ArgumentType*)_dataPointer = ArgumentType.KeyString;
-            _dataPointer += sizeof(ArgumentType);
+            *(ArgumentType*)dataPointer = ArgumentType.KeyString;
+            dataPointer += sizeof(ArgumentType);
 
-            _objects[_objectIndex] = key;
+            objects[objectIndex] = key;
 
-            *_dataPointer = _objectIndex;
-            ++_dataPointer;
+            *dataPointer = objectIndex;
+            ++dataPointer;
 
-            ++_objectIndex;
+            ++objectIndex;
 
             if (value is not null)
             {
-                *(ArgumentType*)_dataPointer = ArgumentType.String;
-                _dataPointer += sizeof(ArgumentType);
+                *(ArgumentType*)dataPointer = ArgumentType.String;
+                dataPointer += sizeof(ArgumentType);
 
-                _objects[_objectIndex] = value;
+                objects[objectIndex] = value;
 
-                *_dataPointer = _objectIndex;
-                ++_dataPointer;
+                *dataPointer = objectIndex;
+                ++dataPointer;
 
-                ++_objectIndex;
+                ++objectIndex;
             }
             else
             {
-                *(ArgumentType*)_dataPointer = ArgumentType.Null;
-                _dataPointer += sizeof(ArgumentType);
+                *(ArgumentType*)dataPointer = ArgumentType.Null;
+                dataPointer += sizeof(ArgumentType);
             }
+
+            _dataPointer = dataPointer;
+            _objectIndex = objectIndex;
         }
         else
         {
@@ -46,23 +53,30 @@ unsafe partial class LogMessage
     private partial void InternalAppendKeyValue<T>(string key, T value, ArgumentType argType)
         where T : unmanaged
     {
-        if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(ArgumentType) + sizeof(T) <= _endOfBuffer && _objectIndex < _objects.Length)
+        var dataPointer = _dataPointer;
+        var objectIndex = _objectIndex;
+        var objects = _objects;
+
+        if (dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(ArgumentType) + sizeof(T) <= _endOfBuffer && objectIndex < objects.Length)
         {
-            *(ArgumentType*)_dataPointer = ArgumentType.KeyString;
-            _dataPointer += sizeof(ArgumentType);
+            *(ArgumentType*)dataPointer = ArgumentType.KeyString;
+            dataPointer += sizeof(ArgumentType);
 
-            _objects[_objectIndex] = key;
+            objects[objectIndex] = key;
 
-            *_dataPointer = _objectIndex;
-            ++_dataPointer;
+            *dataPointer = objectIndex;
+            ++dataPointer;
 
-            ++_objectIndex;
+            ++objectIndex;
 
-            *(ArgumentType*)_dataPointer = argType;
-            _dataPointer += sizeof(ArgumentType);
+            *(ArgumentType*)dataPointer = argType;
+            dataPointer += sizeof(ArgumentType);
 
-            *(T*)_dataPointer = value;
-            _dataPointer += sizeof(T);
+            *(T*)dataPointer = value;
+            dataPointer += sizeof(T);
+
+            _dataPointer = dataPointer;
+            _objectIndex = objectIndex;
         }
         else
         {
@@ -73,31 +87,38 @@ unsafe partial class LogMessage
     private partial void InternalAppendKeyValue<T>(string key, T? value, ArgumentType argType)
         where T : unmanaged
     {
-        if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(ArgumentType) + sizeof(T) <= _endOfBuffer && _objectIndex < _objects.Length)
+        var dataPointer = _dataPointer;
+        var objectIndex = _objectIndex;
+        var objects = _objects;
+
+        if (dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(ArgumentType) + sizeof(T) <= _endOfBuffer && objectIndex < objects.Length)
         {
-            *(ArgumentType*)_dataPointer = ArgumentType.KeyString;
-            _dataPointer += sizeof(ArgumentType);
+            *(ArgumentType*)dataPointer = ArgumentType.KeyString;
+            dataPointer += sizeof(ArgumentType);
 
-            _objects[_objectIndex] = key;
+            objects[objectIndex] = key;
 
-            *_dataPointer = _objectIndex;
-            ++_dataPointer;
+            *dataPointer = objectIndex;
+            ++dataPointer;
 
-            ++_objectIndex;
+            ++objectIndex;
 
             if (value is not null)
             {
-                *(ArgumentType*)_dataPointer = argType;
-                _dataPointer += sizeof(ArgumentType);
+                *(ArgumentType*)dataPointer = argType;
+                dataPointer += sizeof(ArgumentType);
 
-                *(T*)_dataPointer = value.GetValueOrDefault();
-                _dataPointer += sizeof(T);
+                *(T*)dataPointer = value.GetValueOrDefault();
+                dataPointer += sizeof(T);
             }
             else
             {
-                *(ArgumentType*)_dataPointer = ArgumentType.Null;
-                _dataPointer += sizeof(ArgumentType);
+                *(ArgumentType*)dataPointer = ArgumentType.Null;
+                dataPointer += sizeof(ArgumentType);
             }
+
+            _dataPointer = dataPointer;
+            _objectIndex = objectIndex;
         }
         else
         {
@@ -108,23 +129,30 @@ unsafe partial class LogMessage
     private partial void InternalAppendKeyValue<T>(string key, T value)
         where T : struct, Enum
     {
-        if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(ArgumentType) + sizeof(EnumArg) <= _endOfBuffer && _objectIndex < _objects.Length)
+        var dataPointer = _dataPointer;
+        var objectIndex = _objectIndex;
+        var objects = _objects;
+
+        if (dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(ArgumentType) + sizeof(EnumArg) <= _endOfBuffer && objectIndex < objects.Length)
         {
-            *(ArgumentType*)_dataPointer = ArgumentType.KeyString;
-            _dataPointer += sizeof(ArgumentType);
+            *(ArgumentType*)dataPointer = ArgumentType.KeyString;
+            dataPointer += sizeof(ArgumentType);
 
-            _objects[_objectIndex] = key;
+            objects[objectIndex] = key;
 
-            *_dataPointer = _objectIndex;
-            ++_dataPointer;
+            *dataPointer = objectIndex;
+            ++dataPointer;
 
-            ++_objectIndex;
+            ++objectIndex;
 
-            *(ArgumentType*)_dataPointer = ArgumentType.Enum;
-            _dataPointer += sizeof(ArgumentType);
+            *(ArgumentType*)dataPointer = ArgumentType.Enum;
+            dataPointer += sizeof(ArgumentType);
 
-            *(EnumArg*)_dataPointer = new EnumArg(TypeUtil<T>.TypeHandle, EnumCache.ToUInt64(value));
-            _dataPointer += sizeof(EnumArg);
+            *(EnumArg*)dataPointer = new EnumArg(TypeUtil<T>.TypeHandle, EnumCache.ToUInt64(value));
+            dataPointer += sizeof(EnumArg);
+
+            _dataPointer = dataPointer;
+            _objectIndex = objectIndex;
         }
         else
         {
@@ -135,31 +163,38 @@ unsafe partial class LogMessage
     private partial void InternalAppendKeyValue<T>(string key, T? value)
         where T : struct, Enum
     {
-        if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(ArgumentType) + sizeof(EnumArg) <= _endOfBuffer && _objectIndex < _objects.Length)
+        var dataPointer = _dataPointer;
+        var objectIndex = _objectIndex;
+        var objects = _objects;
+
+        if (dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(ArgumentType) + sizeof(EnumArg) <= _endOfBuffer && objectIndex < objects.Length)
         {
-            *(ArgumentType*)_dataPointer = ArgumentType.KeyString;
-            _dataPointer += sizeof(ArgumentType);
+            *(ArgumentType*)dataPointer = ArgumentType.KeyString;
+            dataPointer += sizeof(ArgumentType);
 
-            _objects[_objectIndex] = key;
+            objects[objectIndex] = key;
 
-            *_dataPointer = _objectIndex;
-            ++_dataPointer;
+            *dataPointer = objectIndex;
+            ++dataPointer;
 
-            ++_objectIndex;
+            ++objectIndex;
 
             if (value is not null)
             {
-                *(ArgumentType*)_dataPointer = ArgumentType.Enum;
-                _dataPointer += sizeof(ArgumentType);
+                *(ArgumentType*)dataPointer = ArgumentType.Enum;
+                dataPointer += sizeof(ArgumentType);
 
-                *(EnumArg*)_dataPointer = new EnumArg(TypeUtil<T>.TypeHandle, EnumCache.ToUInt64(value.GetValueOrDefault()));
-                _dataPointer += sizeof(EnumArg);
+                *(EnumArg*)dataPointer = new EnumArg(TypeUtil<T>.TypeHandle, EnumCache.ToUInt64(value.GetValueOrDefault()));
+                dataPointer += sizeof(EnumArg);
             }
             else
             {
-                *(ArgumentType*)_dataPointer = ArgumentType.Null;
-                _dataPointer += sizeof(ArgumentType);
+                *(ArgumentType*)dataPointer = ArgumentType.Null;
+                dataPointer += sizeof(ArgumentType);
             }
+
+            _dataPointer = dataPointer;
+            _objectIndex = objectIndex;
         }
         else
         {
@@ -169,17 +204,24 @@ unsafe partial class LogMessage
 
     private partial void InternalAppendKeyValue(string key, ReadOnlySpan<char> value)
     {
-        if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(ArgumentType) + sizeof(int) + value.Length * sizeof(char) <= _endOfBuffer && _objectIndex < _objects.Length)
+        var dataPointer = _dataPointer;
+        var objectIndex = _objectIndex;
+        var objects = _objects;
+
+        if (dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(ArgumentType) + sizeof(int) + value.Length * sizeof(char) <= _endOfBuffer && objectIndex < objects.Length)
         {
-            *(ArgumentType*)_dataPointer = ArgumentType.KeyString;
-            _dataPointer += sizeof(ArgumentType);
+            *(ArgumentType*)dataPointer = ArgumentType.KeyString;
+            dataPointer += sizeof(ArgumentType);
 
-            _objects[_objectIndex] = key;
+            objects[objectIndex] = key;
 
-            *_dataPointer = _objectIndex;
-            ++_dataPointer;
+            *dataPointer = objectIndex;
+            ++dataPointer;
 
-            ++_objectIndex;
+            ++objectIndex;
+
+            _dataPointer = dataPointer;
+            _objectIndex = objectIndex;
 
             InternalAppendStringSpan(value);
         }
@@ -191,17 +233,24 @@ unsafe partial class LogMessage
 
     private partial void InternalAppendKeyValue(string key, ReadOnlySpan<byte> value)
     {
-        if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(ArgumentType) + sizeof(int) + value.Length <= _endOfBuffer && _objectIndex < _objects.Length)
+        var dataPointer = _dataPointer;
+        var objectIndex = _objectIndex;
+        var objects = _objects;
+
+        if (dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(ArgumentType) + sizeof(int) + value.Length <= _endOfBuffer && objectIndex < objects.Length)
         {
-            *(ArgumentType*)_dataPointer = ArgumentType.KeyString;
-            _dataPointer += sizeof(ArgumentType);
+            *(ArgumentType*)dataPointer = ArgumentType.KeyString;
+            dataPointer += sizeof(ArgumentType);
 
-            _objects[_objectIndex] = key;
+            objects[objectIndex] = key;
 
-            *_dataPointer = _objectIndex;
-            ++_dataPointer;
+            *dataPointer = objectIndex;
+            ++dataPointer;
 
-            ++_objectIndex;
+            ++objectIndex;
+
+            _dataPointer = dataPointer;
+            _objectIndex = objectIndex;
 
             InternalAppendUtf8StringSpan(value);
         }

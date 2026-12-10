@@ -7,18 +7,22 @@ unsafe partial class LogMessage
     private partial void InternalAppendUnmanaged<T>(ref T value, string? format)
         where T : unmanaged
     {
+        var dataPointer = _dataPointer;
+
         if (string.IsNullOrEmpty(format))
         {
-            if (_dataPointer + sizeof(ArgumentType) + sizeof(UnmanagedArgHeader) + sizeof(T) <= _endOfBuffer)
+            if (dataPointer + sizeof(ArgumentType) + sizeof(UnmanagedArgHeader) + sizeof(T) <= _endOfBuffer)
             {
-                *(ArgumentType*)_dataPointer = ArgumentType.Unmanaged;
-                _dataPointer += sizeof(ArgumentType);
+                *(ArgumentType*)dataPointer = ArgumentType.Unmanaged;
+                dataPointer += sizeof(ArgumentType);
 
-                *(UnmanagedArgHeader*)_dataPointer = new UnmanagedArgHeader(TypeUtil<T>.TypeHandle, sizeof(T));
-                _dataPointer += sizeof(UnmanagedArgHeader);
+                *(UnmanagedArgHeader*)dataPointer = new UnmanagedArgHeader(TypeUtil<T>.TypeHandle, sizeof(T));
+                dataPointer += sizeof(UnmanagedArgHeader);
 
-                *(T*)_dataPointer = value;
-                _dataPointer += sizeof(T);
+                *(T*)dataPointer = value;
+                dataPointer += sizeof(T);
+
+                _dataPointer = dataPointer;
             }
             else
             {
@@ -27,23 +31,29 @@ unsafe partial class LogMessage
         }
         else
         {
-            if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(UnmanagedArgHeader) + sizeof(T) <= _endOfBuffer && _objectIndex < _objects.Length)
+            var objectIndex = _objectIndex;
+            var objects = _objects;
+
+            if (dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(UnmanagedArgHeader) + sizeof(T) <= _endOfBuffer && objectIndex < objects.Length)
             {
-                *(ArgumentType*)_dataPointer = ArgumentType.Unmanaged | ArgumentType.FormatFlag;
-                _dataPointer += sizeof(ArgumentType);
+                *(ArgumentType*)dataPointer = ArgumentType.Unmanaged | ArgumentType.FormatFlag;
+                dataPointer += sizeof(ArgumentType);
 
-                _objects[_objectIndex] = format;
+                objects[objectIndex] = format;
 
-                *_dataPointer = _objectIndex;
-                ++_dataPointer;
+                *dataPointer = objectIndex;
+                ++dataPointer;
 
-                ++_objectIndex;
+                ++objectIndex;
 
-                *(UnmanagedArgHeader*)_dataPointer = new UnmanagedArgHeader(TypeUtil<T>.TypeHandle, sizeof(T));
-                _dataPointer += sizeof(UnmanagedArgHeader);
+                *(UnmanagedArgHeader*)dataPointer = new UnmanagedArgHeader(TypeUtil<T>.TypeHandle, sizeof(T));
+                dataPointer += sizeof(UnmanagedArgHeader);
 
-                *(T*)_dataPointer = value;
-                _dataPointer += sizeof(T);
+                *(T*)dataPointer = value;
+                dataPointer += sizeof(T);
+
+                _dataPointer = dataPointer;
+                _objectIndex = objectIndex;
             }
             else
             {

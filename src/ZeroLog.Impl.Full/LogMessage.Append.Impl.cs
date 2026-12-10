@@ -11,17 +11,24 @@ unsafe partial class LogMessage
     {
         if (value is not null)
         {
-            if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) <= _endOfBuffer && _objectIndex < _objects.Length)
+            var dataPointer = _dataPointer;
+            var objectIndex = _objectIndex;
+            var objects = _objects;
+
+            if (dataPointer + sizeof(ArgumentType) + sizeof(byte) <= _endOfBuffer && objectIndex < objects.Length)
             {
-                *(ArgumentType*)_dataPointer = ArgumentType.String;
-                _dataPointer += sizeof(ArgumentType);
+                *(ArgumentType*)dataPointer = ArgumentType.String;
+                dataPointer += sizeof(ArgumentType);
 
-                _objects[_objectIndex] = value;
+                objects[objectIndex] = value;
 
-                *_dataPointer = _objectIndex;
-                ++_dataPointer;
+                *dataPointer = objectIndex;
+                ++dataPointer;
 
-                ++_objectIndex;
+                ++objectIndex;
+
+                _dataPointer = dataPointer;
+                _objectIndex = objectIndex;
             }
             else
             {
@@ -36,10 +43,14 @@ unsafe partial class LogMessage
 
     private void InternalAppendNull()
     {
-        if (_dataPointer + sizeof(ArgumentType) <= _endOfBuffer)
+        var dataPointer = _dataPointer;
+
+        if (dataPointer + sizeof(ArgumentType) <= _endOfBuffer)
         {
-            *(ArgumentType*)_dataPointer = ArgumentType.Null;
-            _dataPointer += sizeof(ArgumentType);
+            *(ArgumentType*)dataPointer = ArgumentType.Null;
+            dataPointer += sizeof(ArgumentType);
+
+            _dataPointer = dataPointer;
         }
         else
         {
@@ -50,13 +61,17 @@ unsafe partial class LogMessage
     internal partial void InternalAppendValueType<T>(T value, ArgumentType argType)
         where T : unmanaged
     {
-        if (_dataPointer + sizeof(ArgumentType) + sizeof(T) <= _endOfBuffer)
-        {
-            *(ArgumentType*)_dataPointer = argType;
-            _dataPointer += sizeof(ArgumentType);
+        var dataPointer = _dataPointer;
 
-            *(T*)_dataPointer = value;
-            _dataPointer += sizeof(T);
+        if (dataPointer + sizeof(ArgumentType) + sizeof(T) <= _endOfBuffer)
+        {
+            *(ArgumentType*)dataPointer = argType;
+            dataPointer += sizeof(ArgumentType);
+
+            *(T*)dataPointer = value;
+            dataPointer += sizeof(T);
+
+            _dataPointer = dataPointer;
         }
         else
         {
@@ -76,20 +91,27 @@ unsafe partial class LogMessage
     internal partial void InternalAppendValueType<T>(T value, string format, ArgumentType argType)
         where T : unmanaged
     {
-        if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(T) <= _endOfBuffer && _objectIndex < _objects.Length)
+        var dataPointer = _dataPointer;
+        var objectIndex = _objectIndex;
+        var objects = _objects;
+
+        if (dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(T) <= _endOfBuffer && objectIndex < objects.Length)
         {
-            *(ArgumentType*)_dataPointer = argType | ArgumentType.FormatFlag;
-            _dataPointer += sizeof(ArgumentType);
+            *(ArgumentType*)dataPointer = argType | ArgumentType.FormatFlag;
+            dataPointer += sizeof(ArgumentType);
 
-            _objects[_objectIndex] = format;
+            objects[objectIndex] = format;
 
-            *_dataPointer = _objectIndex;
-            ++_dataPointer;
+            *dataPointer = objectIndex;
+            ++dataPointer;
 
-            ++_objectIndex;
+            ++objectIndex;
 
-            *(T*)_dataPointer = value;
-            _dataPointer += sizeof(T);
+            *(T*)dataPointer = value;
+            dataPointer += sizeof(T);
+
+            _dataPointer = dataPointer;
+            _objectIndex = objectIndex;
         }
         else
         {
@@ -109,13 +131,17 @@ unsafe partial class LogMessage
     internal partial void InternalAppendEnum<T>(T value)
         where T : struct, Enum
     {
-        if (_dataPointer + sizeof(ArgumentType) + sizeof(EnumArg) <= _endOfBuffer)
-        {
-            *(ArgumentType*)_dataPointer = ArgumentType.Enum;
-            _dataPointer += sizeof(ArgumentType);
+        var dataPointer = _dataPointer;
 
-            *(EnumArg*)_dataPointer = new EnumArg(TypeUtil<T>.TypeHandle, EnumCache.ToUInt64(value));
-            _dataPointer += sizeof(EnumArg);
+        if (dataPointer + sizeof(ArgumentType) + sizeof(EnumArg) <= _endOfBuffer)
+        {
+            *(ArgumentType*)dataPointer = ArgumentType.Enum;
+            dataPointer += sizeof(ArgumentType);
+
+            *(EnumArg*)dataPointer = new EnumArg(TypeUtil<T>.TypeHandle, EnumCache.ToUInt64(value));
+            dataPointer += sizeof(EnumArg);
+
+            _dataPointer = dataPointer;
         }
         else
         {
@@ -137,7 +163,8 @@ unsafe partial class LogMessage
     {
         if (value.Length > 0)
         {
-            var remainingBytes = (int)(_endOfBuffer - _dataPointer) - sizeof(ArgumentType) - sizeof(int);
+            var dataPointer = _dataPointer;
+            var remainingBytes = (int)(_endOfBuffer - dataPointer) - sizeof(ArgumentType) - sizeof(int);
 
             if (remainingBytes > 0)
             {
@@ -154,14 +181,16 @@ unsafe partial class LogMessage
                     }
                 }
 
-                *(ArgumentType*)_dataPointer = ArgumentType.StringSpan;
-                _dataPointer += sizeof(ArgumentType);
+                *(ArgumentType*)dataPointer = ArgumentType.StringSpan;
+                dataPointer += sizeof(ArgumentType);
 
-                *(int*)_dataPointer = lengthInChars;
-                _dataPointer += sizeof(int);
+                *(int*)dataPointer = lengthInChars;
+                dataPointer += sizeof(int);
 
-                value.Slice(0, lengthInChars).CopyTo(new Span<char>(_dataPointer, lengthInChars));
-                _dataPointer += lengthInChars * sizeof(char);
+                value.Slice(0, lengthInChars).CopyTo(new Span<char>(dataPointer, lengthInChars));
+                dataPointer += lengthInChars * sizeof(char);
+
+                _dataPointer = dataPointer;
 
                 if (value.Length * sizeof(char) > remainingBytes)
                     TruncateMessage();
@@ -178,20 +207,23 @@ unsafe partial class LogMessage
     {
         if (value.Length > 0)
         {
-            var remainingBytes = (int)(_endOfBuffer - _dataPointer) - sizeof(ArgumentType) - sizeof(int);
+            var dataPointer = _dataPointer;
+            var remainingBytes = (int)(_endOfBuffer - dataPointer) - sizeof(ArgumentType) - sizeof(int);
 
             if (remainingBytes > 0)
             {
                 var lengthInBytes = Math.Min(value.Length, remainingBytes);
 
-                *(ArgumentType*)_dataPointer = ArgumentType.Utf8StringSpan;
-                _dataPointer += sizeof(ArgumentType);
+                *(ArgumentType*)dataPointer = ArgumentType.Utf8StringSpan;
+                dataPointer += sizeof(ArgumentType);
 
-                *(int*)_dataPointer = lengthInBytes;
-                _dataPointer += sizeof(int);
+                *(int*)dataPointer = lengthInBytes;
+                dataPointer += sizeof(int);
 
-                value.Slice(0, lengthInBytes).CopyTo(new Span<byte>(_dataPointer, lengthInBytes));
-                _dataPointer += lengthInBytes;
+                value.Slice(0, lengthInBytes).CopyTo(new Span<byte>(dataPointer, lengthInBytes));
+                dataPointer += lengthInBytes;
+
+                _dataPointer = dataPointer;
 
                 if (value.Length > remainingBytes)
                     TruncateMessage();

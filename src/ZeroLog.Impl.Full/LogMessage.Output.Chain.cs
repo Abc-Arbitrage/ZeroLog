@@ -350,10 +350,12 @@ unsafe partial class LogMessage
                     if (stringIndex == NullStringIndex)
                         return true;
 
-                    if (stringIndex >= _logMessage._objects.Length)
+                    var objects = _logMessage._objects;
+
+                    if (stringIndex >= objects.Length)
                         goto truncate;
 
-                    value = _logMessage._objects[stringIndex] as string;
+                    value = objects[stringIndex] as string;
 
                     if (value is not null)
                         return true;
