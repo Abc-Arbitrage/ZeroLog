@@ -31,26 +31,34 @@ unsafe partial class LogMessage
 
         while (dataPointer < endOfData)
         {
-            if (keyValueList != null)
-            {
-                var argType = *(ArgumentType*)dataPointer;
-                if (argType == ArgumentType.KeyString) // KeyString never has a format flag
-                {
-                    if (!TryWriteKeyValue(ref dataPointer, keyValueList, config))
-                        goto outputTruncated;
+            var argType = *(ArgumentType*)dataPointer;
+            ++dataPointer;
 
-                    continue;
-                }
+            if (keyValueList is not null && argType is ArgumentType.KeyString) // KeyString never has a format flag
+            {
+                if (!TryWriteKeyValue(ref dataPointer, keyValueList, config))
+                    goto outputTruncated;
+
+                continue;
             }
 
-            var isTruncated = !TryWriteArg(ref dataPointer, outputBuffer.Slice(bufferIndex), out var charsWritten, formatType, config);
+            var isTruncated = !TryWriteArg(
+                argType,
+                ref dataPointer,
+                outputBuffer.Slice(bufferIndex),
+                out var charsWritten,
+                formatType,
+                config,
+                keyValueList
+            );
+
             bufferIndex += charsWritten;
 
             if (isTruncated)
                 goto outputTruncated;
         }
 
-        if (_isTruncated)
+        if (IsTruncated)
             goto outputTruncated;
 
         return bufferIndex;
@@ -85,30 +93,36 @@ unsafe partial class LogMessage
 
     private bool TryWriteKeyValue(ref byte* dataPointer, KeyValueList keyValueList, ZeroLogConfiguration config)
     {
-        dataPointer += sizeof(ArgumentType);
-
         var keyIndex = *dataPointer;
         ++dataPointer;
 
-        var key = _strings[keyIndex] ?? string.Empty;
+        var key = _objects[keyIndex] as string ?? string.Empty;
 
         if (dataPointer >= _dataPointer)
             return false;
 
-        var valuePtr = dataPointer;
-
-        if (!TryWriteArg(ref dataPointer, keyValueList.GetRemainingBuffer(), out var valueLength, FormatType.KeyValue, config))
-            return false;
-
-        keyValueList.Add(key, valueLength, valuePtr, (int)(dataPointer - valuePtr));
-        return true;
-    }
-
-    private bool TryWriteArg(ref byte* dataPointer, Span<char> outputBuffer, out int charsWritten, FormatType formatType, ZeroLogConfiguration config)
-    {
         var argType = *(ArgumentType*)dataPointer;
         dataPointer += sizeof(ArgumentType);
 
+        var valuePtr = dataPointer;
+
+        if (!TryWriteArg(argType, ref dataPointer, keyValueList.GetRemainingBuffer(), out var valueLength, FormatType.KeyValue, config, keyValueList))
+            return false;
+
+        if (!keyValueList.Add(key, argType, valueLength, new ReadOnlySpan<byte>(valuePtr, (int)(dataPointer - valuePtr))))
+            return false;
+
+        return true;
+    }
+
+    private bool TryWriteArg(ArgumentType argType,
+                             ref byte* dataPointer,
+                             Span<char> outputBuffer,
+                             out int charsWritten,
+                             FormatType formatType,
+                             ZeroLogConfiguration config,
+                             KeyValueList? keyValueList)
+    {
         var format = default(string);
 
         if ((argType & ArgumentType.FormatFlag) != 0)
@@ -119,18 +133,18 @@ unsafe partial class LogMessage
             ++dataPointer;
 
             if (formatType == FormatType.Formatted)
-                format = _strings[stringIndex];
+                format = _objects[stringIndex] as string;
         }
 
         if (formatType == FormatType.KeyValue)
         {
             format = argType switch
             {
-                ArgumentType.DateTime       => "yyyy-MM-dd HH:mm:ss",
-                ArgumentType.TimeSpan       => @"hh\:mm\:ss\.fffffff",
-                ArgumentType.DateOnly       => @"yyyy-MM-dd",
-                ArgumentType.TimeOnly       => @"HH\:mm\:ss\.fffffff",
-                ArgumentType.DateTimeOffset => @"yyyy-MM-dd HH:mm:ss zzz",
+                ArgumentType.DateTime       => KeyValueFormatStrings.DateTime,
+                ArgumentType.TimeSpan       => KeyValueFormatStrings.TimeSpan,
+                ArgumentType.DateOnly       => KeyValueFormatStrings.DateOnly,
+                ArgumentType.TimeOnly       => KeyValueFormatStrings.TimeOnly,
+                ArgumentType.DateTimeOffset => KeyValueFormatStrings.DateTimeOffset,
                 _                           => null
             };
         }
@@ -148,7 +162,7 @@ unsafe partial class LogMessage
                 var stringIndex = *dataPointer;
                 ++dataPointer;
 
-                var value = _strings[stringIndex] ?? string.Empty;
+                var value = _objects[stringIndex] as string ?? string.Empty;
 
                 if (value.Length <= outputBuffer.Length)
                 {
@@ -440,14 +454,26 @@ unsafe partial class LogMessage
                 return true;
             }
 
-            case ArgumentType.EndOfTruncatedMessage:
+            case ArgumentType.Chain:
             {
-                charsWritten = 0;
-                return false;
+                var objectIndex = *dataPointer;
+                ++dataPointer;
+
+                return TryWriteChain(
+                    _objects[objectIndex] as InternalApi.Chain,
+                    ref dataPointer,
+                    outputBuffer,
+                    config,
+                    formatType,
+                    keyValueList,
+                    out charsWritten
+                );
             }
 
             default:
-                throw new ArgumentOutOfRangeException();
+            {
+                throw new InvalidOperationException($"Unexpected argument type: {argType}");
+            }
         }
     }
 
@@ -636,20 +662,17 @@ unsafe partial class LogMessage
                 return;
             }
 
-            case ArgumentType.KeyString: // Should not happen
-            {
-                ++dataPointer;
-                SkipArg(ref dataPointer);
-                return;
-            }
-
-            case ArgumentType.EndOfTruncatedMessage:
+            // Should not happen
+            case ArgumentType.KeyString:
+            case ArgumentType.Chain:
             {
                 return;
             }
 
             default:
+            {
                 throw new ArgumentOutOfRangeException();
+            }
         }
     }
 
@@ -672,5 +695,14 @@ unsafe partial class LogMessage
         Formatted,
         Unformatted,
         KeyValue
+    }
+
+    internal static class KeyValueFormatStrings
+    {
+        public const string DateTime = "yyyy-MM-dd HH:mm:ss";
+        public const string TimeSpan = @"hh\:mm\:ss\.fffffff";
+        public const string DateOnly = "yyyy-MM-dd";
+        public const string TimeOnly = @"HH\:mm\:ss\.fffffff";
+        public const string DateTimeOffset = "yyyy-MM-dd HH:mm:ss zzz";
     }
 }

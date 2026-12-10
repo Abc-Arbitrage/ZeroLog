@@ -13,15 +13,6 @@ namespace ZeroLog.Analyzers.Tests;
 [TestFixture]
 public class LoggerWarmupGeneratorTests
 {
-    [OneTimeSetUp]
-    public async Task SetUp()
-    {
-        await Task.WhenAll(
-            ReferenceAssemblies.NetStandard.NetStandard20.ResolveAsync(null, CancellationToken.None),
-            ReferenceAssemblies.Net.Net100.ResolveAsync(null, CancellationToken.None)
-        );
-    }
-
     [Test]
     public async Task should_generate_initializer_for_all_overloads()
     {
@@ -103,7 +94,7 @@ public class LoggerWarmupGeneratorTests
             "TestAssembly",
             [CSharpSyntaxTree.ParseText(source, parseOptions)],
             [
-                .. await (referenceAssemblies ?? ReferenceAssemblies.Net.Net100).ResolveAsync(null, CancellationToken.None),
+                .. await (referenceAssemblies ?? Global.NetReferenceAssemblies).ResolveAsync(null, CancellationToken.None),
                 MetadataReference.CreateFromFile(typeof(LogManager).Assembly.Location)
             ],
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)

@@ -2,7 +2,6 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Threading;
 using ZeroLog.Configuration;
 using ZeroLog.Support;
@@ -96,7 +95,9 @@ partial class LogManager : IDisposable
             throw new InvalidOperationException("LogManager is already initialized.");
 
         _staticLogManager = new LogManager(configuration);
+
         InternalApi.OnInitialized();
+
         return _staticLogManager;
     }
 

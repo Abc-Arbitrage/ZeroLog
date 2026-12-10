@@ -1,20 +1,19 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Runtime.InteropServices;
 
 namespace ZeroLog.Formatting;
 
 /// <summary>
 /// A list of log message metadata as key/value pairs.
 /// </summary>
-public sealed unsafe class KeyValueList
+public sealed class KeyValueList
 {
     private readonly List<InternalItem> _items;
 
-    private readonly char[] _buffer;
-    private readonly byte[]? _rawDataBuffer;
-    private int _position;
+    private readonly char[] _charBuffer;
+    private readonly byte[] _byteBuffer;
+    private int _charPosition;
+    private int _bytePosition;
 
     /// <summary>
     /// The number of items contained in the list.
@@ -24,32 +23,22 @@ public sealed unsafe class KeyValueList
     internal KeyValueList(int bufferSize)
     {
         _items = new(byte.MaxValue);
-        _buffer = GC.AllocateUninitializedArray<char>(bufferSize);
+        _charBuffer = GC.AllocateUninitializedArray<char>(bufferSize);
+        _byteBuffer = GC.AllocateUninitializedArray<byte>(bufferSize);
     }
 
     internal KeyValueList(KeyValueList other)
     {
-        _buffer = GC.AllocateUninitializedArray<char>(other._position);
-        other._buffer.AsSpan(0, other._position).CopyTo(_buffer);
-        _position = other._position;
+        _charBuffer = GC.AllocateUninitializedArray<char>(other._charPosition);
+        _byteBuffer = GC.AllocateUninitializedArray<byte>(other._bytePosition);
+
+        other._charBuffer.AsSpan(0, other._charPosition).CopyTo(_charBuffer);
+        other._byteBuffer.AsSpan(0, other._bytePosition).CopyTo(_byteBuffer);
+
+        _charPosition = other._charPosition;
+        _bytePosition = other._bytePosition;
+
         _items = new(other._items);
-
-        if (other._rawDataBuffer is null)
-        {
-            _rawDataBuffer = GC.AllocateUninitializedArray<byte>(_items.Sum(item => item.RawDataLength));
-            var offset = 0;
-
-            foreach (ref var item in CollectionsMarshal.AsSpan(_items))
-            {
-                new Span<byte>((void*)item.RawDataPointerOrOffset, item.RawDataLength).CopyTo(_rawDataBuffer.AsSpan(offset, item.RawDataLength));
-                item.RawDataPointerOrOffset = (nuint)offset;
-                offset += item.RawDataLength;
-            }
-        }
-        else
-        {
-            _rawDataBuffer = other._rawDataBuffer;
-        }
     }
 
     /// <summary>
@@ -64,27 +53,53 @@ public sealed unsafe class KeyValueList
 
             return new LoggedKeyValue(
                 item.Key,
-                _buffer.AsSpan(item.StringValueOffset, item.StringValueLength),
-                _rawDataBuffer is null
-                    ? new ReadOnlySpan<byte>((void*)item.RawDataPointerOrOffset, item.RawDataLength)
-                    : _rawDataBuffer.AsSpan((int)item.RawDataPointerOrOffset, item.RawDataLength)
+                item.ArgumentType,
+                _charBuffer.AsSpan(item.StringValueOffset, item.StringValueLength),
+                _byteBuffer.AsSpan(item.RawDataOffset, item.RawDataLength)
             );
         }
     }
 
     internal void Clear()
     {
-        _position = 0;
+        _charPosition = 0;
+        _bytePosition = 0;
         _items.Clear();
     }
 
     internal Span<char> GetRemainingBuffer()
-        => _buffer.AsSpan(_position);
+        => _charBuffer.AsSpan(_charPosition);
 
-    internal void Add(string key, int stringValueLength, byte* rawDataPointer, int rawDataLength)
+    internal bool Add(string key, string? value)
     {
-        _items.Add(new InternalItem(key, _position, stringValueLength, (nuint)rawDataPointer, rawDataLength));
-        _position += stringValueLength;
+        if (value is null)
+        {
+            _items.Add(new InternalItem(key, ArgumentType.Null, 0, 0, 0, 0));
+            return true;
+        }
+
+        var outputBuffer = GetRemainingBuffer();
+        var charsToCopy = Math.Min(value.Length, outputBuffer.Length);
+        value.AsSpan(0, charsToCopy).CopyTo(outputBuffer);
+
+        _items.Add(new InternalItem(key, ArgumentType.String, _charPosition, charsToCopy, 0, 0));
+        _charPosition += charsToCopy;
+
+        return charsToCopy == value.Length;
+    }
+
+    internal bool Add(string key, ArgumentType argumentType, int stringValueLength, ReadOnlySpan<byte> rawData)
+    {
+        if (_bytePosition + rawData.Length > _byteBuffer.Length)
+            return false;
+
+        rawData.CopyTo(_byteBuffer.AsSpan(_bytePosition));
+        _items.Add(new InternalItem(key, argumentType, _charPosition, stringValueLength, _bytePosition, rawData.Length));
+
+        _charPosition += stringValueLength;
+        _bytePosition += rawData.Length;
+
+        return true;
     }
 
     /// <summary>
@@ -95,9 +110,10 @@ public sealed unsafe class KeyValueList
 
     private record struct InternalItem(
         string Key,
+        ArgumentType ArgumentType,
         int StringValueOffset,
         int StringValueLength,
-        nuint RawDataPointerOrOffset,
+        int RawDataOffset,
         int RawDataLength
     );
 

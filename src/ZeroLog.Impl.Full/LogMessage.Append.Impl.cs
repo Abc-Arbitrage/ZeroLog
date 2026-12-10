@@ -11,17 +11,17 @@ unsafe partial class LogMessage
     {
         if (value is not null)
         {
-            if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) <= _endOfBuffer && _stringIndex < _strings.Length)
+            if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) <= _endOfBuffer && _objectIndex < _objects.Length)
             {
                 *(ArgumentType*)_dataPointer = ArgumentType.String;
                 _dataPointer += sizeof(ArgumentType);
 
-                _strings[_stringIndex] = value;
+                _objects[_objectIndex] = value;
 
-                *_dataPointer = _stringIndex;
+                *_dataPointer = _objectIndex;
                 ++_dataPointer;
 
-                ++_stringIndex;
+                ++_objectIndex;
             }
             else
             {
@@ -76,17 +76,17 @@ unsafe partial class LogMessage
     internal partial void InternalAppendValueType<T>(T value, string format, ArgumentType argType)
         where T : unmanaged
     {
-        if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(T) <= _endOfBuffer && _stringIndex < _strings.Length)
+        if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(T) <= _endOfBuffer && _objectIndex < _objects.Length)
         {
             *(ArgumentType*)_dataPointer = argType | ArgumentType.FormatFlag;
             _dataPointer += sizeof(ArgumentType);
 
-            _strings[_stringIndex] = format;
+            _objects[_objectIndex] = format;
 
-            *_dataPointer = _stringIndex;
+            *_dataPointer = _objectIndex;
             ++_dataPointer;
 
-            ++_stringIndex;
+            ++_objectIndex;
 
             *(T*)_dataPointer = value;
             _dataPointer += sizeof(T);
@@ -152,8 +152,6 @@ unsafe partial class LogMessage
                         TruncateMessage();
                         return;
                     }
-
-                    _isTruncated = true;
                 }
 
                 *(ArgumentType*)_dataPointer = ArgumentType.StringSpan;
@@ -164,6 +162,9 @@ unsafe partial class LogMessage
 
                 value.Slice(0, lengthInChars).CopyTo(new Span<char>(_dataPointer, lengthInChars));
                 _dataPointer += lengthInChars * sizeof(char);
+
+                if (value.Length * sizeof(char) > remainingBytes)
+                    TruncateMessage();
             }
             else
             {
@@ -181,13 +182,7 @@ unsafe partial class LogMessage
 
             if (remainingBytes > 0)
             {
-                var lengthInBytes = value.Length;
-
-                if (lengthInBytes > remainingBytes)
-                {
-                    _isTruncated = true;
-                    lengthInBytes = remainingBytes;
-                }
+                var lengthInBytes = Math.Min(value.Length, remainingBytes);
 
                 *(ArgumentType*)_dataPointer = ArgumentType.Utf8StringSpan;
                 _dataPointer += sizeof(ArgumentType);
@@ -197,6 +192,9 @@ unsafe partial class LogMessage
 
                 value.Slice(0, lengthInBytes).CopyTo(new Span<byte>(_dataPointer, lengthInBytes));
                 _dataPointer += lengthInBytes;
+
+                if (value.Length > remainingBytes)
+                    TruncateMessage();
             }
             else
             {
@@ -208,15 +206,11 @@ unsafe partial class LogMessage
     [MethodImpl(MethodImplOptions.NoInlining)]
     private void TruncateMessage()
     {
-        if (_isTruncated)
+        // Avoid writes to the Empty message memory.
+        if (ReferenceEquals(this, Empty))
             return;
 
-        _isTruncated = true;
-
-        if (_dataPointer + sizeof(ArgumentType) <= _endOfBuffer)
-        {
-            *(ArgumentType*)_dataPointer = ArgumentType.EndOfTruncatedMessage;
-            _dataPointer += sizeof(ArgumentType);
-        }
+        IsTruncated = true;
+        _endOfBuffer = _dataPointer;
     }
 }

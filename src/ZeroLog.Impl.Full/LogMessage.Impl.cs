@@ -13,15 +13,15 @@ unsafe partial class LogMessage
     private readonly byte[]? _underlyingBuffer;
 
     private readonly byte* _startOfBuffer;
-    private readonly byte* _endOfBuffer;
-    private readonly string?[] _strings;
+    private readonly int _bufferLength;
+    private readonly object?[] _objects;
 
     private byte* _dataPointer;
-    private byte _stringIndex;
-    private bool _isTruncated;
+    private byte* _endOfBuffer;
+    private byte _objectIndex;
 
     internal Log? Logger { get; private set; }
-    internal bool IsTruncated => _isTruncated;
+    internal bool IsTruncated { get; private set; }
 
     internal string? ConstantMessage { get; }
     internal bool ReturnToPool { get; set; }
@@ -29,18 +29,20 @@ unsafe partial class LogMessage
     internal LogMessage(string message)
     {
         ConstantMessage = message;
-        _strings = [];
+        _objects = [];
     }
 
-    internal LogMessage(BufferSegment bufferSegment, int stringCapacity)
+    internal LogMessage(BufferSegment bufferSegment, int objectCapacity)
     {
-        stringCapacity = Math.Min(stringCapacity, byte.MaxValue);
-        _strings = stringCapacity > 0 ? new string[stringCapacity] : [];
+        objectCapacity = Math.Min(objectCapacity, byte.MaxValue);
+        _objects = objectCapacity > 0 ? new object[objectCapacity] : [];
 
         _startOfBuffer = bufferSegment.Data;
-        _dataPointer = bufferSegment.Data;
-        _endOfBuffer = bufferSegment.Data + bufferSegment.Length;
+        _bufferLength = bufferSegment.Length;
         _underlyingBuffer = bufferSegment.UnderlyingBuffer;
+
+        _dataPointer = _startOfBuffer;
+        _endOfBuffer = _startOfBuffer + bufferSegment.Length;
     }
 
     internal void Initialize(Log? log, LogLevel level)
@@ -60,12 +62,13 @@ unsafe partial class LogMessage
         Logger = log;
 
         _dataPointer = _startOfBuffer;
-        _stringIndex = 0;
-        _isTruncated = false;
+        _endOfBuffer = _startOfBuffer + _bufferLength;
+        _objectIndex = 0;
+        IsTruncated = false;
 
 #if DEBUG
-        new Span<byte>(_startOfBuffer, (int)(_endOfBuffer - _startOfBuffer)).Fill(0);
-        _strings.AsSpan().Fill(null);
+        new Span<byte>(_startOfBuffer, _bufferLength).Fill(0xCC);
+        _objects.AsSpan().Fill(null);
 #endif
     }
 
@@ -111,7 +114,7 @@ unsafe partial class LogMessage
             Thread = Thread,
             Exception = Exception,
             Logger = Logger,
-            _isTruncated = _isTruncated
+            IsTruncated = IsTruncated
         };
     }
 }

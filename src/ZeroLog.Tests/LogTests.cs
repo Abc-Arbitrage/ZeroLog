@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
+using System.Runtime.CompilerServices;
 using NUnit.Framework;
 using Shouldly;
 using ZeroLog.Configuration;
@@ -102,32 +104,44 @@ public partial class LogTests
     }
 #endif
 
+    [MethodImpl(MethodImplOptions.NoInlining)]
     private static string NoInline(string value)
         => value;
 
-    [SuppressMessage("ReSharper", "ConvertToConstant.Local")]
-    private static class TestValues
-    {
-        public static readonly bool Boolean = true;
-        public static readonly byte Byte = 42;
-        public static readonly sbyte SByte = -42;
-        public static readonly char Char = 'x';
-        public static readonly short Int16 = -4242;
-        public static readonly ushort UInt16 = 4242;
-        public static readonly int Int32 = -Random.Shared.Next();
-        public static readonly uint UInt32 = (uint)Random.Shared.Next();
-        public static readonly long Int64 = -(long)Random.Shared.Next() * Random.Shared.Next();
-        public static readonly ulong UInt64 = (ulong)Random.Shared.Next() * (ulong)Random.Shared.Next();
-        public static readonly nint IntPtr = nint.MinValue;
-        public static readonly nuint UIntPtr = nuint.MaxValue;
-        public static readonly float Single = 42.42f;
-        public static readonly double Double = -42.42;
-        public static readonly decimal Decimal = 42.42m;
-        public static readonly Guid Guid = Guid.NewGuid();
-        public static readonly DateTime DateTime = DateTime.UtcNow;
-        public static readonly TimeSpan TimeSpan = DateTime.UtcNow.TimeOfDay;
-        public static readonly DateOnly DateOnly = DateOnly.FromDateTime(DateTime.UtcNow);
-        public static readonly TimeOnly TimeOnly = TimeOnly.FromDateTime(DateTime.UtcNow);
-        public static readonly DateTimeOffset DateTimeOffset = DateTimeOffset.Now;
-    }
+    public static T GetExampleValue<T>()
+        => _exampleValues.OfType<T>().Single();
+
+    [SuppressMessage("ReSharper", "RedundantCast")]
+    private static readonly object[] _exampleValues =
+    [
+        // Try to provide an example for each ArgumentType
+        "Foo",
+
+        'x',
+        true,
+
+        (byte)42,
+        (sbyte)-42,
+        (short)-4242,
+        (ushort)4242,
+        (int)-42,
+        (uint)42,
+        (long)-424242,
+        (ulong)42424242,
+        (nint)(-42),
+        (nuint)42,
+
+        (float)1.23f,
+        (double)1.23d,
+        (decimal)1.23m,
+
+        new Guid("97CFC1CD-D88E-4D41-B8F4-749A26AC5941"),
+        new DateTime(2026, 12, 06, 20, 21, 42),
+        new TimeSpan(0, 2, 45, 21, 250),
+        new DateOnly(1985, 10, 31),
+        new TimeOnly(20, 21, 42, 500),
+        new DateTimeOffset(2026, 10, 31, 20, 21, 42, 500, TimeSpan.FromHours(2)),
+
+        DayOfWeek.Friday
+    ];
 }

@@ -75,6 +75,9 @@ public class SanityChecks
             "ZeroLog.LogMessage",
             "ZeroLog.LogMessage+AppendInterpolatedStringHandler",
             "ZeroLog.LogMessage+AppendOperation`1",
+            "ZeroLog.LogMessage+InternalApi",
+            "ZeroLog.LogMessage+InternalApi+Chain",
+            "ZeroLog.LogMessage+InternalApi+Chain+ChainExecutionContext",
             "ZeroLog.UnmanagedFormatterDelegate`1"
         };
 
@@ -124,13 +127,15 @@ public class SanityChecks
     {
         const string loggerName = "Test if using _gen TFM";
 
-        var shouldBeAutoRegistered = typeof(SanityChecks).Assembly
-                                                         .GetMetadataValue("TargetFramework")
-                                                         .ShouldNotBeNull()
-                                                         .Contains("_gen");
+        var isCompiledWithSourceGenerators = typeof(SanityChecks).Assembly
+                                                                 .GetMetadataValue("TargetFramework")
+                                                                 .ShouldNotBeNull()
+                                                                 .Contains("_gen");
+
+        ZeroLogTests.SourceGeneratorsEnabled.ShouldBe(isCompiledWithSourceGenerators);
 
         LogManager.IsLoggerRegistered(loggerName)
-                  .ShouldBe(shouldBeAutoRegistered);
+                  .ShouldBe(isCompiledWithSourceGenerators);
 
         if (Guid.NewGuid() == Guid.Empty)
             LogManager.GetLogger(loggerName);

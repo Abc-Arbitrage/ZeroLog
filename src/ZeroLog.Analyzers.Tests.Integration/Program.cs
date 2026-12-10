@@ -8,6 +8,10 @@ public static class Program
 {
     private static readonly Log _logger = LogManager.GetLogger(typeof(Program));
 
+    private static int Answer => 42;
+    private static string HexFormatString => "X";
+    private static SomeEnum EnumAnswer => SomeEnum.FortyTwo;
+
     private static void Main()
     {
         using var logs = InitLogger();
@@ -36,8 +40,54 @@ public static class Program
                .WithException(new Exception("Oops"))
                .Log();
 
+        // Append chains tests
+
+        _logger.Info()
+               .Append("The answer is ")
+               .Append(Answer)
+               .Append(", as expected.")
+               .Append(" Other forms:")
+               .Append(' ')
+               .Append(Answer.ToString())
+               .Append(", ")
+               .Append((int?)Answer)
+               .Append(", ")
+               .Append((double)Answer)
+               .Append(", ")
+               .Append((double?)Answer)
+               .Append(", ")
+               .Append("0x")
+               .Append(Answer, "X")
+               .Append(", 0x")
+               .Append(Answer, HexFormatString)
+               .Append(", enums: ")
+               .AppendEnum(SomeEnum.FortyTwo)
+               .Append(", ")
+               .AppendEnum((SomeEnum?)SomeEnum.FortyTwo)
+               .Append(", ")
+               .AppendEnum(EnumAnswer)
+               .Append(", ")
+               .AppendEnum((SomeEnum?)EnumAnswer)
+               .Append(". A non-answer is: ")
+               .Append(default(string))
+               .AppendKeyValue("Answer", Answer)
+               .AppendKeyValue("NullableAnswer", (int?)Answer)
+               .AppendKeyValue("ConstAnswer", 42)
+               .AppendKeyValue("ConstNullableAnswer", (int?)42)
+               .AppendKeyValue("StringAnswer", Answer.ToString())
+               .AppendKeyValue("ConstStringAnswer", "42")
+               .AppendKeyValue("EnumAnswer", EnumAnswer)
+               .AppendKeyValue("NullableEnumAnswer", (SomeEnum?)EnumAnswer)
+               .AppendKeyValue("ConstEnumAnswer", SomeEnum.FortyTwo)
+               .AppendKeyValue("ConstNullableEnumAnswer", (SomeEnum?)SomeEnum.FortyTwo)
+               .Log();
+
+        // -----
+
         Trivia();
         LoggerWarmup();
+
+        _logger.Info("END");
     }
 
     private static void Trivia()
@@ -81,8 +131,12 @@ public static class Program
 
     private static IDisposable InitLogger()
     {
+        LogManager.RegisterEnum<SomeEnum>();
+
         return LogManager.Initialize(new ZeroLogConfiguration
         {
+            LogMessageStringCapacity = 256,
+            LogMessageBufferSize = 4096,
             RootLogger = { Appenders = { new ConsoleAppender { ColorOutput = false } } }
         });
     }
@@ -90,5 +144,11 @@ public static class Program
     private class NestedType
     {
         public class DeeperNestedType;
+    }
+
+    internal enum SomeEnum
+    {
+        None,
+        FortyTwo = 42
     }
 }

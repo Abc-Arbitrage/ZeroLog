@@ -10,25 +10,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Log.Generated.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>Log.Generated.cs</LastGenOutput>
-    </None>
-    <Compile Update="Log.Generated.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Log.Generated.tt</DependentUpon>
-    </Compile>
-
-    <None Update="LogMessage.Generated.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>LogMessage.Generated.cs</LastGenOutput>
-    </None>
-    <Compile Update="LogMessage.Generated.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>LogMessage.Generated.tt</DependentUpon>
-    </Compile>
+    <T4File Include="*.tt" />
+    <None Update="@(T4File)" Generator="TextTemplatingFileGenerator" LastGenOutput="%(Filename).cs" />
+    <Compile Update="@(T4File->'%(Filename).cs')" AutoGen="True" DesignTime="True" DependentUpon="%(Filename).tt" />
+    <T4File Remove="@(T4File)" />
   </ItemGroup>
 
 </Project>

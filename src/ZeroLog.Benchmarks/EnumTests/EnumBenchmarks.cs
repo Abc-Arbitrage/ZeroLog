@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Runtime.CompilerServices;
 using BenchmarkDotNet.Attributes;
-using BenchmarkDotNet.Jobs;
 using BenchmarkDotNet.Running;
 using InlineIL;
 using static InlineIL.IL.Emit;
@@ -32,8 +31,8 @@ public static class EnumBenchmarksRunner
     }
 }
 
+[SimpleJob]
 [MemoryDiagnoser]
-[SimpleJob(RuntimeMoniker.Net10_0)]
 public unsafe class EnumBenchmarks
 {
     [Benchmark(Baseline = true)]

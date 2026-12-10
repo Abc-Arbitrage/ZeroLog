@@ -29,7 +29,18 @@ public sealed partial class LogMessage
     /// <summary>
     /// The exception associated with this message.
     /// </summary>
-    public Exception? Exception { get; internal set; }
+    public Exception? Exception
+    {
+        get;
+        internal set
+        {
+            // This can be assigned outside Initialize, keep Empty immutable.
+            if (ReferenceEquals(this, Empty))
+                return;
+
+            field = value;
+        }
+    }
 
     /// <summary>
     /// Associates an exception with this message.

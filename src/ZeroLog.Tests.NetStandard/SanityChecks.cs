@@ -38,7 +38,10 @@ public class SanityChecks
             "ZeroLog.LogManager+InternalApi",
             "ZeroLog.LogMessage",
             "ZeroLog.LogMessage+AppendInterpolatedStringHandler",
-            "ZeroLog.LogMessage+AppendOperation`1"
+            "ZeroLog.LogMessage+AppendOperation`1",
+            "ZeroLog.LogMessage+InternalApi",
+            "ZeroLog.LogMessage+InternalApi+Chain",
+            "ZeroLog.LogMessage+InternalApi+Chain+ChainExecutionContext"
         };
 
         typeof(LogManager).Assembly
