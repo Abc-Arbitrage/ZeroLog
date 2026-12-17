@@ -48,4 +48,23 @@ public class UninitializedLogManagerTests
 
         signal.Wait(TimeSpan.FromSeconds(1)).ShouldBeTrue();
     }
+
+    [Test]
+    public void should_initialize_callbacks()
+    {
+        var counter = 0;
+
+        LogManager.InternalApi.OnInitialization(_ => ++counter);
+        LogManager.InternalApi.OnInitialization(_ => ++counter);
+
+        counter.ShouldBe(0);
+
+        LogManager.Initialize(new ZeroLogConfiguration());
+
+        counter.ShouldBe(2);
+
+        LogManager.InternalApi.OnInitialization(_ => ++counter);
+
+        counter.ShouldBe(3);
+    }
 }

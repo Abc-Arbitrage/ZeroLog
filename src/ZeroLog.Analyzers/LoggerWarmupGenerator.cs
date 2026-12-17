@@ -8,6 +8,7 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
 using ZeroLog.Analyzers.Support;
+using static ZeroLog.Analyzers.ZeroLogFacts;
 
 namespace ZeroLog.Analyzers;
 
@@ -53,23 +54,12 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
     {
         // C# 11 is required for file-scoped types
         return compilation is CSharpCompilation { LanguageVersion: >= (LanguageVersion)1100 }
-               && compilation.GetTypeByMetadataName(ZeroLogFacts.MetadataNames.LogManagerInternalApi) is { } internalApiType
-               && internalApiType.GetMembers(ZeroLogFacts.EventNames.Initialized) is
-               [
-                   IEventSymbol
-                   {
-                       Type: INamedTypeSymbol
-                       {
-                           Name: nameof(Action),
-                           IsGenericType: false,
-                           ContainingNamespace: { Name: "System", ContainingNamespace.IsGlobalNamespace: true }
-                       }
-                   }
-               ];
+               && compilation.GetTypeByMetadataName(MetadataNames.LogManagerInternalApi) is { } internalApiType
+               && internalApiType.GetMembers(MethodNames.InternalApi.OnInitialization) is [IMethodSymbol { Parameters.Length: 1 }];
     }
 
     private static bool SyntaxPredicate(SyntaxNode node, CancellationToken cancellationToken)
-        => node.IsKind(SyntaxKind.InvocationExpression) && node is InvocationExpressionSyntax { InvokedMethodName: ZeroLogFacts.MethodNames.GetLogger };
+        => node.IsKind(SyntaxKind.InvocationExpression) && node is InvocationExpressionSyntax { InvokedMethodName: MethodNames.GetLogger };
 
     private static string? SyntaxTransform(GeneratorSyntaxContext context, CancellationToken cancellationToken)
     {
@@ -79,12 +69,12 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
         if (invocation.TargetMethod is not
             {
                 IsStatic: true,
-                Name: ZeroLogFacts.MethodNames.GetLogger,
+                Name: MethodNames.GetLogger,
                 ContainingType:
                 {
-                    Name: ZeroLogFacts.ShortTypeNames.LogManager,
+                    Name: ShortTypeNames.LogManager,
                     ContainingType: null,
-                    ContainingNamespace: { Name: ZeroLogFacts.Namespaces.ZeroLog, ContainingNamespace.IsGlobalNamespace: true }
+                    ContainingNamespace: { Name: Namespaces.ZeroLog, ContainingNamespace.IsGlobalNamespace: true }
                 }
             } method)
         {
@@ -161,8 +151,6 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
 
     private sealed class Generator : GeneratorBase
     {
-        private const string _onInitializedMethodName = "OnInitialized";
-
         public string Generate(ImmutableArray<string> loggerNames, bool hasModuleInitializerAttribute)
         {
             _writer.Clear();
@@ -172,7 +160,7 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
             if (!hasModuleInitializerAttribute)
                 AppendModuleInitializerAttribute();
 
-            using (_writer.WriteBlock($"namespace {ZeroLogFacts.Namespaces.Generated}"))
+            using (_writer.WriteBlock($"namespace {Namespaces.Generated}"))
             using (_writer.WriteBlock("file static class LoggerWarmup"))
             {
                 GenerateModuleInitializer();
@@ -213,7 +201,7 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
                 {
                     try
                     {
-                        AttachEventHandler();
+                        AttachInitialization();
                     }
                     catch
                     {
@@ -223,8 +211,8 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
                     return;
 
                     [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-                    static void AttachEventHandler()
-                        => global::{{ZeroLogFacts.FullTypeNames.LogManager}}.{{ZeroLogFacts.ShortTypeNames.InternalApi}}.{{ZeroLogFacts.EventNames.Initialized}} += {{_onInitializedMethodName}};
+                    static void AttachInitialization()
+                        => global::{{FullTypeNames.LogManager}}.{{ShortTypeNames.InternalApi}}.{{MethodNames.InternalApi.OnInitialization}}(OnInitialized);
                 }
 
                 """
@@ -233,7 +221,7 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
 
         private void GenerateOnInitialized(ImmutableArray<string> loggerNames)
         {
-            using (_writer.WriteBlock($"public static void {_onInitializedMethodName}()"))
+            using (_writer.WriteBlock($"public static void OnInitialized(global::{FullTypeNames.InternalApi.InitializationContext} context)"))
             {
                 using (_writer.WriteBlock("try"))
                 {
@@ -252,7 +240,7 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
                     return;
 
                     static void Warmup(string loggerName)
-                        => _ = global::{ZeroLogFacts.FullTypeNames.LogManager}.{ZeroLogFacts.MethodNames.GetLogger}(loggerName);
+                        => _ = global::{FullTypeNames.LogManager}.{MethodNames.GetLogger}(loggerName);
                     """
                 );
             }

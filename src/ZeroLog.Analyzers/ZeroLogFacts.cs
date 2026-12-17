@@ -33,6 +33,7 @@ internal static class ZeroLogFacts
         {
             public const string Chain = $"{LogMessage}.{ShortTypeNames.InternalApi}.Chain";
             public const string ChainExecutionContext = $"{Chain}.ChainExecutionContext";
+            public const string InitializationContext = $"{LogManager}.{ShortTypeNames.InternalApi}.InitializationContext";
         }
     }
 
@@ -65,6 +66,7 @@ internal static class ZeroLogFacts
             public const string ConsumeValueType = "ConsumeValueType";
             public const string Execute = "Execute";
             public const string Initialize = "Initialize";
+            public const string OnInitialization = "OnInitialization";
             public const string SetFormatString = "SetFormatString";
             public const string SetKeyString = "SetKeyString";
             public const string WriteString = "WriteString";
@@ -74,11 +76,6 @@ internal static class ZeroLogFacts
     public static class ParameterNames
     {
         public const string FormatString = "format";
-    }
-
-    public static class EventNames
-    {
-        public const string Initialized = "Initialized";
     }
 
     public static class FieldNames

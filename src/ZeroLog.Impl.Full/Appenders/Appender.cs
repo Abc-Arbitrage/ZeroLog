@@ -62,7 +62,7 @@ public abstract class Appender : IDisposable
         }
         catch (Exception ex)
         {
-            LogManager.ReportInternalError("Failed to initialize appender", ex);
+            LogManager.ReportInternalError("Failed to initialize ZeroLog appender:", ex);
         }
     }
 

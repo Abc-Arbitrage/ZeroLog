@@ -784,7 +784,7 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
                 {
                     try
                     {
-                        AttachEventHandler();
+                        AttachInitialization();
                     }
                     catch
                     {
@@ -794,14 +794,14 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
                     return;
 
                     [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-                    static void AttachEventHandler()
-                        => global::{{FullTypeNames.LogManager}}.{{ShortTypeNames.InternalApi}}.{{EventNames.Initialized}} += OnInitialized;
+                    static void AttachInitialization()
+                        => global::{{FullTypeNames.LogManager}}.{{ShortTypeNames.InternalApi}}.{{MethodNames.InternalApi.OnInitialization}}(OnInitialized);
                 }
 
                 """
             );
 
-            using (_writer.WriteBlock("public static void OnInitialized()"))
+            using (_writer.WriteBlock($"public static void OnInitialized(global::{FullTypeNames.InternalApi.InitializationContext} context)"))
             {
                 // Don't ignore exceptions at ZeroLog initialization. If anything goes wrong here,
                 // chains used at runtime will also throw, so we want to know about it as early as possible.

@@ -24,7 +24,7 @@ namespace ZeroLog.Generated
         {
             try
             {
-                AttachEventHandler();
+                AttachInitialization();
             }
             catch
             {
@@ -34,11 +34,11 @@ namespace ZeroLog.Generated
             return;
 
             [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-            static void AttachEventHandler()
-                => global::ZeroLog.LogManager.InternalApi.Initialized += OnInitialized;
+            static void AttachInitialization()
+                => global::ZeroLog.LogManager.InternalApi.OnInitialization(OnInitialized);
         }
 
-        public static void OnInitialized()
+        public static void OnInitialized(global::ZeroLog.LogManager.InternalApi.InitializationContext context)
         {
             try
             {

@@ -36,6 +36,7 @@ public class SanityChecks
             "ZeroLog.LogLevel",
             "ZeroLog.LogManager",
             "ZeroLog.LogManager+InternalApi",
+            "ZeroLog.LogManager+InternalApi+InitializationContext",
             "ZeroLog.LogMessage",
             "ZeroLog.LogMessage+AppendInterpolatedStringHandler",
             "ZeroLog.LogMessage+AppendOperation`1",

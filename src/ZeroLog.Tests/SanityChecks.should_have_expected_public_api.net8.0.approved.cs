@@ -873,7 +873,8 @@ namespace ZeroLog
         public static void Shutdown() { }
         public static class InternalApi
         {
-            public static event System.Action? Initialized;
+            public static void OnInitialization(System.Action<ZeroLog.LogManager.InternalApi.InitializationContext> action) { }
+            public struct InitializationContext { }
         }
     }
     public sealed class LogMessage

@@ -12,11 +12,14 @@ partial class LogManager
     /// It may cause breaking changes or be removed in future versions without notice.
     /// </summary>
     [EditorBrowsable(EditorBrowsableState.Never)]
-    public static class InternalApi
+    public static partial class InternalApi
     {
-        public static event Action? Initialized;
+        public static partial void OnInitialization(Action<InitializationContext> action);
 
-        internal static void OnInitialized()
-            => Initialized?.Invoke();
+        public struct InitializationContext;
+
+#if NETSTANDARD
+        public static partial void OnInitialization(Action<InitializationContext> action) { }
+#endif
     }
 }

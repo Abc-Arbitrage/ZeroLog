@@ -95,8 +95,7 @@ partial class LogManager : IDisposable
             throw new InvalidOperationException("LogManager is already initialized.");
 
         _staticLogManager = new LogManager(configuration);
-
-        InternalApi.OnInitialized();
+        _staticLogManager.InvokeInitializationActions();
 
         return _staticLogManager;
     }
