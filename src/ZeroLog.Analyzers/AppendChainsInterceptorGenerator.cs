@@ -597,26 +597,14 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
         {
             AppendCommonHeader(_generatorName);
 
-            _writer.AppendLine(
-                $$"""
-                namespace System.Runtime.CompilerServices
-                {
-                    [global::System.Diagnostics.Conditional("{{_conditionalSymbol}}")]
-                    [global::System.AttributeUsage(global::System.AttributeTargets.Method, AllowMultiple = true)]
-                    file sealed class InterceptsLocationAttribute : global::System.Attribute
-                    {
-                        public InterceptsLocationAttribute(int version, string data)
-                        { }
-                    }
+            using (_writer.WriteBlock("namespace System.Runtime.CompilerServices"))
+            {
+                AppendInterceptsLocationAttribute();
+                _writer.AppendLine();
+                AppendModuleInitializerAttribute();
+            }
 
-                    [global::System.Diagnostics.Conditional("{{_conditionalSymbol}}")]
-                    [global::System.AttributeUsage(global::System.AttributeTargets.Method)]
-                    file sealed class ModuleInitializerAttribute : global::System.Attribute
-                    { }
-                }
-
-                """
-            );
+            _writer.AppendLine();
         }
 
         private void GenerateBaseChainClass()
@@ -777,31 +765,9 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
 
         private void GenerateInitialization(ImmutableArray<ChainDefinition> chainDefinitions)
         {
-            _writer.AppendLine(
-                $$"""
-                [global::System.Runtime.CompilerServices.ModuleInitializer]
-                public static void ModuleInitializer()
-                {
-                    try
-                    {
-                        AttachInitialization();
-                    }
-                    catch
-                    {
-                        // Ignore exceptions during module initialization.
-                    }
+            AppendModuleInitializer();
 
-                    return;
-
-                    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-                    static void AttachInitialization()
-                        => global::{{FullTypeNames.LogManager}}.{{ShortTypeNames.InternalApi}}.{{MethodNames.InternalApi.OnInitialization}}(OnInitialized);
-                }
-
-                """
-            );
-
-            using (_writer.WriteBlock($"public static void OnInitialized(global::{FullTypeNames.InternalApi.InitializationContext} context)"))
+            using (WriteInitializationMethodBlock())
             {
                 // Don't ignore exceptions at ZeroLog initialization. If anything goes wrong here,
                 // chains used at runtime will also throw, so we want to know about it as early as possible.

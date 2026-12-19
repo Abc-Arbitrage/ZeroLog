@@ -155,73 +155,37 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
         {
             _writer.Clear();
 
-            AppendHeader();
-
-            if (!hasModuleInitializerAttribute)
-                AppendModuleInitializerAttribute();
+            AppendHeader(hasModuleInitializerAttribute);
 
             using (_writer.WriteBlock($"namespace {Namespaces.Generated}"))
             using (_writer.WriteBlock("file static class LoggerWarmup"))
             {
-                GenerateModuleInitializer();
-                GenerateOnInitialized(loggerNames);
+                GenerateInitialization(loggerNames);
             }
 
             return _writer.ToString();
         }
 
-        private void AppendHeader()
+        private void AppendHeader(bool hasModuleInitializerAttribute)
         {
             AppendCommonHeader(_generatorName);
-        }
 
-        private void AppendModuleInitializerAttribute()
-        {
-            using (_writer.WriteBlock("namespace System.Runtime.CompilerServices"))
+            if (!hasModuleInitializerAttribute)
             {
-                _writer.AppendLine(
-                    $$"""
-                    [global::System.Diagnostics.Conditional("{{_conditionalSymbol}}")]
-                    [global::System.AttributeUsage(global::System.AttributeTargets.Method)]
-                    file sealed class ModuleInitializerAttribute : global::System.Attribute
-                    { }
-                    """
-                );
-            }
-
-            _writer.AppendLine();
-        }
-
-        private void GenerateModuleInitializer()
-        {
-            _writer.AppendLine(
-                $$"""
-                [global::System.Runtime.CompilerServices.ModuleInitializer]
-                public static void ModuleInitializer()
+                using (_writer.WriteBlock("namespace System.Runtime.CompilerServices"))
                 {
-                    try
-                    {
-                        AttachInitialization();
-                    }
-                    catch
-                    {
-                        // Ignore exceptions during module initialization, this is only an optimization.
-                    }
-
-                    return;
-
-                    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
-                    static void AttachInitialization()
-                        => global::{{FullTypeNames.LogManager}}.{{ShortTypeNames.InternalApi}}.{{MethodNames.InternalApi.OnInitialization}}(OnInitialized);
+                    AppendModuleInitializerAttribute();
                 }
 
-                """
-            );
+                _writer.AppendLine();
+            }
         }
 
-        private void GenerateOnInitialized(ImmutableArray<string> loggerNames)
+        private void GenerateInitialization(ImmutableArray<string> loggerNames)
         {
-            using (_writer.WriteBlock($"public static void OnInitialized(global::{FullTypeNames.InternalApi.InitializationContext} context)"))
+            AppendModuleInitializer();
+
+            using (WriteInitializationMethodBlock())
             {
                 using (_writer.WriteBlock("try"))
                 {

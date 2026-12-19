@@ -20,7 +20,7 @@ namespace ZeroLog.Generated
             }
             catch
             {
-                // Ignore exceptions during module initialization, this is only an optimization.
+                // Ignore exceptions during module initialization.
             }
 
             return;

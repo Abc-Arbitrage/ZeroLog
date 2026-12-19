@@ -1,5 +1,7 @@
+using System;
 using Microsoft.CodeAnalysis;
 using ZeroLog.Analyzers.Support;
+using static ZeroLog.Analyzers.ZeroLogFacts;
 
 namespace ZeroLog.Analyzers;
 
@@ -29,5 +31,63 @@ public abstract class SourceGeneratorBase : IIncrementalGenerator
                 """
             );
         }
+
+        protected void AppendModuleInitializerAttribute()
+        {
+            _writer.AppendLine(
+                $$"""
+                [global::System.Diagnostics.Conditional("{{_conditionalSymbol}}")]
+                [global::System.AttributeUsage(global::System.AttributeTargets.Method)]
+                file sealed class ModuleInitializerAttribute : global::System.Attribute
+                { }
+
+                """
+            );
+        }
+
+        protected void AppendInterceptsLocationAttribute()
+        {
+            _writer.AppendLine(
+                $$"""
+                [global::System.Diagnostics.Conditional("{{_conditionalSymbol}}")]
+                [global::System.AttributeUsage(global::System.AttributeTargets.Method, AllowMultiple = true)]
+                file sealed class InterceptsLocationAttribute : global::System.Attribute
+                {
+                    public InterceptsLocationAttribute(int version, string data)
+                    { }
+                }
+                """
+            );
+        }
+
+        protected void AppendModuleInitializer()
+        {
+            _writer.AppendLine(
+                $$"""
+                [global::System.Runtime.CompilerServices.ModuleInitializer]
+                public static void ModuleInitializer()
+                {
+                    try
+                    {
+                        AttachInitialization();
+                    }
+                    catch
+                    {
+                        // Ignore exceptions during module initialization.
+                    }
+
+                    return;
+
+                    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.NoInlining)]
+                    static void AttachInitialization()
+                        => global::{{FullTypeNames.LogManager}}.{{ShortTypeNames.InternalApi}}.{{MethodNames.InternalApi.OnInitialization}}(OnInitialized);
+                }
+
+                """
+            );
+        }
+
+        protected CodeWriter.BlockScope WriteInitializationMethodBlock()
+            => _writer.WriteBlock($"public static void OnInitialized(global::{FullTypeNames.InternalApi.InitializationContext} context)");
     }
 }
