@@ -71,7 +71,7 @@ internal static class RoslynExtensions
                     if (namedType.IsFileLocal)
                         return false;
 #endif
-                    if (compilation.GetMetadataReference(type.ContainingAssembly) is { Properties.Aliases: { IsEmpty: false } aliases } && !aliases.Contains(MetadataReferenceProperties.GlobalAlias))
+                    if (compilation.GetMetadataReference(type.ContainingAssembly) is { Properties.Aliases: not ([] or ["global"]) })
                         return false;
 
                     if (namedType.ContainingType?.CanReferenceFromGeneratedCode(compilation) is false)

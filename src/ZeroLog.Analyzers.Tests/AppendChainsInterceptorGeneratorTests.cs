@@ -1,5 +1,7 @@
 #if ROSLYN5_0_OR_GREATER
 
+using System;
+using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Text.RegularExpressions;
@@ -151,7 +153,7 @@ public partial class AppendChainsInterceptorGeneratorTests
     }
 
     [Test]
-    public async Task should_only_intercept_aliased_type_arguments_when_globally_visible([Values] bool globallyVisible)
+    public async Task should_only_intercept_aliased_type_arguments_when_globally_visible([Values("empty", "global", "library", "both")] string aliasesValue)
     {
         var library = CSharpCompilation.Create(
             "AliasedLibrary",
@@ -165,12 +167,20 @@ public partial class AppendChainsInterceptorGeneratorTests
 
         var reference = MetadataReference.CreateFromImage(
             stream.ToArray(),
-            new MetadataReferenceProperties(aliases: globallyVisible ? ["global", "library"] : ["library"])
+            new MetadataReferenceProperties(aliases: aliasesValue switch
+                {
+                    "empty"   => [],
+                    "global"  => ["global"],
+                    "library" => ["library"],
+                    "both"    => ["global", "library"],
+                    _         => throw new ArgumentOutOfRangeException(nameof(aliasesValue))
+                }
+            )
         );
 
         var generated = await GenerateSource(
-            """
-            extern alias library;
+            $$"""
+            {{(aliasesValue is "library" ? "extern alias library;" : "")}}
 
             using ZeroLog;
 
@@ -185,7 +195,7 @@ public partial class AppendChainsInterceptorGeneratorTests
                     => log.Append("closed").AppendEnum(Generic<int>.SomeEnum.Foo);
 
                 LogMessage Aliased(LogMessage log)
-                    => log.Append("aliased").AppendEnum(Generic<library::AliasedLibrary.Argument>.SomeEnum.Foo);
+                    => log.Append("aliased").AppendEnum(Generic<{{(aliasesValue is "library" ? "library" : "global")}}::AliasedLibrary.Argument>.SomeEnum.Foo);
             }
             """,
             reference
@@ -193,7 +203,7 @@ public partial class AppendChainsInterceptorGeneratorTests
 
         generated.ShouldContain("global::Example.Generic<int>.SomeEnum value");
 
-        if (globallyVisible)
+        if (aliasesValue is "empty" or "global")
             generated.ShouldContain("global::Example.Generic<global::AliasedLibrary.Argument>.SomeEnum value");
         else
             generated.ShouldNotContain("AliasedLibrary.Argument");
@@ -213,7 +223,7 @@ public partial class AppendChainsInterceptorGeneratorTests
     }
 
     private static async Task<string> GenerateSource([StringSyntax("csharp")] string source,
-                                                     params MetadataReference[] additionalReferences)
+                                                     params IEnumerable<MetadataReference> additionalReferences)
     {
         var parseOptions = CSharpParseOptions.Default
                                              .WithLanguageVersion(LanguageVersion.CSharp11)
