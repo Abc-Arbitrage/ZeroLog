@@ -19,43 +19,58 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
 
     public override void Initialize(IncrementalGeneratorInitializationContext context)
     {
-        var loggerNames = context.SyntaxProvider
-                                 .CreateSyntaxProvider(SyntaxPredicate, SyntaxTransform)
-                                 .WhereNotNull()
-                                 .Collect()
-                                 .Combine(context.IsGeneratorEnabled(_generatorName))
-                                 .EmptyIfFalse()
-                                 .Combine(context.CompilationProvider.Select(SupportsGeneratedWarmup))
-                                 .EmptyIfFalse()
-                                 .Select(static (names, _) => LoggerNames.Normalize(names))
-                                 .WithComparer(LoggerNames.Comparer);
-
-        var hasModuleInitializerAttribute = context.CompilationProvider
-                                                   .Select(static (i, _) => i.GetTypeByMetadataName("System.Runtime.CompilerServices.ModuleInitializerAttribute") is not null);
+        var inputData = context.SyntaxProvider
+                               .CreateSyntaxProvider(SyntaxPredicate, SyntaxTransform)
+                               .WhereNotNull()
+                               .Collect()
+                               .Combine(context.IsGeneratorEnabled(_generatorName))
+                               .EmptyIfFalse()
+                               .Combine(context.CompilationProvider.Select(GetCompilationInfo))
+                               .Select(ToInputData);
 
         context.RegisterImplementationSourceOutput(
-            loggerNames.Combine(hasModuleInitializerAttribute),
-            static (context, pair) =>
+            inputData,
+            static (context, inputData) =>
             {
-                var (loggerNames, hasModuleInitializerAttribute) = pair;
+                var (loggerNames, compilationInfo) = inputData;
 
-                if (loggerNames.Length == 0)
+                if (loggerNames.Count == 0)
                     return;
 
                 context.AddSource(
                     "LoggerWarmup.g.cs",
-                    new Generator().Generate(loggerNames, hasModuleInitializerAttribute)
+                    new Generator().Generate(loggerNames, compilationInfo.HasModuleInitializer)
                 );
             }
         );
     }
 
-    private static bool SupportsGeneratedWarmup(Compilation compilation, CancellationToken cancellationToken)
+    private static CompilationInfo GetCompilationInfo(Compilation compilation, CancellationToken cancellationToken)
     {
         // C# 11 is required for file-scoped types
-        return compilation is CSharpCompilation { LanguageVersion: >= (LanguageVersion)1100 }
-               && compilation.GetTypeByMetadataName(MetadataNames.LogManagerInternalApi) is { } internalApiType
-               && internalApiType.GetMembers(MethodNames.InternalApi.OnInitialization) is [IMethodSymbol { Parameters.Length: 1 }];
+        var isSupported = compilation is CSharpCompilation { LanguageVersion: >= (LanguageVersion)1100 }
+                          && compilation.GetTypeByMetadataName(MetadataNames.LogManagerInternalApi) is { } internalApiType
+                          && internalApiType.GetMembers(MethodNames.InternalApi.OnInitialization) is [IMethodSymbol { Parameters.Length: 1 }];
+
+        if (!isSupported)
+            return new CompilationInfo { IsGeneratorSupported = false };
+
+        var hasModuleInitializer = compilation.GetTypeByMetadataName("System.Runtime.CompilerServices.ModuleInitializerAttribute") is not null;
+
+        return new CompilationInfo(isSupported, hasModuleInitializer);
+    }
+
+    private static InputData ToInputData((ImmutableArray<string> LoggerNames, CompilationInfo CompilationInfo) item, CancellationToken _)
+    {
+        var (loggerNames, compilationInfo) = item;
+
+        if (!compilationInfo.IsGeneratorSupported)
+            return new InputData(ImmutableHashSet<string>.Empty, compilationInfo);
+
+        return new InputData(
+            loggerNames.ToImmutableHashSet(StringComparer.Ordinal),
+            compilationInfo
+        );
     }
 
     private static bool SyntaxPredicate(SyntaxNode node, CancellationToken cancellationToken)
@@ -126,24 +141,27 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
         return null;
     }
 
-    private sealed class LoggerNames : IEqualityComparer<ImmutableArray<string>>
+    private readonly record struct CompilationInfo(
+        bool IsGeneratorSupported,
+        bool HasModuleInitializer
+    );
+
+    private readonly record struct InputData(
+        ImmutableHashSet<string> LoggerNames,
+        CompilationInfo CompilationInfo
+    )
     {
-        public static readonly LoggerNames Comparer = new();
+        public bool Equals(InputData other)
+            => LoggerNames.SetEquals(other.LoggerNames)
+               && CompilationInfo.Equals(other.CompilationInfo);
 
-        public static ImmutableArray<string> Normalize(ImmutableArray<string> names)
-            => names.Distinct(StringComparer.Ordinal)
-                    .OrderBy(static i => i, StringComparer.Ordinal)
-                    .ToImmutableArray();
-
-        public bool Equals(ImmutableArray<string> x, ImmutableArray<string> y)
-            => x.SequenceEqual(y, StringComparer.Ordinal);
-
-        public int GetHashCode(ImmutableArray<string> names)
+        public override int GetHashCode()
         {
             var hash = 0;
 
-            foreach (var name in names)
-                hash = unchecked((hash * 397) ^ StringComparer.Ordinal.GetHashCode(name));
+            if (LoggerNames is { } loggerNames)
+                foreach (var i in loggerNames)
+                    hash ^= StringComparer.Ordinal.GetHashCode(i);
 
             return hash;
         }
@@ -151,7 +169,7 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
 
     private sealed class Generator : GeneratorBase
     {
-        public string Generate(ImmutableArray<string> loggerNames, bool hasModuleInitializerAttribute)
+        public string Generate(IEnumerable<string> loggerNames, bool hasModuleInitializerAttribute)
         {
             _writer.Clear();
 
@@ -160,7 +178,7 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
             using (_writer.WriteBlock($"namespace {Namespaces.Generated}"))
             using (_writer.WriteBlock("file static class LoggerWarmup"))
             {
-                GenerateInitialization(loggerNames);
+                GenerateInitialization(loggerNames.OrderBy(static i => i, StringComparer.Ordinal));
             }
 
             return _writer.ToString();
@@ -181,7 +199,7 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
             }
         }
 
-        private void GenerateInitialization(ImmutableArray<string> loggerNames)
+        private void GenerateInitialization(IEnumerable<string> loggerNames)
         {
             AppendModuleInitializer();
 
