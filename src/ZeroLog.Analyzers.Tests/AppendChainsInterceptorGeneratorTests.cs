@@ -1,6 +1,7 @@
 #if ROSLYN5_0_OR_GREATER
 
 using System.Diagnostics.CodeAnalysis;
+using System.IO;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
@@ -25,6 +26,8 @@ public partial class AppendChainsInterceptorGeneratorTests
 
             namespace Test.Namespace;
 
+            #nullable enable
+
             class Example
             {
                 LogMessage ChainWithInt(LogMessage log)
@@ -40,7 +43,7 @@ public partial class AppendChainsInterceptorGeneratorTests
                     => log.Append("Hello, ").Append("World!");
 
                 LogMessage Null(LogMessage log)
-                    => log.Append("Hello, ").Append((string)null);
+                    => log.Append("Hello, ").Append((string)null!);
 
                 LogMessage Nullables(LogMessage log, int a, int? b)
                     => log.Append("Hello, ").Append(a).Append(", ").Append(b);
@@ -59,12 +62,47 @@ public partial class AppendChainsInterceptorGeneratorTests
                           .AppendKeyValue("Foo", "World")
                           .AppendKeyValue("Answer", 42)
                           .AppendKeyValue(key, 42);
+            }
+            """
+        );
+    }
+
+    [Test]
+    public async Task should_respect_accessibility()
+    {
+        var result = await Verify(
+            """
+            using ZeroLog;
+
+            namespace Test.Namespace;
+
+            #nullable enable
+
+            class Example
+            {
+                void AccessibleGenericEnum(LogMessage log)
+                    => log.Append("Accessible").AppendEnum(Generic<int?[,]?>.SomeEnum.Bar);
+
+                void AccessibleGenericTupleEnum(LogMessage log)
+                    => log.Append("Accessible").AppendEnum(Generic<(int Foo, string Bar)>.SomeEnum.Bar);
 
                 void InaccessiblePrivateEnum(LogMessage log)
-                    => log.Append("Hello, ").AppendEnum(Private.SomeEnum.Foo);
+                    => log.Append("Inaccessible").AppendEnum(Private.SomeEnum.Foo);
 
-                void InaccessibleGenericEnum(LogMessage log)
-                    => log.Append("Hello, ").AppendEnum(Generic<int>.SomeEnum.Bar);
+                void InaccessibleGenericEnum<T>(LogMessage log)
+                    => log.Append("Inaccessible").AppendEnum(Generic<T>.SomeEnum.Bar);
+
+                void InaccessiblePrivateGenericEnum(LogMessage log)
+                    => log.Append("Inaccessible").AppendEnum(Generic<Private>.SomeEnum.Bar);
+
+                void InaccessibleGenericTupleEnum(LogMessage log)
+                    => log.Append("Inaccessible").AppendEnum(Generic<(int Foo, Private Bar)>.SomeEnum.Bar);
+
+                void InaccessibleGenericNestedEnum<T>(LogMessage log)
+                    => log.Append("Inaccessible").AppendEnum(Generic<T>.Nested<int>.SomeEnum.Bar);
+
+                void InaccessibleGenericNestedEnum2<T>(LogMessage log)
+                    => log.Append("Inaccessible").AppendEnum(Generic<int>.Nested<T>.SomeEnum.Bar);
 
                 private class Private
                 {
@@ -74,13 +112,108 @@ public partial class AppendChainsInterceptorGeneratorTests
                 public class Generic<T>
                 {
                     public enum SomeEnum { Foo, Bar }
+
+                    public class Nested<U>
+                    {
+                        public enum SomeEnum { Foo, Bar }
+                    }
                 }
             }
             """
         );
+
+        result.ShouldNotContain("Inaccessible");
     }
 
-    private static async Task Verify([StringSyntax("csharp")] string source)
+    [Test]
+    public async Task should_intercept_closed_generic_types_with_escaped_names()
+    {
+        var generated = await GenerateSource(
+            """
+            using ZeroLog;
+
+            namespace @namespace;
+
+            class @class
+            {
+                public class @if<T>
+                {
+                    public enum @enum { Foo }
+                }
+
+                LogMessage Test(LogMessage log)
+                    => log.Append("Hello").AppendEnum(@if<int>.@enum.Foo);
+            }
+            """
+        );
+
+        generated.ShouldContain("global::@namespace.@class.@if<int>.@enum value");
+    }
+
+    [Test]
+    public async Task should_only_intercept_aliased_type_arguments_when_globally_visible([Values] bool globallyVisible)
+    {
+        var library = CSharpCompilation.Create(
+            "AliasedLibrary",
+            [CSharpSyntaxTree.ParseText("namespace AliasedLibrary { public class Argument { } }")],
+            await Global.NetReferenceAssemblies.ResolveAsync(null, CancellationToken.None),
+            new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
+        );
+
+        using var stream = new MemoryStream();
+        library.Emit(stream).Success.ShouldBeTrue();
+
+        var reference = MetadataReference.CreateFromImage(
+            stream.ToArray(),
+            new MetadataReferenceProperties(aliases: globallyVisible ? ["global", "library"] : ["library"])
+        );
+
+        var generated = await GenerateSource(
+            """
+            extern alias library;
+
+            using ZeroLog;
+
+            class Example
+            {
+                public class Generic<T>
+                {
+                    public enum SomeEnum { Foo, Bar }
+                }
+
+                LogMessage Closed(LogMessage log)
+                    => log.Append("closed").AppendEnum(Generic<int>.SomeEnum.Foo);
+
+                LogMessage Aliased(LogMessage log)
+                    => log.Append("aliased").AppendEnum(Generic<library::AliasedLibrary.Argument>.SomeEnum.Foo);
+            }
+            """,
+            reference
+        );
+
+        generated.ShouldContain("global::Example.Generic<int>.SomeEnum value");
+
+        if (globallyVisible)
+            generated.ShouldContain("global::Example.Generic<global::AliasedLibrary.Argument>.SomeEnum value");
+        else
+            generated.ShouldNotContain("AliasedLibrary.Argument");
+    }
+
+    private static async Task<string> Verify([StringSyntax("csharp")] string source)
+    {
+        var generated = await GenerateSource(source);
+
+        generated.ShouldMatchApproved(
+            cfg => cfg.WithFileExtension(".cs")
+                      .LocateTestMethodUsingAttribute<TestAttribute>()
+                      .WithScrubber(i => ScrubRegex.Replace(i, """InterceptsLocationAttribute(0, "...")"""))
+        );
+
+        return generated;
+    }
+
+    private static async Task<string> GenerateSource([StringSyntax("csharp")] string source,
+                                                     params MetadataReference[] additionalReferences)
     {
         var parseOptions = CSharpParseOptions.Default
                                              .WithLanguageVersion(LanguageVersion.CSharp11)
@@ -91,7 +224,8 @@ public partial class AppendChainsInterceptorGeneratorTests
             [CSharpSyntaxTree.ParseText(source, parseOptions)],
             [
                 .. await Global.NetReferenceAssemblies.ResolveAsync(null, CancellationToken.None),
-                MetadataReference.CreateFromFile(typeof(LogManager).Assembly.Location)
+                MetadataReference.CreateFromFile(typeof(LogManager).Assembly.Location),
+                .. additionalReferences
             ],
             new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary)
         );
@@ -113,14 +247,10 @@ public partial class AppendChainsInterceptorGeneratorTests
         var syntaxTree = result.GeneratedTrees.ShouldHaveSingleItem();
         var generated = (await syntaxTree.GetTextAsync()).ToString();
 
-        generated.ShouldMatchApproved(
-            cfg => cfg.WithFileExtension(".cs")
-                      .LocateTestMethodUsingAttribute<TestAttribute>()
-                      .WithScrubber(i => ScrubRegex.Replace(i, """InterceptsLocationAttribute(0, "...")"""))
-        );
-
         diagnostics.ShouldBeEmpty();
         outputCompilation.GetDiagnostics().ShouldBeEmpty();
+
+        return generated;
     }
 
     [GeneratedRegex("""InterceptsLocationAttribute\(\d+, "[^"]+"\)""")]

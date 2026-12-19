@@ -51,21 +51,50 @@ internal static class RoslynExtensions
         }
     }
 
-    extension(INamedTypeSymbol type)
+    extension(ITypeSymbol type)
     {
-        public bool HasAssemblyAccessibility(Compilation compilation)
+        public bool CanReferenceFromGeneratedCode(Compilation compilation)
         {
-            for (var currentType = type; currentType is not null; currentType = currentType.ContainingType)
+            if (type.TypeKind == TypeKind.Error)
+                return false;
+
+            if (!compilation.IsSymbolAccessibleWithin(type, compilation.Assembly))
+                return false;
+
+            switch (type)
             {
+                case INamedTypeSymbol namedType:
+                {
+                    if (namedType.IsUnboundGenericType || namedType.IsAnonymousType)
+                        return false;
 #if ROSLYN5_0_OR_GREATER
-                if (currentType.IsFileLocal)
-                    return false;
+                    if (namedType.IsFileLocal)
+                        return false;
 #endif
-                if (!compilation.IsSymbolAccessibleWithin(currentType, compilation.Assembly))
+                    if (compilation.GetMetadataReference(type.ContainingAssembly) is { Properties.Aliases: { IsEmpty: false } aliases } && !aliases.Contains(MetadataReferenceProperties.GlobalAlias))
+                        return false;
+
+                    if (namedType.ContainingType?.CanReferenceFromGeneratedCode(compilation) is false)
+                        return false;
+
+                    foreach (var typeArgument in namedType.TypeArguments)
+                    {
+                        if (!typeArgument.CanReferenceFromGeneratedCode(compilation))
+                            return false;
+                    }
+
+                    return true;
+                }
+
+                case IArrayTypeSymbol arrayType:
+                    return arrayType.ElementType.CanReferenceFromGeneratedCode(compilation);
+
+                case IPointerTypeSymbol pointerType:
+                    return pointerType.PointedAtType.CanReferenceFromGeneratedCode(compilation);
+
+                default:
                     return false;
             }
-
-            return true;
         }
     }
 

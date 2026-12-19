@@ -295,8 +295,8 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
                 return fullTypeName;
         }
 
-        if (underlyingType is INamedTypeSymbol { TypeKind: TypeKind.Enum, IsGenericType: false } enumType
-            && enumType.HasAssemblyAccessibility(compilation))
+        if (underlyingType is INamedTypeSymbol { TypeKind: TypeKind.Enum } enumType
+            && enumType.CanReferenceFromGeneratedCode(compilation))
         {
             appendedType = isNullableValueType ? AppendedType.NullableEnum : AppendedType.Enum;
             return fullTypeName;
