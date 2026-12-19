@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 using ZeroLog.Appenders;
 using ZeroLog.Configuration;
 
@@ -86,6 +87,7 @@ public static class Program
 
         Trivia();
         LoggerWarmup();
+        Generic<int>();
 
         _logger.Info("END");
     }
@@ -129,6 +131,19 @@ public static class Program
         _ = LogManager.GetLogger(typeof(NestedType.DeeperNestedType));
     }
 
+    private static void Generic<T>()
+    {
+        _logger.Info()
+               .Append("Hello")
+               .AppendEnum(DayOfWeek.Friday)
+               .AppendEnum(SomeEnum.FortyTwo)
+               .AppendEnum(GenericClass<int>.GenericEnum.None)
+               .AppendEnum(GenericClass<T>.GenericEnum.Some)
+               .AppendEnum(PrivateGenericClass<string>.PrivateGenericEnum.None)
+               .AppendEnum(PrivateGenericClass<T>.PrivateGenericEnum.PrivateSome)
+               .Log();
+    }
+
     private static IDisposable InitLogger()
     {
         LogManager.RegisterEnum<SomeEnum>();
@@ -150,5 +165,23 @@ public static class Program
     {
         None,
         FortyTwo = 42
+    }
+
+    internal static class GenericClass<T>
+    {
+        internal enum GenericEnum
+        {
+            None,
+            Some
+        }
+    }
+
+    private static class PrivateGenericClass<T>
+    {
+        internal enum PrivateGenericEnum
+        {
+            None,
+            PrivateSome
+        }
     }
 }

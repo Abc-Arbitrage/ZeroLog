@@ -59,6 +59,22 @@ public partial class AppendChainsInterceptorGeneratorTests
                           .AppendKeyValue("Foo", "World")
                           .AppendKeyValue("Answer", 42)
                           .AppendKeyValue(key, 42);
+
+                void InaccessiblePrivateEnum(LogMessage log)
+                    => log.Append("Hello, ").AppendEnum(Private.SomeEnum.Foo);
+
+                void InaccessibleGenericEnum(LogMessage log)
+                    => log.Append("Hello, ").AppendEnum(Generic<int>.SomeEnum.Bar);
+
+                private class Private
+                {
+                    public enum SomeEnum { Foo, Bar }
+                }
+
+                public class Generic<T>
+                {
+                    public enum SomeEnum { Foo, Bar }
+                }
             }
             """
         );

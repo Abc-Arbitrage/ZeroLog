@@ -157,7 +157,7 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
 
         public override int GetHashCode()
         {
-            var hash = 0;
+            var hash = CompilationInfo.GetHashCode();
 
             if (LoggerNames is { } loggerNames)
                 foreach (var i in loggerNames)
