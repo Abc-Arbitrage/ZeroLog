@@ -152,7 +152,7 @@ public sealed class LoggerWarmupGenerator : SourceGeneratorBase
     )
     {
         public bool Equals(InputData other)
-            => LoggerNames.SetEquals(other.LoggerNames)
+            => LoggerNames.SetEquals(other.LoggerNames ?? ImmutableHashSet<string>.Empty)
                && CompilationInfo.Equals(other.CompilationInfo);
 
         public override int GetHashCode()

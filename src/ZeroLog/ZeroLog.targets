@@ -4,10 +4,12 @@
     <ZeroLogSourceGenerators Condition="'$(ZeroLogSourceGenerators)' == ''">true</ZeroLogSourceGenerators>
     <ZeroLogGenerateLoggerWarmup Condition="'$(ZeroLogGenerateLoggerWarmup)' == '' and '$(ZeroLogSourceGenerators)' == 'true'">true</ZeroLogGenerateLoggerWarmup>
     <ZeroLogGenerateAppendChains Condition="'$(ZeroLogGenerateAppendChains)' == '' and '$(ZeroLogSourceGenerators)' == 'true'">true</ZeroLogGenerateAppendChains>
+    <ZeroLogGenerateRegisterEnums Condition="'$(ZeroLogGenerateRegisterEnums)' == '' and '$(ZeroLogSourceGenerators)' == 'true'">true</ZeroLogGenerateRegisterEnums>
 
     <ZeroLogEnabledGenerators />
     <ZeroLogEnabledGenerators Condition="'$(ZeroLogGenerateLoggerWarmup)' == 'true'">$(ZeroLogEnabledGenerators)LoggerWarmup,</ZeroLogEnabledGenerators>
     <ZeroLogEnabledGenerators Condition="'$(ZeroLogGenerateAppendChains)' == 'true'">$(ZeroLogEnabledGenerators)AppendChains,</ZeroLogEnabledGenerators>
+    <ZeroLogEnabledGenerators Condition="'$(ZeroLogGenerateRegisterEnums)' == 'true'">$(ZeroLogEnabledGenerators)RegisterEnums,</ZeroLogEnabledGenerators>
     <ZeroLogEnabledGenerators Condition="'$(ZeroLogSourceGenerators)' != 'true'" />
 
     <InterceptorsNamespaces Condition="'$(ZeroLogGenerateAppendChains)' == 'true'">$(InterceptorsNamespaces);ZeroLog.Generated</InterceptorsNamespaces>

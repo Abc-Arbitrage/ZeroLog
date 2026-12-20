@@ -50,6 +50,7 @@ internal static class ZeroLogFacts
         public const string AppendKeyValue = "AppendKeyValue";
         public const string GetLogger = "GetLogger";
         public const string Log = "Log";
+        public const string RegisterEnum = "RegisterEnum";
         public const string WithException = "WithException";
 
         public static class InternalApi
