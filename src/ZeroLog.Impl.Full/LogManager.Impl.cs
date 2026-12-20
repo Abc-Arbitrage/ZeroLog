@@ -122,31 +122,14 @@ partial class LogManager : IDisposable
     public static void Flush()
         => _staticLogManager?._runner?.Flush();
 
-    /// <summary>
-    /// Registers an enum type.
-    /// Member names will be used when formatting the message (instead of numeric values).
-    /// </summary>
-    /// <param name="enumType">The enum type.</param>
-    public static void RegisterEnum([DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicFields)] Type enumType)
+    public static partial void RegisterEnum(Type enumType)
         => EnumCache.Register(enumType);
 
-    /// <summary>
-    /// Registers an enum type.
-    /// Member names will be used when formatting the message (instead of numeric values).
-    /// </summary>
-    /// <typeparam name="T">The enum type.</typeparam>
-    public static void RegisterEnum<T>()
+    public static partial void RegisterEnum<T>()
         where T : struct, Enum
         => EnumCache.Register<T>();
 
-    /// <summary>
-    /// Registers all enum types from the given assembly.
-    /// Member names will be used when formatting the message (instead of numeric values).
-    /// </summary>
-    /// <param name="assembly">The assembly.</param>
-    /// <exception cref="ArgumentNullException"><paramref name="assembly"/> was null.</exception>
-    [UnconditionalSuppressMessage("AssemblyLoadTrimming", "IL2072", Justification = "Native values can be printed instead of strings.")]
-    public static void RegisterAllEnumsFrom(Assembly assembly)
+    public static partial void RegisterAllEnumsFrom(Assembly assembly)
     {
         if (assembly == null)
             throw new ArgumentNullException(nameof(assembly));

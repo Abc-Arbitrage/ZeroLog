@@ -1,4 +1,6 @@
-﻿using NUnit.Framework;
+﻿using System;
+using JetBrains.Annotations;
+using NUnit.Framework;
 using Shouldly;
 
 namespace ZeroLog.Tests.NetStandard;
@@ -19,4 +21,19 @@ public class LogManagerTests
         barLog.ShouldNotBeSameAs(fooLog);
         fooLog2.ShouldBeSameAs(fooLog);
     }
+
+    [Test]
+    public void should_register_enum()
+    {
+        LogManager.RegisterEnum<DateTimeKind>();
+        LogManager.RegisterEnum(typeof(ConsoleKey));
+        LogManager.RegisterAllEnumsFrom(typeof(LogManagerTests).Assembly);
+    }
+}
+
+[UsedImplicitly(ImplicitUseTargetFlags.WithMembers)]
+internal enum SomeEnum
+{
+    Foo,
+    Bar
 }

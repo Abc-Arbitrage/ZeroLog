@@ -568,6 +568,10 @@ namespace ZeroLog
         public static ZeroLog.Log GetLogger(System.Type type) { }
         public static ZeroLog.Log GetLogger(string name) { }
         public static ZeroLog.Log GetLogger<T>() { }
+        public static void RegisterAllEnumsFrom(System.Reflection.Assembly assembly) { }
+        public static void RegisterEnum(System.Type enumType) { }
+        public static void RegisterEnum<T>()
+            where T :  struct, System.Enum { }
         public static class InternalApi
         {
             public static void OnInitialization(System.Action<ZeroLog.LogManager.InternalApi.InitializationContext> action) { }
