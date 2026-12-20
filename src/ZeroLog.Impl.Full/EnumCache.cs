@@ -26,12 +26,20 @@ internal static class EnumCache
         if (enumType.ContainsGenericParameters)
             return;
 
-        _enums.TryAdd(TypeUtil.GetTypeHandleSlow(enumType), EnumStrings.Create(enumType));
+        var key = TypeUtil.GetTypeHandleSlow(enumType);
+
+        if (!_enums.ContainsKey(key))
+            _enums.TryAdd(key, EnumStrings.Create(enumType));
     }
 
     public static void Register<TEnum>()
         where TEnum : struct, Enum
-        => _enums.TryAdd(TypeUtil.GetTypeHandleSlow(typeof(TEnum)), EnumStrings.Create<TEnum>());
+    {
+        var key = TypeUtil.GetTypeHandleSlow(typeof(TEnum));
+
+        if (!_enums.ContainsKey(key))
+            _enums.TryAdd(key, EnumStrings.Create<TEnum>());
+    }
 
     public static void Remove(Type enumType)
         => _enums.TryRemove(TypeUtil.GetTypeHandleSlow(enumType), out _);
