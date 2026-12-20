@@ -3,6 +3,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Threading;
 using ZeroLog.Appenders;
 using ZeroLog.Configuration;
 using ZeroLog.Formatting;
@@ -109,8 +110,10 @@ public static class AllocationTests
                .Append("Some random string")
                .Append("Bool ")
                .Append(true)
+               .Append("Double ")
+               .Append(4234324324.23423423d, "N4")
                .Append("Decimal ")
-               .Append(4234324324.23423423, "N4")
+               .Append(4234324324.23423423m, "N4")
                .Append("Guid ")
                .Append(Guid.NewGuid())
                .Append("Timestamp ")
@@ -174,31 +177,28 @@ public static class AllocationTests
 
         allocationsOnLoggingThread = GC.GetAllocatedBytesForCurrentThread() - allocationsOnLoggingThread;
         allocationsOnAppenderThread = awaitableAppender.AllocatedBytesOnAppenderThread - allocationsOnAppenderThread;
+        var allocationsExpected = exhaustionStrategy == LogMessagePoolExhaustionStrategy.Allocate;
 
         Console.WriteLine($"Allocations with pool exhaustion strategy: {exhaustionStrategy}");
-        Console.WriteLine($"  - On logging thread:  {FormatBytes(allocationsOnLoggingThread)}");
-        Console.WriteLine($"  - On appender thread: {FormatBytes(allocationsOnAppenderThread)}");
-
-#if NET6_0
-        // .NET 6 always allocates 40 bytes on the appender thread, independently of the event count.
-        // I don't know why, but .NET 7 doesn't exhibit this behavior anymore, so I suppose it's just some glitch.
-        if (allocationsOnAppenderThread is 40 or 1368)
-        {
-            Console.WriteLine($"Ignoring the kind-of expected {allocationsOnAppenderThread} bytes allocation on appender thread in .NET 6.");
-            allocationsOnAppenderThread = 0;
-        }
-#endif
-
+        Console.WriteLine($"  - On logging thread:  {FormatBytes(allocationsOnLoggingThread, allocationsExpected)}");
+        Console.WriteLine($"  - On appender thread: {FormatBytes(allocationsOnAppenderThread, false)}");
         Console.WriteLine();
+
         return allocationsOnLoggingThread == 0 && allocationsOnAppenderThread == 0;
 
-        static string FormatBytes(long bytes)
-            => bytes == 0 ? "0 bytes" : $"{_red}{bytes:N0}{_reset} bytes";
+        static string FormatBytes(long bytes, bool allocationsExpected)
+            => bytes == 0 != allocationsExpected
+                ? $"{bytes:N0} bytes{(allocationsExpected ? " (expected)" : string.Empty)}"
+                : $"{_red}{bytes:N0}{_reset} bytes (unexpected)";
     }
 
     private class AwaitableAppender : DateAndSizeRollingFileAppender
     {
-        public long AllocatedBytesOnAppenderThread { get; private set; }
+        public long AllocatedBytesOnAppenderThread
+        {
+            get => Volatile.Read(ref field);
+            private set => Volatile.Write(ref field, value);
+        }
 
         public AwaitableAppender(string directory)
             : base(directory)
@@ -209,7 +209,12 @@ public static class AllocationTests
         public override void WriteMessage(LoggedMessage message)
         {
             base.WriteMessage(message);
+            AllocatedBytesOnAppenderThread = GC.GetAllocatedBytesForCurrentThread();
+        }
 
+        public override void Flush()
+        {
+            base.Flush();
             AllocatedBytesOnAppenderThread = GC.GetAllocatedBytesForCurrentThread();
         }
     }

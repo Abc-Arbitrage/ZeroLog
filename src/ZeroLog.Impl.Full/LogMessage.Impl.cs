@@ -68,7 +68,7 @@ unsafe partial class LogMessage
 
 #if DEBUG
         new Span<byte>(_startOfBuffer, _bufferLength).Fill(0xCC);
-        _objects.AsSpan().Fill(null);
+        Array.Clear(_objects);
 #endif
     }
 
