@@ -3,6 +3,7 @@ using System.Linq;
 using NUnit.Framework;
 using PublicApiGenerator;
 using Shouldly;
+using ZeroLog.Tests.Support;
 
 namespace ZeroLog.Tests.NetStandard;
 
@@ -67,6 +68,8 @@ public class SanityChecks
                           .ShouldMatchApproved(
                               cfg => cfg.WithFileExtension(".cs")
                                         .LocateTestMethodUsingAttribute<TestAttribute>()
+                                        // The discriminator is needed just because of file locks :/
+                                        .WithDiscriminator(typeof(SanityChecks).Assembly.GetMetadataValue("TargetFramework") ?? throw new InvalidOperationException("TargetFramework metadata not found"))
                           );
     }
 }

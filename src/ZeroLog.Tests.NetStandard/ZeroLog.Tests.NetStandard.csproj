@@ -1,12 +1,21 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net481</TargetFramework>
+    <!-- Keep things simple here: net481 has source generators, net48 doesn't -->
+    <TargetFrameworks>net481;net48</TargetFrameworks>
     <OutputType>Exe</OutputType>
     <EnableNUnitRunner>true</EnableNUnitRunner>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(TargetFramework)' != ''">
+    <ZeroLogSourceGenerators>false</ZeroLogSourceGenerators>
+    <ZeroLogSourceGenerators Condition="'$(TargetFramework)' == 'net481'">true</ZeroLogSourceGenerators>
+
+    <DefineConstants Condition="'$(ZeroLogSourceGenerators)' == 'true'">$(DefineConstants);ZEROLOG_SOURCE_GENERATORS</DefineConstants>
+  </PropertyGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\ZeroLog\ZeroLog.csproj" />
+    <ProjectReference Include="..\ZeroLog.Analyzers\ZeroLog.Analyzers.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=roslyn5.0" PrivateAssets="all" />
   </ItemGroup>
 
   <ItemGroup>
@@ -16,6 +25,15 @@
     <PackageReference Include="Shouldly" />
     <PackageReference Include="Shouldly.DiffEngine" />
     <PackageReference Include="JetBrains.Annotations" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../ZeroLog.Tests/ZeroLogTests.cs" Link="Support/%(Filename)%(Extension)" />
+    <Compile Include="../ZeroLog.Tests/Support/Extensions.cs" Link="Support/%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="TargetFramework" Value="$(TargetFramework)" />
   </ItemGroup>
 
   <Import Project="../Tests.targets" />

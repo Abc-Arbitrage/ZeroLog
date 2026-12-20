@@ -49,6 +49,8 @@ public class RegisterEnumsGenerator : SourceGeneratorBase
     {
         // C# 11 is required for file-scoped types
         var isSupported = compilation is CSharpCompilation { LanguageVersion: >= (LanguageVersion)1100 }
+                          && compilation.GetTypeByMetadataName(FullTypeNames.LogManager) is { } logManagerType
+                          && logManagerType.GetMembers(MethodNames.RegisterEnum) is not []
                           && compilation.GetTypeByMetadataName(MetadataNames.LogManagerInternalApi) is { } internalApiType
                           && internalApiType.GetMembers(MethodNames.InternalApi.OnInitialization) is [IMethodSymbol { Parameters.Length: 1 }];
 

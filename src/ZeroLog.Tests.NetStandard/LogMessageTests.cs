@@ -1,3 +1,4 @@
+using System;
 using NUnit.Framework;
 using Shouldly;
 
@@ -11,6 +12,7 @@ public class LogMessageTests
     {
         LogMessage.Empty
                   .Append(42)
+                  .AppendEnum(DayOfWeek.Friday)
                   .ToString()
                   .ShouldBe(string.Empty);
     }
