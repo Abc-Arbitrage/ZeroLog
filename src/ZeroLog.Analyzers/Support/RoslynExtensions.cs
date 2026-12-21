@@ -17,6 +17,9 @@ internal static class RoslynExtensions
     public static IncrementalValueProvider<ImmutableArray<T>> EmptyIfFalse<T>(this IncrementalValueProvider<(ImmutableArray<T> items, bool isEnabled)> source)
         => source.Select(static (pair, _) => pair.isEnabled ? pair.items : ImmutableArray<T>.Empty);
 
+    public static IncrementalValueProvider<ImmutableHashSet<T>> EmptyIfFalse<T>(this IncrementalValueProvider<(ImmutableHashSet<T> items, bool isEnabled)> source)
+        => source.Select(static (pair, _) => pair.isEnabled ? pair.items : ImmutableHashSet<T>.Empty);
+
     public static IncrementalValuesProvider<T> WhereNotNull<T>(this IncrementalValuesProvider<T?> source)
         where T : class
         => source.Where(static value => value is not null)!;

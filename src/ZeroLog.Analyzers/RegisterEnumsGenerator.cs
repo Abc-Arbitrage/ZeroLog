@@ -19,14 +19,28 @@ public class RegisterEnumsGenerator : SourceGeneratorBase
 
     public override void Initialize(IncrementalGeneratorInitializationContext context)
     {
-        var inputData = context.SyntaxProvider
-                               .CreateSyntaxProvider(SyntaxPredicate, SyntaxTransform)
-                               .WhereNotNull()
-                               .Collect()
-                               .Combine(context.IsGeneratorEnabled(_generatorName))
-                               .EmptyIfFalse()
-                               .Combine(context.CompilationProvider.Select(GetCompilationInfo))
-                               .Select(ToInputData);
+        var appendMethods = context.SyntaxProvider
+                                   .CreateSyntaxProvider(AppendSyntaxPredicate, AppendSyntaxTransform)
+                                   .WhereNotNull();
+
+#if ROSLYN_5_0_OR_GREATER
+        var interpolations = context.SyntaxProvider
+                                    .CreateSyntaxProvider(InterpolationSyntaxPredicate, InterpolationSyntaxTransform)
+                                    .SelectMany(static (i, _) => i);
+#endif
+
+        var inputData = appendMethods.Collect()
+#if ROSLYN_5_0_OR_GREATER
+                                     .Combine(interpolations.Collect())
+                                     .Select(static (pair, _) => pair.Left.Concat(pair.Right).ToImmutableHashSet(StringComparer.Ordinal))
+                                     .WithComparer(ImmutableHashSetComparer<string>.Instance)
+#else
+                                     .Select(static (items, _) => items.ToImmutableHashSet(StringComparer.Ordinal))
+#endif
+                                     .Combine(context.IsGeneratorEnabled(_generatorName))
+                                     .EmptyIfFalse()
+                                     .Combine(context.CompilationProvider.Select(GetCompilationInfo))
+                                     .Select(ToInputData);
 
         context.RegisterImplementationSourceOutput(
             inputData,
@@ -62,26 +76,23 @@ public class RegisterEnumsGenerator : SourceGeneratorBase
         return new CompilationInfo(isSupported, hasModuleInitializer);
     }
 
-    private static InputData ToInputData((ImmutableArray<string> EnumNames, CompilationInfo CompilationInfo) item, CancellationToken _)
+    private static InputData ToInputData((ImmutableHashSet<string> EnumNames, CompilationInfo CompilationInfo) item, CancellationToken _)
     {
         var (enumNames, compilationInfo) = item;
 
         if (!compilationInfo.IsGeneratorSupported)
             return new InputData(ImmutableHashSet<string>.Empty, compilationInfo);
 
-        return new InputData(
-            enumNames.ToImmutableHashSet(StringComparer.Ordinal),
-            compilationInfo
-        );
+        return new InputData(enumNames, compilationInfo);
     }
 
-    private static bool SyntaxPredicate(SyntaxNode node, CancellationToken cancellationToken)
+    private static bool AppendSyntaxPredicate(SyntaxNode node, CancellationToken cancellationToken)
         => node.IsKind(SyntaxKind.InvocationExpression) && node is InvocationExpressionSyntax
         {
             InvokedMethodName: MethodNames.AppendEnum or MethodNames.AppendKeyValue
         };
 
-    private static string? SyntaxTransform(GeneratorSyntaxContext context, CancellationToken cancellationToken)
+    private static string? AppendSyntaxTransform(GeneratorSyntaxContext context, CancellationToken cancellationToken)
     {
         if (context.SemanticModel.GetOperation(context.Node, cancellationToken) is not IInvocationOperation invocation)
             return null;
@@ -110,6 +121,71 @@ public class RegisterEnumsGenerator : SourceGeneratorBase
             ? enumType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat)
             : null;
     }
+
+#if ROSLYN_5_0_OR_GREATER
+    private static bool InterpolationSyntaxPredicate(SyntaxNode node, CancellationToken cancellationToken)
+        => node.IsKind(SyntaxKind.InvocationExpression)
+           && node is InvocationExpressionSyntax { InvokedMethodName: { } methodName }
+           && (methodName is MethodNames.Append || IsLogLevelName(methodName));
+
+    private static ImmutableArray<string> InterpolationSyntaxTransform(GeneratorSyntaxContext context, CancellationToken cancellationToken)
+    {
+        if (context.SemanticModel.GetOperation(context.Node, cancellationToken) is not IInvocationOperation invocation)
+            return ImmutableArray<string>.Empty;
+
+        if (invocation is not
+            {
+                TargetMethod:
+                {
+                    IsStatic: false,
+                    IsGenericMethod: false,
+                    Name: { } methodName,
+                    ContainingType:
+                    {
+                        Name: ShortTypeNames.LogMessage,
+                        ContainingType: null,
+                        ContainingNamespace: { Name: Namespaces.ZeroLog, ContainingNamespace.IsGlobalNamespace: true }
+                    },
+                    Parameters.Length: 1
+                },
+                Arguments: [{ Value: IInterpolatedStringOperation interpolation }]
+            }
+           )
+        {
+            return ImmutableArray<string>.Empty;
+        }
+
+        if (methodName is not MethodNames.Append && !IsLogLevelName(methodName))
+            return ImmutableArray<string>.Empty;
+
+        var enumNames = ImmutableArray.CreateBuilder<string>();
+
+        foreach (var part in interpolation.Parts)
+        {
+            if (part is IInterpolatedStringAppendOperation
+                {
+                    AppendCall: IInvocationOperation
+                    {
+                        TargetMethod:
+                        {
+                            Name: "AppendFormatted",
+                            TypeArguments:
+                            [
+                                INamedTypeSymbol { TypeKind: TypeKind.Enum } enumType
+                            ]
+                        }
+                    }
+                }
+                && enumType.CanReferenceFromGeneratedCode(context.SemanticModel.Compilation)
+               )
+            {
+                enumNames.Add(enumType.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat));
+            }
+        }
+
+        return enumNames.ToImmutable();
+    }
+#endif
 
     private readonly record struct CompilationInfo(
         bool IsGeneratorSupported,
