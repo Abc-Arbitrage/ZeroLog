@@ -35,8 +35,11 @@ public static class Program
                .Log();
 
         _logger.Info()
+               .WithException(new Exception("Oops"))
                .Append("Hello,")
+               .WithException(new Exception("Oops"))
                .Append(' ')
+               .WithException(new Exception("Oops"))
                .Append("World!")
                .WithException(new Exception("Oops"))
                .Log();
@@ -59,6 +62,7 @@ public static class Program
                .Append(", ")
                .Append("0x")
                .Append(Answer, "X")
+               .WithException(new Exception("Oops"))
                .Append(", 0x")
                .Append(Answer, HexFormatString)
                .Append(", enums: ")

@@ -64,6 +64,15 @@ public partial class AppendChainsInterceptorGeneratorTests
                           .AppendKeyValue("Foo", "World")
                           .AppendKeyValue("Answer", 42)
                           .AppendKeyValue(key, 42);
+
+                LogMessage Exceptions(LogMessage log)
+                    => log.WithException(new Exception("Foo"))
+                          .Append("Hello,")
+                          .WithException(new Exception("Bar"))
+                          .Append(" ")
+                          .WithException(new Exception("Baz"))
+                          .Append("World!")
+                          .WithException(new Exception("Oops"));
             }
             """
         );
