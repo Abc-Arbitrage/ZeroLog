@@ -125,7 +125,8 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
     private static bool IsPotentiallyChainableMethodName(string methodName)
         => methodName is MethodNames.Append
             or MethodNames.AppendEnum
-            or MethodNames.AppendKeyValue;
+            or MethodNames.AppendKeyValue
+            or MethodNames.WithException;
 
     private static bool IsLogMessageType(ITypeSymbol type)
         => type is
@@ -218,6 +219,22 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
                     underlyingTypeName,
                     keyString,
                     valueString,
+                    StringArgument.None
+                );
+
+                return true;
+            }
+
+            case MethodNames.WithException when method.Parameters.Length is 1:
+            {
+                if (method.Parameters[0].Type is not INamedTypeSymbol { Name: "Exception", ContainingType: null, ContainingNamespace: { Name: "System", ContainingNamespace.IsGlobalNamespace: true } })
+                    break;
+
+                descriptor = new AppendCallDescriptor(
+                    AppendedType.Exception,
+                    "global::System.Exception",
+                    StringArgument.None,
+                    StringArgument.None,
                     StringArgument.None
                 );
 
@@ -322,6 +339,8 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
         {
             for (var current = chain[0]; previousToNext.TryGetValue(current, out var next); current = next)
                 chain.Add(next);
+
+            TrimChain(chain);
         }
 
         return chains.Where(ShouldIntercept)
@@ -338,6 +357,17 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
             => call.KeyString.Kind is StringArgumentKind.Constant
                || call.ValueString.Kind is StringArgumentKind.Constant
                || call.FormatString.Kind is StringArgumentKind.Constant;
+
+        static void TrimChain(List<AppendCallSite> chain)
+        {
+            // There's no point in starting or ending a chain on a WithException call, it only complicates things
+
+            while (chain.Count > 0 && chain[0].Descriptor.AppendedType is AppendedType.Exception)
+                chain.RemoveAt(0);
+
+            while (chain.Count > 0 && chain[^1].Descriptor.AppendedType is AppendedType.Exception)
+                chain.RemoveAt(chain.Count - 1);
+        }
     }
 
     private static void BuildDefinitions(ImmutableArray<AppendChain> appendChains,
@@ -382,7 +412,8 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
                                            .OrderBy(i => i.ChainId.Index)
                                            .ToImmutableArray();
 
-        interceptorDefinitions = interceptLocations.OrderBy(i => i.Key)
+        interceptorDefinitions = interceptLocations.Where(i => i.Key.AppendedType is not AppendedType.Exception) // These don't need to be intercepted
+                                                   .OrderBy(i => i.Key)
                                                    .Select(kvp => new InterceptorDefinition(
                                                                kvp.Key,
                                                                kvp.Value
@@ -437,7 +468,9 @@ public sealed class AppendChainsInterceptorGenerator : SourceGeneratorBase
         NullableValueType,
 
         Enum,
-        NullableEnum
+        NullableEnum,
+
+        Exception
     }
 
     private enum StringArgumentKind : byte
