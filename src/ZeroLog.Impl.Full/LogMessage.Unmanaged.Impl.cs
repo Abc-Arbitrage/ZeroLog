@@ -9,16 +9,16 @@ unsafe partial class LogMessage
     {
         if (string.IsNullOrEmpty(format))
         {
-            if (_dataPointer + sizeof(ArgumentType) + sizeof(UnmanagedArgHeader) + sizeof(T) <= _endOfBuffer)
+            if (_dataIndex + sizeof(ArgumentType) + sizeof(UnmanagedArgHeader) + sizeof(T) <= _endIndex)
             {
-                *(ArgumentType*)_dataPointer = ArgumentType.Unmanaged;
-                _dataPointer += sizeof(ArgumentType);
+                *(ArgumentType*)(_startOfBuffer + _dataIndex) = ArgumentType.Unmanaged;
+                _dataIndex += sizeof(ArgumentType);
 
-                *(UnmanagedArgHeader*)_dataPointer = new UnmanagedArgHeader(TypeUtil<T>.TypeHandle, sizeof(T));
-                _dataPointer += sizeof(UnmanagedArgHeader);
+                *(UnmanagedArgHeader*)(_startOfBuffer + _dataIndex) = new UnmanagedArgHeader(TypeUtil<T>.TypeHandle, sizeof(T));
+                _dataIndex += sizeof(UnmanagedArgHeader);
 
-                *(T*)_dataPointer = value;
-                _dataPointer += sizeof(T);
+                *(T*)(_startOfBuffer + _dataIndex) = value;
+                _dataIndex += sizeof(T);
             }
             else
             {
@@ -27,23 +27,23 @@ unsafe partial class LogMessage
         }
         else
         {
-            if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) + sizeof(UnmanagedArgHeader) + sizeof(T) <= _endOfBuffer && _objectIndex < _objects.Length)
+            if (_dataIndex + sizeof(ArgumentType) + sizeof(byte) + sizeof(UnmanagedArgHeader) + sizeof(T) <= _endIndex && _objectIndex < _objects.Length)
             {
-                *(ArgumentType*)_dataPointer = ArgumentType.Unmanaged | ArgumentType.FormatFlag;
-                _dataPointer += sizeof(ArgumentType);
+                *(ArgumentType*)(_startOfBuffer + _dataIndex) = ArgumentType.Unmanaged | ArgumentType.FormatFlag;
+                _dataIndex += sizeof(ArgumentType);
 
                 _objects[_objectIndex] = format;
 
-                *_dataPointer = _objectIndex;
-                ++_dataPointer;
+                *(_startOfBuffer + _dataIndex) = _objectIndex;
+                ++_dataIndex;
 
                 ++_objectIndex;
 
-                *(UnmanagedArgHeader*)_dataPointer = new UnmanagedArgHeader(TypeUtil<T>.TypeHandle, sizeof(T));
-                _dataPointer += sizeof(UnmanagedArgHeader);
+                *(UnmanagedArgHeader*)(_startOfBuffer + _dataIndex) = new UnmanagedArgHeader(TypeUtil<T>.TypeHandle, sizeof(T));
+                _dataIndex += sizeof(UnmanagedArgHeader);
 
-                *(T*)_dataPointer = value;
-                _dataPointer += sizeof(T);
+                *(T*)(_startOfBuffer + _dataIndex) = value;
+                _dataIndex += sizeof(T);
             }
             else
             {

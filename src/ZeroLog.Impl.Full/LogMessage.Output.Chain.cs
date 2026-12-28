@@ -23,7 +23,7 @@ unsafe partial class LogMessage
             return false;
         }
 
-        var inputData = new ReadOnlySpan<byte>(dataPointer, (int)(_dataPointer - dataPointer));
+        var inputData = new ReadOnlySpan<byte>(dataPointer, (int)(_dataIndex - _dataIndex));
 
         var context = new InternalApi.Chain.ChainExecutionContext(
             this,

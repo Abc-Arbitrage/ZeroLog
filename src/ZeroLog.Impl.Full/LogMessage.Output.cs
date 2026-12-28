@@ -26,7 +26,7 @@ unsafe partial class LogMessage
         }
 
         var dataPointer = _startOfBuffer;
-        var endOfData = _dataPointer;
+        var endOfData = _startOfBuffer + _dataIndex;
         var bufferIndex = 0;
 
         while (dataPointer < endOfData)
@@ -98,7 +98,7 @@ unsafe partial class LogMessage
 
         var key = _objects[keyIndex] as string ?? string.Empty;
 
-        if (dataPointer >= _dataPointer)
+        if (dataPointer >= _startOfBuffer + _dataIndex)
             return false;
 
         var argType = *(ArgumentType*)dataPointer;
@@ -447,7 +447,7 @@ unsafe partial class LogMessage
             {
                 ++dataPointer;
 
-                if (dataPointer < _dataPointer)
+                if (dataPointer < _startOfBuffer + _dataIndex)
                     SkipArg(ref dataPointer);
 
                 charsWritten = 0;

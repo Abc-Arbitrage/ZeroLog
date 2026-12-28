@@ -10,15 +10,15 @@ unsafe partial class LogMessage
 {
     internal partial void InternalAppendChain(InternalApi.Chain? chain)
     {
-        if (_dataPointer + sizeof(ArgumentType) + sizeof(byte) <= _endOfBuffer && _objectIndex < _objects.Length && chain?.Version <= InternalApi.Chain.LatestVersion)
+        if (_dataIndex + sizeof(ArgumentType) + sizeof(byte) <= _endIndex && _objectIndex < _objects.Length && chain?.Version <= InternalApi.Chain.LatestVersion)
         {
-            *(ArgumentType*)_dataPointer = ArgumentType.Chain;
-            _dataPointer += sizeof(ArgumentType);
+            *(ArgumentType*)(_startOfBuffer + _dataIndex) = ArgumentType.Chain;
+            _dataIndex += sizeof(ArgumentType);
 
             _objects[_objectIndex] = chain;
 
-            *_dataPointer = _objectIndex;
-            ++_dataPointer;
+            *(_startOfBuffer + _dataIndex) = _objectIndex;
+            ++_dataIndex;
 
             ++_objectIndex;
         }
@@ -30,7 +30,7 @@ unsafe partial class LogMessage
 
     internal partial void InternalAppendChainValue(string? value)
     {
-        if (_dataPointer + sizeof(byte) <= _endOfBuffer)
+        if (_dataIndex + sizeof(byte) <= _endIndex)
         {
             if (value is not null)
             {
@@ -38,8 +38,8 @@ unsafe partial class LogMessage
                 {
                     _objects[_objectIndex] = value;
 
-                    *_dataPointer = _objectIndex;
-                    ++_dataPointer;
+                    *(_startOfBuffer + _dataIndex) = _objectIndex;
+                    ++_dataIndex;
 
                     ++_objectIndex;
                 }
@@ -50,8 +50,8 @@ unsafe partial class LogMessage
             }
             else
             {
-                *_dataPointer = InternalApi.Chain.NullStringIndex;
-                ++_dataPointer;
+                *(_startOfBuffer + _dataIndex) = InternalApi.Chain.NullStringIndex;
+                ++_dataIndex;
             }
         }
         else
@@ -63,10 +63,10 @@ unsafe partial class LogMessage
     internal partial void InternalAppendChainValue<T>(T value)
         where T : unmanaged
     {
-        if (_dataPointer + sizeof(T) <= _endOfBuffer)
+        if (_dataIndex + sizeof(T) <= _endIndex)
         {
-            *(T*)_dataPointer = value;
-            _dataPointer += sizeof(T);
+            *(T*)(_startOfBuffer + _dataIndex) = value;
+            _dataIndex += sizeof(T);
         }
         else
         {
@@ -77,20 +77,20 @@ unsafe partial class LogMessage
     internal partial void InternalAppendChainValue<T>(T? value)
         where T : unmanaged
     {
-        if (_dataPointer + 1 + sizeof(T) <= _endOfBuffer)
+        if (_dataIndex + 1 + sizeof(T) <= _endIndex)
         {
             if (value is not null)
             {
-                *_dataPointer = 1;
-                ++_dataPointer;
+                *(_startOfBuffer + _dataIndex) = 1;
+                ++_dataIndex;
 
-                *(T*)_dataPointer = value.GetValueOrDefault();
-                _dataPointer += sizeof(T);
+                *(T*)(_startOfBuffer + _dataIndex) = value.GetValueOrDefault();
+                _dataIndex += sizeof(T);
             }
             else
             {
-                *_dataPointer = 0;
-                ++_dataPointer;
+                *(_startOfBuffer + _dataIndex) = 0;
+                ++_dataIndex;
             }
         }
         else
@@ -102,10 +102,10 @@ unsafe partial class LogMessage
     internal partial void InternalAppendChainEnumValue<T>(T value)
         where T : struct, Enum
     {
-        if (_dataPointer + sizeof(EnumArg) <= _endOfBuffer)
+        if (_dataIndex + sizeof(EnumArg) <= _endIndex)
         {
-            *(EnumArg*)_dataPointer = new EnumArg(TypeUtil<T>.TypeHandle, EnumCache.ToUInt64(value));
-            _dataPointer += sizeof(EnumArg);
+            *(EnumArg*)(_startOfBuffer + _dataIndex) = new EnumArg(TypeUtil<T>.TypeHandle, EnumCache.ToUInt64(value));
+            _dataIndex += sizeof(EnumArg);
         }
         else
         {
@@ -116,20 +116,20 @@ unsafe partial class LogMessage
     internal partial void InternalAppendChainEnumValue<T>(T? value)
         where T : struct, Enum
     {
-        if (_dataPointer + 1 + sizeof(EnumArg) <= _endOfBuffer)
+        if (_dataIndex + 1 + sizeof(EnumArg) <= _endIndex)
         {
             if (value is not null)
             {
-                *_dataPointer = 1;
-                ++_dataPointer;
+                *(_startOfBuffer + _dataIndex) = 1;
+                ++_dataIndex;
 
-                *(EnumArg*)_dataPointer = new EnumArg(TypeUtil<T>.TypeHandle, EnumCache.ToUInt64(value.GetValueOrDefault()));
-                _dataPointer += sizeof(EnumArg);
+                *(EnumArg*)(_startOfBuffer + _dataIndex) = new EnumArg(TypeUtil<T>.TypeHandle, EnumCache.ToUInt64(value.GetValueOrDefault()));
+                _dataIndex += sizeof(EnumArg);
             }
             else
             {
-                *_dataPointer = 0;
-                ++_dataPointer;
+                *(_startOfBuffer + _dataIndex) = 0;
+                ++_dataIndex;
             }
         }
         else

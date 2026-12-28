@@ -5,6 +5,7 @@ using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using NUnit.Framework;
+using ObjectLayoutInspector;
 using ZeroLog.Appenders;
 using ZeroLog.Configuration;
 
@@ -119,5 +120,11 @@ public class IntegrationTests
 
         Console.WriteLine("BCL  : {0} us/log", timer.ElapsedMilliseconds * 1000.0 / count);
         Console.WriteLine("GCs  : {0}", gcCountAfter - gcCount);
+    }
+
+    [Test]
+    public void show_layout()
+    {
+        TypeLayout.PrintLayout<LogMessage>(false);
     }
 }
